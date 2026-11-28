@@ -5600,3 +5600,27 @@ sửa: (1) `/transfer-bonuses` và khối trang chủ có `canadaEmpty` khi mụ
 **Chờ tác giả:** mục transfer bonus Canada rỗng từ 01/12. Tangerine® Savings 4.50% hết 30/11 (trang tự về 0.30%). Rebate boost hết
 30/11: Scotiabank® Passport™/Momentum® $200 → $100, Gold Amex® $200 → $150 (sửa seed khi job đỏ). BMO® Black Friday + RBC® Day to
 Day hạn 08/12. Venture hết 07/12. WestJet RBC® rebate $140 → $50 và Neo United® $125 → $100 sau 31/12.
+
+## Kiểm toàn diện định kỳ 28/11/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
+trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 11 URL + `www` 308 + 5 header bảo mật. Job GitHub
+27–28/11 xanh hết. Không task định kỳ nào chạy song song. **Không sửa gì.**
+
+**Rà tay, KHỚP:** TD® First Class vẫn "Special Offer … up to 160,000" (thẻ elevated duy nhất không có `expiresAt`); RBC® Day to
+Day "Offer Ends December 8, 2026"; National Bank® newcomer vẫn "promotion ended"; EQ Bank™ Base Rate 1.50%. Thẻ có `expiresAt`
+mà link không phải `/rebates/` (RBC® Avion® ×3 24/02/2027, Hilton 11/01/2027) còn xa hơn 7 ngày.
+
+**Codex — mình bác (đã kiểm trong code):**
+- *Tangerine® Savings: từ 01/12 `withLiveRate` về 0.30% và bỏ câu khuyến mãi, trong khi người có Client Number tạo trước 30/11
+  vẫn mở tài khoản được trong 60 ngày*: KHÔNG vá. Đúng thiết kế ghi ở comment `withLiveRate` — câu khuyến mãi nói về offer người
+  đọc MỚI không còn đăng ký được; ca "đã có Client Number mà chưa mở tài khoản" quá hẹp để giữ một lời hứa hết hạn trên trang.
+- *`check-rebates` publish lặp khi chạy lại lúc CDA chưa bắt kịp bản vừa ghi*: ghi cùng nội dung (idempotent), entry thẻ không
+  phải `blogPost` nên webhook không gửi newsletter, chỉ purge CDN thêm một lần. Lỗi lệch seed không mang cờ `retryable`, nên
+  runner không tự chạy lại trong vài giây đó — chỉ xảy ra khi có người bấm chạy tay ngay sau. Không vá.
+- Codex mô phỏng 01/12 (mục Canada rỗng, mục Mỹ vẫn hiện, `expire-offers` unpublish đúng một lần) và 09/12 (RBC® Day to Day
+  rời bộ lọc + metadata): sạch.
+
+**Chờ tác giả:** transfer bonus Canada DUY NHẤT (RBC® → Avios® +30%) hết 30/11 → mục Canada rỗng từ 01/12. Tangerine® Savings
+4.50% hết 30/11. Rebate boost hết 30/11 (Scotiabank® Passport™/Momentum® $200 → $100, Gold Amex® $200 → $150 — job ghi
+Contentful rồi đỏ vì seed, sửa seed như 26/11). BMO® Black Friday + RBC® Day to Day hạn 08/12. Venture hết 07/12.
