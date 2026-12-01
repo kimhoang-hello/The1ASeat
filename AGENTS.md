@@ -5624,3 +5624,39 @@ mà link không phải `/rebates/` (RBC® Avion® ×3 24/02/2027, Hilton 11/01/2
 **Chờ tác giả:** transfer bonus Canada DUY NHẤT (RBC® → Avios® +30%) hết 30/11 → mục Canada rỗng từ 01/12. Tangerine® Savings
 4.50% hết 30/11. Rebate boost hết 30/11 (Scotiabank® Passport™/Momentum® $200 → $100, Gold Amex® $200 → $150 — job ghi
 Contentful rồi đỏ vì seed, sửa seed như 26/11). BMO® Black Friday + RBC® Day to Day hạn 08/12. Venture hết 07/12.
+
+## Kiểm toàn diện 01/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `test:reco` (526: 503 pass, 23 skip),
+`audit:links` production (247 trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 11 URL + `www` 308 +
+5 header bảo mật. Không có phiên hay task định kỳ nào chạy song song.
+
+**Đã sửa:**
+- `check-rebates` đỏ 30/11 21:37Z + 01/12 09:28Z: boost rebate hết, FinlyWealth hạ về **$150** (không phải $100 như dự kiến ở
+  mục 26/11 — Finly mở boost mới tới 31/12): Momentum® $200 → $150 (job ghi Contentful 30/11 16:37 Toronto), Passport™ và
+  Gold Amex® $200 → $150 (01/12 04:28 Toronto). Affiliate API 01/12: Momentum/Passport `amount 150`, `regularAmount 100`,
+  `boostEndsAt 31/12`; Gold `amount 150`, không boost. Seed theo luật temporal: đóng bản $200 (`recordedTo` 29/11 cho Momentum,
+  30/11 cho hai thẻ kia), thêm bản $150 đứng trước, kèm `windowText` cho mốc 90/180 ngày. **Không đặt `recordedTo` theo
+  `boostEndsAt` 31/12** (lý do ở mục 26/11). Codex 2 vòng: ĐÚNG cả ba; `validateDataset` 0 lỗi, khoảng ngày nối liền.
+- `npm audit` 1 critical: `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, công bố 01/12 02:58Z, chèn lệnh khi spawn file .bat/.cmd
+  trên Windows) → `npm update cross-spawn` lên 7.1.2 (chỉ lockfile). Chỉ đến qua `eslint` (dev), không vào bundle site; máy dựng
+  và runner không phải Windows nên không dính thật. Đã diff tarball 7.0.6/7.1.2: chỉ đổi `lib/parse.js` + `lib/util/escape.js`,
+  không có install script; người publish vẫn là maintainer cũ.
+
+**Đã kiểm, KHÔNG phải lỗi:**
+- Mục transfer bonus Canada rỗng từ 01/12 (RBC® → Avios® hết 30/11, `expire-offers` 01/12 xanh): `/transfer-bonuses` và khối trang
+  chủ in câu "Hiện chưa có transfer bonus nào cho điểm thẻ Canada", mục Mỹ vẫn hiện. Trang RBC® `/promos/british-airways-bonus.html`
+  vẫn ghi 01–30/11, không gia hạn; tìm web không thấy bonus Canada mới.
+- Tangerine® Savings: trang Tangerine® 0.30%, không promo mới; site in 0.30%, không còn "4.50%" ở trang riêng/danh sách/so sánh
+  (`withLiveRate`). Dữ liệu promo cũ trong `bank-accounts.ts` để nguyên có chủ ý.
+- Bảng lãi Scotiabank® nay ghi "Effective December 1, 2026" cho MomentumPLUS nhưng số không đổi: 0.400% + 0.300% (360 ngày);
+  Money Master 0.01%/0.50%. EQ Bank™ Base Rate 1.50%. RBC® Day to Day $150 "Offer Ends December 8, 2026". National Bank®
+  newcomer vẫn không có bonus. TD® First Class vẫn "up to 160,000". Thẻ có `expiresAt` mà link không phải `/rebates/`
+  (Hilton 11/01, RBC® Avion® ×3 24/02) còn xa hơn 7 ngày.
+- Codex: không caller nào còn gọi base Finly cũ `www.finlywealth.com/api/affiliate/v1` (tắt 14/12) — chỉ còn trong chú thích.
+
+**Chờ tác giả:** Venture (thẻ Mỹ) hết 07/12 — từ 08/12 danh sách thường, trang thẻ và JSON-LD vẫn in credit $300 USD tới khi
+sửa `us-credit-cards.ts` (Codex tái hiện; `check-us-offers` đỏ có chủ ý). BMO® VIPorter®: đoạn "offer Black Friday … đến
+08/12/2026" + chia 50 triệu điểm nằm trong `editorsTakeVi`, `expiresAt` 31/10/2027 nên không job/audit nào báo — phải gỡ tay từ
+09/12. RBC® Day to Day 08/12 tự rời bộ lọc/metadata (sạch). Boost rebate Momentum®/Passport™ hết 31/12 → Finly về $100: job
+ghi Contentful rồi đỏ vì seed, sửa seed như hôm nay. WestJet RBC® $140 → $50 và Neo United® $125 → $100 sau 31/12.

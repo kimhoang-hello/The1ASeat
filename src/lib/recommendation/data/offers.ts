@@ -323,11 +323,40 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "Cashback 10% trong 3 tháng đầu (tối đa $200)",
     headline: null,
     currency: null,
+    // Rebate FinlyWealth hạ $200 → $150 khi boost cũ hết (job check-rebates ghi
+    // Contentful 30/11/2026 16:37 giờ Toronto; Affiliate API xác nhận 01/12:
+    // `amount 150`, `regularAmount 100`, boost mới tới 31/12). Bản ghi mới như
+    // bản dưới, offer giữ nguyên.
+    startDate: "2026-11-02",
+    recordedFrom: "2026-11-30",
+    recordedAt: "2026-11-30",
+    verifiedAt: "2026-12-01",
+    endDate: "2027-04-30",
+    feeFirstYear: 0,
+    rebate: 150,
+    components: [
+      {
+        type: "statement_credit",
+        cash: 200,
+        spend: 2000,
+        windowDays: 90,
+        windowText: "trong 3 tháng đầu",
+        note: "Hoàn 10% cho mọi chi tiêu, áp dụng cho tối đa $2,000 chi tiêu",
+      },
+      { type: "fee_waiver", cash: 120, note: "Miễn annual fee $120 năm đầu, kể cả thẻ phụ" },
+    ],
+  },
+  {
+    slug: "scotiabank-momentum-visa-infinite-plus",
+    name: "Cashback 10% trong 3 tháng đầu (tối đa $200)",
+    headline: null,
+    currency: null,
     // Rebate FinlyWealth nâng $150 → $200 (job check-rebates ghi Contentful
     // 25/11/2026 21:57 giờ Toronto; Affiliate API xác nhận 26/11: boost tới
     // 30/11, mức thường $100). Bản ghi mới như bản dưới, offer giữ nguyên.
     startDate: "2026-11-02",
     recordedFrom: "2026-11-25",
+    recordedTo: "2026-11-29",
     recordedAt: "2026-11-25",
     verifiedAt: "2026-11-25",
     endDate: "2027-04-30",
@@ -480,11 +509,32 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "Đến 65,000 điểm Scene+™",
     headline: 65000,
     currency: "scene-plus",
+    // Rebate FinlyWealth hạ $200 → $150 khi boost hết 30/11 (job check-rebates
+    // ghi Contentful 01/12/2026 04:28 giờ Toronto; Affiliate API xác nhận cùng
+    // sáng: `amount 150`, không còn boost). Bản ghi mới như bản dưới, offer giữ
+    // nguyên.
+    startDate: "2026-11-02",
+    recordedFrom: "2026-12-01",
+    recordedAt: "2026-12-01",
+    verifiedAt: "2026-12-01",
+    endDate: "2027-01-03",
+    rebate: 150,
+    components: [
+      { type: "spend_threshold", points: 40000, spend: 2000, windowDays: 90, windowText: "trong 3 tháng đầu" },
+      { type: "spend_threshold", points: 25000, spend: 7500, windowDays: 365 },
+    ],
+  },
+  {
+    slug: "scotiabank-gold-amex",
+    name: "Đến 65,000 điểm Scene+™",
+    headline: 65000,
+    currency: "scene-plus",
     // Rebate FinlyWealth nâng $150 → $200 (job check-rebates ghi Contentful
     // 22/11/2026 19:59 giờ Toronto; `<title>` trang /rebates/ xác nhận 23/11).
     // Bản ghi mới như bản dưới, offer giữ nguyên.
     startDate: "2026-11-02",
     recordedFrom: "2026-11-22",
+    recordedTo: "2026-11-30",
     recordedAt: "2026-11-22",
     verifiedAt: "2026-11-22",
     endDate: "2027-01-03",
@@ -1429,11 +1479,35 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "Đến 45,000 điểm Scene+™",
     headline: 45000,
     currency: "scene-plus",
+    // Rebate FinlyWealth hạ $200 → $150 khi boost cũ hết (job check-rebates ghi
+    // Contentful 01/12/2026 04:28 giờ Toronto; Affiliate API xác nhận cùng
+    // sáng: `amount 150`, `regularAmount 100`, boost mới tới 31/12). Bản ghi mới
+    // như bản dưới, offer giữ nguyên.
+    startDate: "2026-11-02",
+    recordedFrom: "2026-12-01",
+    recordedAt: "2026-12-01",
+    verifiedAt: "2026-12-01",
+    endDate: "2027-01-03",
+    rebate: 150,
+    components: [
+      { type: "spend_threshold", points: 15000, spend: 3000, windowDays: 90, windowText: "trong 3 tháng đầu" },
+      { type: "spend_threshold", points: 20000, spend: 10000, windowDays: 180, windowText: "trong 6 tháng đầu" },
+      // Thưởng NĂM khi chi $40,000 — như các bản dưới, 10,000 điểm này KHÔNG
+      // được cộng vào "mức dùng được" mặc định.
+      { type: "spend_threshold", points: 10000, spend: 40000, windowDays: 365 },
+    ],
+  },
+  {
+    slug: "scotiabank-passport-visa-infinite",
+    name: "Đến 45,000 điểm Scene+™",
+    headline: 45000,
+    currency: "scene-plus",
     // Rebate FinlyWealth nâng $150 → $200 (job check-rebates ghi Contentful
     // 25/11/2026 21:57 giờ Toronto; Affiliate API xác nhận 26/11: boost tới
     // 30/11, mức thường $100). Bản ghi mới như bản dưới, offer giữ nguyên.
     startDate: "2026-11-02",
     recordedFrom: "2026-11-25",
+    recordedTo: "2026-11-30",
     recordedAt: "2026-11-25",
     verifiedAt: "2026-11-25",
     endDate: "2027-01-03",
