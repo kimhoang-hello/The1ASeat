@@ -5660,3 +5660,10 @@ sửa `us-credit-cards.ts` (Codex tái hiện; `check-us-offers` đỏ có chủ
 08/12/2026" + chia 50 triệu điểm nằm trong `editorsTakeVi`, `expiresAt` 31/10/2027 nên không job/audit nào báo — phải gỡ tay từ
 09/12. RBC® Day to Day 08/12 tự rời bộ lọc/metadata (sạch). Boost rebate Momentum®/Passport™ hết 31/12 → Finly về $100: job
 ghi Contentful rồi đỏ vì seed, sửa seed như hôm nay. WestJet RBC® $140 → $50 và Neo United® $125 → $100 sau 31/12.
+
+## Vá nốt `minimatch` dev-only (02/12/2026)
+
+`npm audit` báo 1 high: `minimatch` 11.0.4 (override lồng dưới `@typescript-eslint/typescript-estree`, đặt 04/11) dính
+GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 (vá ở 11.0.8+). Nâng override lên `11.0.10` (commit 5f10fd3);
+gate + Codex xanh, `npm audit` = 0. Chỉ nằm trong công cụ lint, không vào bundle site. Bài học: override ghim cứng sẽ tự thành
+lỗ hổng khi advisory mới ra — lượt quét sau cứ nâng bản ghim, đừng tưởng gói đã "xong". hPanel lượt này đòi đăng nhập lại, không đọc được.
