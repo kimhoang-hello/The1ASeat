@@ -5667,3 +5667,30 @@ ghi Contentful rồi đỏ vì seed, sửa seed như hôm nay. WestJet RBC® $14
 GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 (vá ở 11.0.8+). Nâng override lên `11.0.10` (commit 5f10fd3);
 gate + Codex xanh, `npm audit` = 0. Chỉ nằm trong công cụ lint, không vào bundle site. Bài học: override ghim cứng sẽ tự thành
 lỗ hổng khi advisory mới ra — lượt quét sau cứ nâng bản ghim, đừng tưởng gói đã "xong". hPanel lượt này đòi đăng nhập lại, không đọc được.
+
+## Kiểm toàn diện định kỳ 02/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
+trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 9 URL + `www` 308 + 5 header bảo mật. Job GitHub
+02/12 xanh hết; hai lượt `check-rebates` đỏ 30/11 + 01/12 đã xử lý ở mục 01/12. `audit:health` không có mục "Nhắc" nào.
+
+**Đã sửa:**
+- **Tangerine® Savings 4.50% gia hạn tới 31/03/2027** (Client Number tạo 28/07/2026 – 31/03/2027; trang sản phẩm bằng browser +
+  link điều khoản, tham số `dd` giải base64 ra `CED;2027,2,31` — tháng tính từ 0). Site đã tự về 0.30% từ 01/12 theo
+  `ratePromoEndsOn` cũ 30/11, nên người đọc thấy mức thường trong khi offer vẫn chạy. Đổi `ratePromoEndsOn` → `2027-03-31` +
+  ngày trong `promoNoteVi`. Codex 2 vòng: ĐÚNG; mọi chỗ in lãi đi qua `withLiveRate`, không có chỗ chép tay nào khác.
+  **Bài học:** `ratePromoEndsOn` hết hạn ≠ offer hết — ngân hàng hay gia hạn sát ngày; hôm sau ngày hết hạn phải mở lại trang.
+- **`api/revalidate`: nhánh `notify_failed` (fetch tới Kit ném) nay ghi log** kèm slug bài. Hành vi giữ nguyên (200, giữ claim —
+  quyết định ở mục "Quyết định có chủ ý"), nhưng trước đó nhánh này im hẳn, lượt giao lại chỉ thấy `already_broadcast`, nên bài
+  Deals có thể mất bản tin không dấu vết (Codex tái hiện bằng lỗi DNS). Vòng bác bản vá bắt được bản đầu HỎNG: log nguyên `err`
+  có thể chép giá trị `X-Kit-Api-Key` khi header lỗi, và nội suy nhãn không phải chuỗi có thể ném → 500. Bản cuối chỉ ghi
+  `err.name`, nhãn phải là string, cả khối log bọc `try`. Codex vòng 3: ĐÚNG. **Đừng đổi lại thành log `err`/`err.message`.**
+
+**Đã kiểm, KHÔNG phải lỗi:** Simplii™ HISA 5.00% "Offer ends January 31, 2027"; EQ Bank™ Base Rate 1.50%; RBC® Day to Day $150
+"Offer Ends December 8, 2026"; National Bank® newcomer vẫn không có bonus; bảng lãi Scotiabank® (Money Master "Effective
+February 13, 2026"; HISA "Effective November 4, 2026" — site không có HISA). TD® First Class vẫn "up to 160,000" (elevated
+không ngày duy nhất). Thẻ có `expiresAt` mà link không phải `/rebates/` (Hilton 11/01, RBC® Avion® ×3 24/02) còn xa hơn 7 ngày.
+Tài khoản bonus không ngày (Wealthsimple® ×2, Neo™, KOHO ×3): offer qua Finly, mục 31/10.
+
+**Chờ tác giả:** Venture (thẻ Mỹ) hết 07/12. BMO® VIPorter® gỡ tay câu Black Friday trong `editorsTakeVi` từ 09/12. RBC® Day to
+Day 08/12 tự rời bộ lọc. Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và Neo United® $125 → $100 sau 31/12.

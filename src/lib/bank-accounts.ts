@@ -624,9 +624,12 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     monthlyFee: 0,
     interestRate: 4.5,
     regularRate: 0.3,
-    ratePromoEndsOn: "2026-11-30",
+    // Tangerine® gia hạn offer: Client Number tạo 28/07/2026 – 31/03/2027
+    // (trang sản phẩm + điều khoản, rà 02/12/2026). Hạn cũ 30/11/2026 làm
+    // trang tự về 0.30% từ 01/12 dù offer vẫn chạy.
+    ratePromoEndsOn: "2027-03-31",
     promoNoteVi:
-      "4.50% là lãi khuyến mãi 153 ngày (khoảng 5 tháng) kể từ ngày bạn làm xong các điều kiện, chỉ tính trên phần số dư tới $1,000,000, cộng gộp mọi Eligible Savings Account cùng loại tiền tệ. Dành cho khách hàng mới mở tài khoản tiết kiệm đủ điều kiện trong vòng 60 ngày kể từ khi có Client Number; offer chạy 28/07/2026 – 30/11/2026. Hết kỳ khuyến mãi thì về mức thường 0.30%.",
+      "4.50% là lãi khuyến mãi 153 ngày (khoảng 5 tháng) kể từ ngày bạn làm xong các điều kiện, chỉ tính trên phần số dư tới $1,000,000, cộng gộp mọi Eligible Savings Account cùng loại tiền tệ. Dành cho khách hàng mới mở tài khoản tiết kiệm đủ điều kiện trong vòng 60 ngày kể từ khi có Client Number; offer chạy 28/07/2026 – 31/03/2027. Hết kỳ khuyến mãi thì về mức thường 0.30%.",
     keyBenefitsVi: [
       "Không monthly fee, không yêu cầu số dư tối thiểu",
       "Giao dịch và Interac e-Transfer® không giới hạn",

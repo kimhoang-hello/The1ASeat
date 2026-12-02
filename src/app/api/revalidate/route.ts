@@ -135,12 +135,31 @@ export async function POST(request: NextRequest) {
       entry?.fields?.slug?.[LOCALE] ?? entry?.fields?.titleVi?.[LOCALE] ?? entry?.sys?.id;
     try {
       newPostNotified = await maybeNotifyNewPost(payload, deadline);
-    } catch {
+    } catch (err) {
       // Ném ra ở đâu thì không biết được: có thể Kit đã nhận broadcast rồi mới
       // mất response. Ghi thành trạng thái riêng chứ không để nguyên
       // "no_payload" — nhầm nó thành "chưa gửi gì" là mở đường cho một lần
       // retry gửi bản tin lần thứ hai.
       newPostNotified = "notify_failed";
+      // Nhánh này trả 200 và giữ chỗ, nên lượt giao lại chỉ thấy
+      // `already_broadcast`: runtime log là dấu vết duy nhất (Codex 02/12/2026
+      // tái hiện bằng lỗi DNS trước khi request tới Kit). Nhánh Kit 5xx đã có
+      // log riêng; nhánh này trước đó im hẳn.
+      //
+      // Chỉ ghi TÊN lỗi, không ghi `err`/`message`: lỗi dựng header của `fetch`
+      // có thể chép nguyên giá trị `X-Kit-Api-Key` vào message. Nhãn lấy từ
+      // payload nên có thể không phải chuỗi — nội suy nó có thể ném, và lỗi
+      // ở đây không được đổi 200 thành 500 (Codex vòng bác bản vá 02/12/2026).
+      try {
+        const label = typeof missedPostLabel === "string" ? missedPostLabel : "(không đọc được slug)";
+        const kind = err instanceof Error ? err.name : typeof err;
+        console.error(
+          `[revalidate] bài "${label}": gửi bản tin ném lỗi (${kind}), không biết Kit đã nhận hay chưa.` +
+            " KIỂM TRONG KIT — chưa có bản tin thì gửi tay.",
+        );
+      } catch {
+        // Không để dòng log làm hỏng phản hồi của webhook.
+      }
     }
   }
 
