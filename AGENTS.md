@@ -5694,3 +5694,42 @@ Tài khoản bonus không ngày (Wealthsimple® ×2, Neo™, KOHO ×3): offer qu
 
 **Chờ tác giả:** Venture (thẻ Mỹ) hết 07/12. BMO® VIPorter® gỡ tay câu Black Friday trong `editorsTakeVi` từ 09/12. RBC® Day to
 Day 08/12 tự rời bộ lọc. Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và Neo United® $125 → $100 sau 31/12.
+
+## Kiểm toàn diện 03/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 9 audit nội dung, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production
+(247 trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 11 URL + `www` 308 + 5 header bảo mật. Job GitHub
+02–03/12 xanh hết. `audit:health` không có mục "Nhắc". Quét trình duyệt bản build cục bộ (`next start -p 3100`, puppeteer-core
+headless, 6 worker, chặn GA4): 247 trang × 320px + 1440px — 0 lỗi console, 0 tràn ngang, 0 ảnh hỏng, 0 request lỗi. Task
+`ghe-1a-canh-offer-the-my` chạy song song trong cùng thư mục (14:34Z, commit `c1e752c`); mình đợi nó push rồi mới push.
+
+**Đã sửa — `expire-offers` dùng hai "hôm nay" khi lượt chạy vắt qua nửa đêm Toronto** (Codex tìm, mô phỏng mốc 03/01/2027):
+`today` (kiểm copy offer thường) chốt một lần, còn `hasExpired` tự đọc đồng hồ ở mỗi lời gọi. Lượt bắt đầu 23:59 ngày 03/01
+chọn Passport™/Gold Amex® bằng ngày 04/01 nhưng kiểm copy bằng ngày 03/01, nên câu "tới 03/01/2027" không bị coi là ngày đã
+qua; nếu Finly chưa đổi số thì job xoá `expiresAt`, giữ copy cũ, trả 200 — và không lượt nào còn tìm ra thẻ. Cron 20:00Z
+thường bị dời tới ~05:00Z (lượt 02/12 chạy 05:11Z), nên không phải lý thuyết. Vá: `hasExpired(dateStr, today?)`; route chốt
+`today` MỘT lần, TRƯỚC `nowIso` của truy vấn CMA (để thẻ nào hết hạn theo `today` cũng đã nằm trong truy vấn), truyền vào cả 5
+lời gọi. Mọi caller khác của `hasExpired` vẫn một đối số, hành vi không đổi. Codex: ĐÚNG; vòng bác bắt thêm ca `nowIso` chốt
+trước `today` → báo lỗi đối chiếu sai lời một lượt, đã vá bằng cách đảo thứ tự. Giá phải trả có chủ ý: thẻ hết hạn đúng lúc
+lượt đang chạy qua nửa đêm được gỡ ở lượt SAU, không phải lượt đó.
+
+**Codex báo, mình KHÔNG vá:**
+- *`sync-videos` không giải mã tham chiếu ký tự số (`&#x2014;`) trong tiêu đề*: feed thật của kênh (03/12, 16 tiêu đề) xuất ký
+  tự UTF-8 trực tiếp, không có `&#`; 30 tiêu đề video trong Contentful không có entity nào. Codex vòng bác không đưa được mẫu
+  feed thật. Lý thuyết, không vá.
+- *Hai đoạn "Các thẻ tốt nhất" (`/tot-nhat/offers` Gold Amex® "hiện tại lên đến 65,000", `/tot-nhat/travel` Passport™ "hiện lên
+  đến 45,000") vẫn in số cũ sau 03/01/2027*: đúng thiết kế ở đầu `best-cards.ts` — `bestCardsProseDrift` trong `check-rebates`
+  đỏ khi số rời entry. NHƯNG Codex chứng minh drift im lặng nếu copy offer thường mà `expire-offers` khôi phục còn nhắc số cũ ở
+  đâu đó (vd. "từng có 65,000 điểm" trong editor's take) — haystack là cả entry. Vì vậy ghi thành việc tay, không tin job.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day $150 "Offer Ends December 8, 2026"; National Bank® newcomer "promotion ended"
+(trang tự ẩn bonus, khối điều kiện giữ CÓ CHỦ Ý — comment ở `bank-accounts/[slug]/page.tsx`); EQ Bank™ Base Rate 1.50% / 3.00%;
+TD® First Class "up to 160,000" (dòng "Offer expires December 29, 2026" là offer mortgage); Wealthsimple® "up to 2.25%"; KOHO
+Everything 3.5%. Thẻ Canada có `expiresAt` gần nhất: Gold Amex® + Passport™ 03/01/2027 (link `/rebates/`), Hilton 11/01 (không
+phải `/rebates/`, đỏ có chủ ý) — đều còn xa hơn 7 ngày. Codex mô phỏng 07–09/12, 14/12 (base Finly cũ tắt), 31/12 → 01/01
+(đổi năm: engine, lịch sử offer, `lastmod`, meta), 11–12/01: sạch.
+
+**Chờ tác giả:** Venture (thẻ Mỹ) hết 07/12. BMO® VIPorter® gỡ tay câu Black Friday trong `editorsTakeVi` từ 09/12. **04/01/2027:
+mở `/credit-cards/tot-nhat/offers` và `/tot-nhat/travel`, viết lại đoạn Gold Amex® (65,000) và Passport™ (45,000/35,000/$350)
+theo offer mới — đừng chờ `check-rebates` đỏ.** Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và Neo
+United® $125 → $100 sau 31/12. hPanel đòi đăng nhập lại (task quét lỗ hổng 02/12 và 03/12 đều không đọc được).

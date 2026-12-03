@@ -63,6 +63,23 @@ async function handleExpire(request: NextRequest) {
 
   const client = cmaClient(spaceId, managementToken);
 
+  // MỘT ngày cho cả lượt chạy. Trước 03/12/2026 `today` (dùng để kiểm copy
+  // offer thường) chốt một lần, còn `hasExpired` tự đọc đồng hồ ở mỗi lần gọi.
+  // Lượt chạy vắt qua nửa đêm Toronto thì chọn thẻ bằng ngày MỚI ("03/01 đã
+  // qua") nhưng kiểm copy bằng ngày CŨ ("tới 03/01/2027" chưa qua): copy
+  // elevated lọt qua `standingCopyProblems`, job xoá `expiresAt` và trả 200 —
+  // từ đó không lượt nào còn tìm ra thẻ, câu "tới 03/01/2027" nằm mãi trên
+  // site. Cron 20:00Z hay bị GitHub dời tới quanh 05:00Z (nửa đêm EST), nên
+  // ca này không phải lý thuyết. Codex tái hiện 03/12/2026.
+  //
+  // Chốt TRƯỚC `nowIso`: ngày chốt khi đó không bao giờ muộn hơn mốc của truy
+  // vấn CMA, nên thẻ nào `hasExpired(…, today)` coi là hết hạn cũng đã nằm
+  // trong truy vấn — với `expiresAt` lưu ở UTC hoặc giờ Toronto (03/12/2026 mọi
+  // entry đều là `T00:00-04:00`/`-05:00`). Một mốc lưu ở múi giờ phía tây
+  // Toronto (vd. `-08:00`) vẫn có thể vào truy vấn trễ vài giờ: chỉ là một lượt
+  // báo lỗi đối chiếu tạm, lượt sau tự hết, không gỡ sớm hay bỏ sót thẻ nào.
+  const today = todayInSiteZone();
+
   // Truy vấn thô lấy dư một chút; `hasExpired` mới là chỗ quyết định. Riêng
   // `[lte]=now` là không đủ đúng: 14/15 entry lưu mốc `00:00` đầu ngày, nên
   // ngay 00:00 của chính cái ngày mà trang bảo "còn hạn", entry đã lọt vào
@@ -81,11 +98,10 @@ async function handleExpire(request: NextRequest) {
   // thứ người đọc thật sự nhìn thấy — cùng cách check-rebates đã phải sửa.
   const liveExpiredSlugs = new Set(
     (await fetchContentfulCreditCardOffers())
-      .filter((offer) => offer.expiresAt && hasExpired(offer.expiresAt))
+      .filter((offer) => offer.expiresAt && hasExpired(offer.expiresAt, today))
       .map((offer) => offer.slug),
   );
 
-  const today = todayInSiteZone();
   const movedToOther: string[] = [];
   const restored: { slug: string; from: string }[] = [];
   const unpublished: string[] = [];
@@ -96,7 +112,7 @@ async function handleExpire(request: NextRequest) {
   for (const card of cards) {
     const slug = field<string>(card, "slug") ?? card.sys.id;
     const expiresAt = field<string>(card, "expiresAt");
-    if (expiresAt && !hasExpired(expiresAt)) continue;
+    if (expiresAt && !hasExpired(expiresAt, today)) continue;
     // Đánh dấu SAU khi qua `hasExpired`, không phải lúc lấy ra khỏi truy vấn.
     // Truy vấn so mốc thời gian còn `hasExpired` so theo ngày Toronto, nên một
     // draft gia hạn tới `00:00` hôm nay vẫn lọt vào truy vấn rồi bị bỏ qua ở
@@ -261,7 +277,7 @@ async function handleExpire(request: NextRequest) {
     // Không có trong CDA: entry đã publish nhưng bản đang phục vụ không thấy —
     // slug bị đổi trong draft, hoặc CDN chưa kịp. Dừng lại, đừng gỡ mò.
     if (!liveExpiresAt) continue;
-    if (!hasExpired(liveExpiresAt)) continue;
+    if (!hasExpired(liveExpiresAt, today)) continue;
     // Cùng cửa với vòng thẻ ở trên. CDA đọc TRƯỚC `listEntries`, nên nếu tác
     // giả gia hạn tới `00:00` hôm nay và publish lọt vào giữa hai lượt đọc,
     // `liveExpiresAt` là hạn cũ còn entry (và `sys.version` gửi kèm DELETE) đã
@@ -269,7 +285,7 @@ async function handleExpire(request: NextRequest) {
     // lần publish đó. Hạn trong chính entry còn sống thì đừng gỡ; vòng đối
     // chiếu bên dưới báo lỗi nếu site thật sự vẫn treo hạn cũ.
     const draftExpiresAt = field<string>(bonus, "expiresAt");
-    if (draftExpiresAt && !hasExpired(draftExpiresAt)) continue;
+    if (draftExpiresAt && !hasExpired(draftExpiresAt, today)) continue;
 
     consideredBonusSlugs.add(slug);
     try {
@@ -284,7 +300,7 @@ async function handleExpire(request: NextRequest) {
   // đã hết hạn nhưng draft mang ngày khác nên không lọt vào truy vấn CMA. Site
   // vẫn treo bonus chết, và không lượt nào tự tìm ra nếu không đối chiếu ở đây.
   for (const [slug, expiresAt] of liveBonusExpiry) {
-    if (consideredBonusSlugs.has(slug) || !hasExpired(expiresAt)) continue;
+    if (consideredBonusSlugs.has(slug) || !hasExpired(expiresAt, today)) continue;
     errors.push({
       slug,
       message:
