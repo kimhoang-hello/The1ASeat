@@ -5793,3 +5793,14 @@ bộ lọc, metadata, JSON-LD), 14/12 (base Finly cũ tắt — không caller n�
 `editorsTakeVi` từ 09/12. 04/01/2027: viết lại đoạn Gold Amex®/Passport™ ở hai trang "Các thẻ tốt nhất", và đọc lại PDF lãi Savings
 Amplifier của BMO®. Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và Neo United® $125 → $100 sau 31/12.
 hPanel: Chrome bị đăng xuất khỏi Hostinger (task quét lỗ hổng 03–04/12 không đọc được).
+
+## Vá `mysql2` 3.24.4 → 3.26.1 và `flatted` 3.4.4 → 3.6.1 (04/12/2026)
+
+hPanel (quét 04/12 15:02) báo 6 lỗ hổng mà `npm audit` cùng lúc báo 0: `mysql2` GHSA-f763-mv98-7rv9 (High, SQL injection khi
+server bật `NO_BACKSLASH_ESCAPES`, vá ở 3.25.0), GHSA-mccj-fxgw-vqw2 + GHSA-cc6q-ch5m-cffx (Moderate, vá ở 3.26.0); `flatted`
+×3 (DoS, vá ở 3.5.0, chỉ dưới eslint). Commit `470d604`; quét lại 15:14 sạch. Phơi nhiễm thật thấp: `mysql.ts` tự đặt
+`sql_mode` phiên KHÔNG có `NO_BACKSLASH_ESCAPES`; production là MariaDB 11.8.9 nên không đi đường lấy khoá RSA của
+`caching_sha2_password`. **mysql2 ≥3.26 từ chối lấy khoá RSA khi không có TLS** (`PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`) — vô hại
+với MariaDB, nhưng nếu có ngày đổi sang MySQL 8 thì phải bật `ssl` hoặc `serverPublicKey`. Trước khi push đã chạy 53 test kho
+trên MariaDB 11.8.9 cục bộ (`ghe-reco-db`, cổng 3307) với driver mới: 52 pass, 1 skip — Hostinger deploy song song với CI nên
+đừng trông vào CI để bắt lỗi kết nối DB.
