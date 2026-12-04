@@ -201,13 +201,17 @@ const RBC_600_CONDITIONS = [
  * Offer $1,100 của BMO® cho Performance và Premium (kể cả BMO NewStart®), đọc
  * 03/11/2026 ở trang /bank-accounts/new-bank-account-offers-and-promotions/ và
  * phần hỏi đáp cùng trang. Ba phần cộng lại; điều khoản đầy đủ là PDF của BMO®.
+ * Đọc lại 04/12/2026 ở hai PDF (edb-chequing-terms-and-conditions-en.pdf,
+ * savings-amplifier-promotional-interest-rate-offer-en.pdf): hạn trả thưởng là
+ * 30/10/2027 theo PDF, KHÔNG phải 30/06 như phần hỏi đáp; lãi 5.10% chỉ cho
+ * tài khoản mở online 01/12/2026 – 03/01/2027, đợt sau phải đọc lại.
  */
 const BMO_1100_CONDITIONS = [
-  "$800: mở và nạp tiền vào tài khoản Performance hoặc Premium mới trước 01/03/2027, set up direct deposit định kỳ từ $500 trước 30/04/2027, và cũng trước 30/04/2027 làm thêm 1 việc: thanh toán 2 hoá đơn từ $50 cho 2 bên nhận khác nhau qua online hoặc mobile banking, hoặc set up 2 pre-authorized debit từ $50 của 2 bên khác nhau.",
-  "$200 nữa: mở Savings Amplifier Account trước 01/03/2027, nạp từ $10,000 trong 30 ngày đầu, giữ mức đó 4 tháng (hưởng lãi khuyến mãi 5.00%) rồi thêm 90 ngày nữa.",
+  "$800: mở và nạp tiền vào tài khoản Performance hoặc Premium mới chậm nhất 01/03/2027, set up direct deposit định kỳ từ $500 chậm nhất 30/04/2027, và cũng trong hạn đó làm thêm 1 việc: thanh toán 2 hoá đơn từ $50 cho 2 bên nhận khác nhau qua online hoặc mobile banking, hoặc set up 2 pre-authorized debit từ $50 của 2 bên khác nhau.",
+  "$200 nữa: mở Savings Amplifier Account chậm nhất 01/03/2027, nạp tổng cộng từ $10,000 trong 30 ngày đầu, rồi giữ số dư cuối ngày từ $10,000 liên tục 180 ngày sau đó. Mở online trong khoảng 01/12/2026 – 03/01/2027 thì 120 ngày đầu hưởng lãi 5.10% (0.40% thường + 4.70% khuyến mãi).",
   "$100 nữa: mở và nạp tiền tài khoản chequing lẫn savings đủ điều kiện, và được duyệt một thẻ tín dụng BMO® đủ điều kiện (miễn annual fee năm đầu).",
   "Hiện có tài khoản chequing BMO®, hoặc đã đóng tài khoản BMO® trong khoảng 03/11/2025 – 01/03/2027, thì không đủ điều kiện. Mở nhiều tài khoản cũng chỉ tài khoản đầu tiên được tính.",
-  "Bonus chequing và savings vào tài khoản trước 30/06/2027.",
+  "Bonus chequing và savings vào tài khoản chậm nhất 30/10/2027.",
 ];
 
 export const BANK_ACCOUNTS: BankAccount[] = [
@@ -392,7 +396,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     keyBenefitsVi: [
       "Không cần credit history ở Canada để mở tài khoản",
       "Giao dịch và Interac e-Transfer® không giới hạn",
-      "Kèm membership Walmart+ tới 12 tháng khi mở trước 01/03/2027",
+      "Kèm membership Walmart+ tới 12 tháng khi mở chậm nhất 01/03/2027",
     ],
     // BMO® đã bỏ /en-ca/main/personal/newcomers-to-canada/ (404). Trang tài
     // khoản cho người mới định cư — chỗ nói về chính NewStart® — là link dưới
@@ -439,7 +443,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     keyBenefitsVi: [
       "Giao dịch debit không giới hạn",
       "Interac e-Transfer® miễn phí, không giới hạn số lần",
-      "Kèm membership Walmart+ tới 12 tháng khi mở trước 01/03/2027",
+      "Kèm membership Walmart+ tới 12 tháng khi mở chậm nhất 01/03/2027",
     ],
     // ".../performance-plan/" đã 404; BMO® rút gọn còn ".../performance/".
     url: "https://www.bmo.com/en-ca/main/personal/bank-accounts/chequing-accounts/performance/",
@@ -463,9 +467,9 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     bonusLabelVi: "Tối đa $300 Tech Reward",
     bonusExpiresOn: "2027-03-01",
     bonusConditionsVi: [
-      "Đủ tuổi trưởng thành ở tỉnh bạn sống và học toàn thời gian tại đại học, cao đẳng hoặc trường nghề trước 01/03/2027.",
+      "Đủ tuổi trưởng thành ở tỉnh bạn sống và học toàn thời gian tại đại học, cao đẳng hoặc trường nghề chậm nhất 01/03/2027.",
       "Chưa có tài khoản chequing chính (CAD hoặc USD) hay interest chequing nào ở BMO®; đóng tài khoản cũ trong đợt rồi mở lại cũng không được.",
-      "Mở chequing CAD mới với Performance Plan ($0/tháng cho sinh viên) hoặc Premium Plan ($13/tháng cho sinh viên) theo chương trình giảm phí cho sinh viên, khai email hợp lệ và nạp tiền (bao nhiêu cũng được) trước 01/03/2027.",
+      "Mở chequing CAD mới với Performance Plan ($0/tháng cho sinh viên) hoặc Premium Plan ($13/tháng cho sinh viên) theo chương trình giảm phí cho sinh viên, khai email hợp lệ và nạp tiền (bao nhiêu cũng được) chậm nhất 01/03/2027.",
       "Tài khoản chung (joint) không được thưởng nếu người đứng tên cùng đang có hoặc vừa đóng chequing BMO® trong đợt; tài khoản đứng tên một người mà sau đó thêm một khách đang có chequing BMO® cũng mất thưởng.",
       "Trong 30 ngày kể từ khi mở, làm ít nhất 2 trong 3 việc: gửi hoặc nhận 2 lần Interac e-Transfer®, trả 1 hoá đơn qua online/mobile banking, cài 1 pre-authorized debit.",
       "BMO® gửi email trong vòng 90 ngày sau khi đủ điều kiện; link chọn phần thưởng Best Buy hết hạn sau 30 ngày.",

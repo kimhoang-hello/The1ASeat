@@ -107,6 +107,21 @@ const bonvoyChange = (
   recordedAt: BONVOY_CHANGE_KNOWN,
 });
 
+/**
+ * Wealthsimple® đổi luật miễn phí thẻ từ 28/04/2026 (trang trợ giúp, đọc
+ * 04/12/2026): hạng Premium/Generation của HỘ GIA ĐÌNH không còn tự miễn phí;
+ * phải CÁ NHÂN có từ $100,000 tài sản ở Wealthsimple®, hoặc nhận từ $4,000
+ * direct deposit đủ điều kiện trong tháng. Bản cũ vào kho đã sai, đóng lại ngày
+ * trước lần kiểm; bản mới nằm cạnh, nguồn là trang chính chủ.
+ */
+const WS_FEE_CHECK = "2026-12-04";
+const BEFORE_WS_FEE_CHECK = "2026-12-03";
+const wsFeeRule = (extra: Omit<SeedOpts, "source" | "from"> = {}): SeedOpts => ({
+  ...extra,
+  source: "https://help.wealthsimple.com/hc/en-ca/articles/31614256039835-Apply-for-a-Wealthsimple-credit-card",
+  from: WS_FEE_CHECK,
+});
+
 const amexUrl = (path: string) => `https://www.americanexpress.com/en-ca/${path}/`;
 const scotiaUrl = (path: string) => `https://www.scotiabank.com/ca/en/personal/credit-cards/${path}.html`;
 const tdUrl = (path: string) => `https://www.td.com/ca/en/personal-banking/products/credit-cards/${path}`;
@@ -409,7 +424,8 @@ const BY_PRODUCT: Record<string, BenefitSeed[]> = {
     ["rental-car-insurance", 65000, { text: "31 ngày, xe đến $65,000" }],
     ["trip-cancellation-insurance", 1500],
     ["travel-medical-insurance", 2000000, { text: "14 ngày, dưới 65 tuổi" }],
-    ["annual-fee-waiver-conditional", null, { text: "Hạng Premium/Generation hoặc chuyển ≥$4,000/tháng" }],
+    ["annual-fee-waiver-conditional", null, { text: "Hạng Premium/Generation hoặc chuyển ≥$4,000/tháng", to: BEFORE_WS_FEE_CHECK }],
+    ["annual-fee-waiver-conditional", null, wsFeeRule({ text: "Từ $100,000 tài sản đứng tên mình ở Wealthsimple® hoặc ≥$4,000 direct deposit/tháng" })],
     ["baggage-insurance", 1250, issuer(SRC.wealthsimple, { text: "trễ hoặc thất lạc, mỗi chuyến" })],
   ],
 
@@ -423,7 +439,8 @@ const BY_PRODUCT: Record<string, BenefitSeed[]> = {
     ["baggage-insurance", 1000, issuer(SRC.wealthsimple, { text: "trễ hoặc thất lạc, mỗi chuyến" })],
     ["trip-cancellation-insurance", 1000],
     ["mobile-device-insurance", 1000],
-    ["annual-fee-waiver-conditional", null, { text: "Hạng Premium/Generation hoặc chuyển ≥$4,000/tháng" }],
+    ["annual-fee-waiver-conditional", null, { text: "Hạng Premium/Generation hoặc chuyển ≥$4,000/tháng", to: BEFORE_WS_FEE_CHECK }],
+    ["annual-fee-waiver-conditional", null, wsFeeRule({ text: "Từ $100,000 tài sản đứng tên mình ở Wealthsimple® hoặc ≥$4,000 direct deposit/tháng" })],
     ["free-supplementary-card"],
   ],
 

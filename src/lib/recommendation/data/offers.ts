@@ -1241,10 +1241,11 @@ const OFFER_SEEDS: OfferSeed[] = [
       { type: "fee_waiver", cash: 139 },
     ],
     // TD® rao "đến $600 giá trị"; các thành phần đếm được ở đây cộng lại là
-    // $489. Khoảng chênh đó là phần TD® tính bằng tiền hoàn của tỷ lệ thường
-    // trong năm đầu, tức nó phụ thuộc vào người dùng chi bao nhiêu — đúng thứ
-    // §11 nói phải tách khỏi mức chắc chắn nhận được, chứ không phải một con
-    // số thiếu.
+    // $489. Chú thích của TD® (đọc 04/12/2026) kê $189 miễn phí năm đầu cho thẻ
+    // chính ($139) VÀ thẻ phụ đầu tiên ($50), $350 cashback 10%, và $89 giá trị
+    // membership Deluxe TD Auto Club. Phần chênh là phí thẻ phụ (chỉ có khi mở
+    // thẻ phụ) và membership TD® tự định giá — không phải tiền mặt chắc chắn
+    // nhận, nên engine không đếm.
   },
   {
     slug: "wealthsimple-visa-infinite-privilege",
@@ -1631,7 +1632,7 @@ const OFFER_SEEDS: OfferSeed[] = [
   },
   {
     // Đọc qua đúng đường apply của site (link FinlyWealth → trang offer
-    // affiliate của Tangerine): 50,000 điểm, apply trước 31/01/2027.
+    // affiliate của Tangerine): 50,000 điểm, apply chậm nhất 31/01/2027.
     // FinlyWealth lúc đó vẫn ghi mức cũ 30,000/$3,000 hạn 30/10/2026.
     // 10,000 điểm khi chi $30,000/năm là thưởng THƯỜNG NIÊN lặp lại mỗi năm,
     // không thuộc welcome bonus — nó nằm ở keyBenefitsVi, không ở đây.

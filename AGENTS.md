@@ -5733,3 +5733,63 @@ phải `/rebates/`, đỏ có chủ ý) — đều còn xa hơn 7 ngày. Codex m
 mở `/credit-cards/tot-nhat/offers` và `/tot-nhat/travel`, viết lại đoạn Gold Amex® (65,000) và Passport™ (45,000/35,000/$350)
 theo offer mới — đừng chờ `check-rebates` đỏ.** Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và Neo
 United® $125 → $100 sau 31/12. hPanel đòi đăng nhập lại (task quét lỗ hổng 02/12 và 03/12 đều không đọc được).
+
+## Kiểm toàn diện 04/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
+trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 12 URL + `www` 308 + 5 header bảo mật. Job GitHub
+02–04/12 xanh hết. Quét trình duyệt bản build cục bộ (`next start -p 3100`, puppeteer-core, Chrome hệ thống): 247 trang × 320px +
+1440px — 0 lỗi console, 0 tràn ngang, 0 request lỗi. (Script chặn `ytimg` nên 18 ảnh thumbnail YouTube báo "hỏng" — giả, curl
+từng ảnh đều 200.) Không phiên hay task định kỳ nào chạy song song. Codex 4 vòng (code, mâu thuẫn số liệu trong entry, bác phán
+quyết của mình, bác bản vá); vòng 3 và 4 bác đúng 3 phán quyết và 2 chỗ trong bản vá của mình.
+
+**Đã sửa (Contentful, publish 04/12):**
+- **TD® Cash Back Visa Infinite\*: nhãn "Đến $600 giá trị + miễn annual fee năm đầu" đếm phí hai lần.** TD® ghi "up to $600 in total
+  value including an Annual Fee rebate", chú thích: $189 miễn phí năm đầu (thẻ chính $139 + thẻ phụ đầu $50) + $350 cashback 10% +
+  $89 Deluxe TD Auto Club (cộng ra $628, TD® vẫn rao $600 — đừng viết câu nào ngụ ý các phần cộng đúng $600). Nhãn mới "Đến $600
+  giá trị (gồm cả miễn annual fee năm đầu)" — để vế phụ trong ngoặc cho `bonusForTitle` cắt, `<title>` vẫn "đến $600 giá trị".
+  headline/keyBenefits/editor's take sửa theo; comment `offers.ts` trước đó quy phần chênh cho cashback tỷ lệ thường — sai, đã sửa.
+- **Wealthsimple® Visa Infinite+ và Privilege: điều kiện miễn phí thẻ lỗi thời từ 28/04/2026.** Trang trợ giúp Wealthsimple®: hạng
+  Premium/Generation của HỘ GIA ĐÌNH không còn tự miễn $20/tháng; phải CÁ NHÂN có từ $100,000 tài sản ở Wealthsimple® hoặc nhận từ
+  $4,000 direct deposit đủ điều kiện trong tháng (chuyển tay không tính). Sửa annualFeeVi + keyBenefitsVi cả hai thẻ, editor's take
+  Infinite+; `product-benefits.ts` đóng dòng cũ ngày 03/12, dòng mới `wsFeeRule` nguồn trang trợ giúp. `engine.snapshot.json` chỉ đổi
+  `datasetFingerprint`.
+- **"apply trước dd/mm" → "apply chậm nhất dd/mm"** ở National Bank® WE (3 trường, "This offer ends on March 31, 2027") và
+  Tangerine® WE (keyBenefitsVi, "apply ... by January 31, 2027" — headline cùng entry đã ghi "đến 31/01"). **"Trước ngày X" loại
+  chính ngày X**: người đọc tới đúng ngày cuối tưởng đã trễ. Mình từng bác điểm này là "cách viết quen" — Codex bác lại, đúng.
+  Viết hạn chót có tính cả ngày cuối thì dùng "chậm nhất" hoặc "đến hết".
+
+**Đã sửa (`bank-accounts.ts`, BMO®, đọc hai trang + ba PDF qua browser — curl bị chặn):**
+- Mọi hạn "by March 1 / April 30, 2027" → "chậm nhất", kể cả Walmart+ và BMO® Student (PDF Winter Campaign: nhập học toàn thời gian,
+  mở, khai email, nạp tiền đều "by March 1, 2027").
+- **Hạn trả thưởng 30/06/2027 → 30/10/2027.** Phần hỏi đáp trên trang ghi "credited by June 30, 2027", nhưng PDF điều khoản của
+  đúng đợt (`edb-chequing-terms-and-conditions-en.pdf`, "2027 Winter Everyday Banking Offer") ghi "paid by October 30, 2027" cho cả
+  hai khoản. Hai nguồn của ngân hàng lệch nhau thì theo PDF điều khoản.
+- **Savings Amplifier:** câu cũ "giữ 4 tháng (lãi 5.00%) rồi thêm 90 ngày" sai cả lãi lẫn điều kiện. PDF: nạp tổng $10,000 trong 30
+  ngày đầu rồi giữ số dư cuối ngày ≥$10,000 liên tục 180 ngày; lãi 5.10% (0.40% + 4.70%) chỉ cho tài khoản mở online 01/12/2026 –
+  03/01/2027, 120 ngày đầu. Bản vá đầu của mình chỉ đổi 5.00% → 5.10% — Codex bắt là BẢN VÁ HỎNG (gắn mức lãi của một đợt ngắn
+  cho cả đợt thưởng). **Từ 04/01/2027 đọc lại PDF lãi** (đợt mới có thể khác 5.10%).
+- Đọc PDF BMO® khi curl bị chặn: `fetch()` trong trang bmo.com bằng browser pane, giải nén từng stream FlateDecode bằng
+  `DecompressionStream("deflate")`, gom chuỗi trong `Tj/TJ`. Đừng `navigate` thẳng tới URL PDF — BMO® trả file tải về, pane mở
+  hộp thoại lưu cho tác giả.
+
+**Codex báo, mình KHÔNG vá:**
+- *`standingCopy` (standing-offer.ts:129) trừ ngày Toronto `today` với ngày UTC của `publishedAt`* → snapshot publish 20:00–23:59
+  Toronto bị tính trẻ 1 ngày, lọt ngưỡng 120 ngày ở đúng ngày 121. Codex vòng 3 đồng ý không vá: 120 là ngưỡng ước lượng, không thẻ
+  nào trong 60 ngày tới chạm ca này (Gold Amex® 03/01 chỉ còn bản 02/08 nhãn rỗng; Passport™ publish cờ tắt; Hilton bị chặn sớm vì
+  link không qua `/rebates/`; Tangerine® elevated từ lần publish đầu; WestJet® bản thường 19/11 13:39). Nếu sau này ngưỡng thành
+  điều kiện cứng thì đổi ngày snapshot sang giờ Toronto.
+- BMO® câu $800 không nói "tiền phải VÀO tài khoản chậm nhất 30/04" và PAD phải có một khoản từ mỗi bên; dòng Walmart+ không kể điều
+  kiện đăng ký bằng Debit Mastercard — tóm tắt, không sai, điều khoản đầy đủ ở link BMO®.
+
+**Đã kiểm, KHÔNG phải lỗi:** TD® First Class "up to 160,000" (elevated không ngày duy nhất); RBC® Day to Day $150 "Offer Ends
+December 8, 2026"; Capital One® Venture vẫn "Limited-Time Offer" $300 + 75,000 (site `expiresAt` 07/12 theo tác giả). Không thẻ Canada
+nào có `expiresAt` trong 7 ngày. Quét chữ ngày trong copy thẻ/tài khoản: không câu nào nói tương lai về ngày đã qua ngoài hai việc
+đã biết (BMO® VIPorter® Black Friday 08/12, Venture 07/12). Contentful không có entry nào đổi từ 03/12 trước lượt này. Codex mô phỏng
+07→08/12 (Venture rời Elevated nhưng danh sách, trang thẻ, JSON-LD vẫn in credit $300 USD — đã biết), 08→09/12 (RBC® Day to Day rời
+bộ lọc, metadata, JSON-LD), 14/12 (base Finly cũ tắt — không caller nào): như dự kiến.
+
+**Chờ tác giả:** Venture (thẻ Mỹ) hết 07/12 — từ 08/12 sửa `us-credit-cards.ts`. BMO® VIPorter® gỡ câu Black Friday trong
+`editorsTakeVi` từ 09/12. 04/01/2027: viết lại đoạn Gold Amex®/Passport™ ở hai trang "Các thẻ tốt nhất", và đọc lại PDF lãi Savings
+Amplifier của BMO®. Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và Neo United® $125 → $100 sau 31/12.
+hPanel: Chrome bị đăng xuất khỏi Hostinger (task quét lỗ hổng 03–04/12 không đọc được).
