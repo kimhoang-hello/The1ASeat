@@ -5804,3 +5804,30 @@ server bật `NO_BACKSLASH_ESCAPES`, vá ở 3.25.0), GHSA-mccj-fxgw-vqw2 + GHSA
 với MariaDB, nhưng nếu có ngày đổi sang MySQL 8 thì phải bật `ssl` hoặc `serverPublicKey`. Trước khi push đã chạy 53 test kho
 trên MariaDB 11.8.9 cục bộ (`ghe-reco-db`, cổng 3307) với driver mới: 52 pass, 1 skip — Hostinger deploy song song với CI nên
 đừng trông vào CI để bắt lỗi kết nối DB.
+
+## Kiểm toàn diện định kỳ 05/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
+trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 11 URL + `www` 308 + 5 header bảo mật. Job GitHub
+03–05/12 xanh hết. `audit:health` không có mục "Nhắc". **Không sửa code hay nội dung.**
+
+**Codex báo, mình KHÔNG vá:**
+- *Bài Deals bị unpublish SAU lượt đọc CMA mà TRƯỚC lời gọi Kit vẫn được gửi bản tin* (`revalidate/route.ts` ~484→532): giữa hai
+  mốc chỉ có dựng HTML email (mili-giây, không I/O). Kiểm `publishedVersion` ngay trước Kit đã là chỗ muộn nhất có thể; không
+  kiểm nào đóng được khe TOCTOU còn lại. Lý thuyết.
+- *`expire-offers` đọc rebate từ `<title>` trang `/rebates/` còn `check-rebates` đọc Affiliate API → nếu hai nguồn lệch ngày
+  04/01 thì Passport™ có thể được ghi lại $150 sau khi boost hết*: đối chiếu thật 05/12, 10 thẻ Scotiabank® có trang `/rebates/`
+  — `<title>` khớp API 10/10 (các trang khác lỗi "no welcome-bonus section" thì job ném, không ghi). Và cron `check-rebates`
+  chạy ~25 phút SAU `expire-offers` (02:09Z → 02:33Z, 16:30Z → 17:19Z), so với bản published nên tự sửa lại số. Phơi nhiễm tối
+  đa vài chục phút, chỉ khi Finly lệch đúng hôm đó. Không vá.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day $150 "Offer Ends December 8, 2026"; Simplii™ $350 + HISA "Offer ends January 31,
+2027"; EQ Bank™ Base Rate 1.50% / 3.00%; bảng lãi Scotiabank® MomentumPLUS 0.400% + 0.300% (360 ngày), Money Master 0.01%/0.50%
+(đọc `textContent` qua browser — curl không có bảng; dòng "Effective December 5, 2026" là ngày hôm nay do trang tự in). TD® First
+Class "up to 160,000" (elevated không ngày duy nhất). Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® +
+Passport™ 03/01/2027).
+
+**Chờ tác giả:** Venture (thẻ Mỹ) hết 07/12 — từ 08/12 sửa `us-credit-cards.ts`. BMO® VIPorter® gỡ câu Black Friday trong
+`editorsTakeVi` từ 09/12. RBC® Day to Day 08/12 tự rời bộ lọc. 04/01/2027: viết lại đoạn Gold Amex®/Passport™ ở hai trang "Các
+thẻ tốt nhất", đọc lại PDF lãi Savings Amplifier BMO®. Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và
+Neo United® $125 → $100 sau 31/12.
