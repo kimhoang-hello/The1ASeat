@@ -300,6 +300,11 @@
         "at": "2026-10-06",
         "welcomeBonus": "Đến $600 giá trị + miễn annual fee năm đầu",
         "rebate": "$50"
+      },
+      {
+        "at": "2026-12-05",
+        "welcomeBonus": "Đến $600 giá trị (gồm cả miễn annual fee năm đầu)",
+        "rebate": "$50"
       }
     ],
     "td-first-class-travel-visa-infinite": [
@@ -334,6 +339,11 @@
         "at": "2026-11-02",
         "welcomeBonus": "25,000 miles MileagePlus®",
         "rebate": "$125"
+      },
+      {
+        "at": "2026-12-05",
+        "welcomeBonus": "25,000 miles MileagePlus®",
+        "rebate": "$180"
       }
     ],
     "wealthsimple-visa-infinite-plus": [
