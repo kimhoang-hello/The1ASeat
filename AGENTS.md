@@ -2321,6 +2321,37 @@ Lượt `sync-videos` đỏ 24/09 03:06 UTC lại là **YouTube 404 cho feed Ato
   290 vs Sessions 289 là hai phép đo. Chưa chứng minh HLL++ gây phần thừa của bảng nguồn.
 - Tuần 15–21/11 bảng nguồn KHÔNG có dòng `(not set)`, thừa chỉ +1/+2.
 
+## Đo đạc GA4 (06/12/2026) — đừng đề xuất lại
+
+- **Lượt task GA4 29/11 không để lại báo cáo** (không file, không commit). Tuần 22–28/11 được đọc
+  lần đầu trong bản 06/12.
+- **Một thẻ "dẫn N tuần" có thể chỉ là lưu lượng Facebook vào thẳng trang thẻ.** RBC® Avion® VI dẫn
+  click 4 tuần; 44 / 50 phiên landing trang đó 08–21/11 là Facebook, lượt xem rơi từ 22/11 — TRƯỚC
+  ngày tác giả hạ offer (26/11). Trước khi nối click giảm với offer đổi, đọc landing × nguồn và
+  `page_view` theo ngày của trang thẻ. Landing và click theo sản phẩm là hai nhóm khác nhau (click
+  RBC® VI 08–21/11 chỉ 15 / 23 từ phiên Facebook).
+- **Property GA4 báo cáo theo giờ VANCOUVER (GMT−7/−8)** — Admin → Property details, kiểm 06/12.
+  Mọi `date`/`dateHour` GA4 và cửa sổ tuần là ngày Pacific (cùng múi GSC). Log job trong file này
+  ghi giờ Toronto → trừ 3 giờ trước khi so với `dateHour`. Mục 27/09 nói "múi giờ property" mà không
+  ghi giá trị; vòng 1 ngày 06/12 mình đã chốt sai một phép đếm vì giả định Toronto.
+- **Property GA4 báo cáo theo giờ VANCOUVER (GMT−7/−8)** — Admin → Property details, kiểm 06/12.
+  Mọi `date`/`dateHour` GA4 và cửa sổ tuần là ngày Pacific (cùng múi GSC). Log job trong file này
+  ghi giờ Toronto → trừ 3 giờ trước khi so với `dateHour`. Mục 27/09 nói "múi giờ property" mà không
+  ghi giá trị; vòng 1 ngày 06/12 mình đã chốt sai một phép đếm vì chưa biết múi giờ.
+- **Mốc đổi rebate/offer: dùng giờ trong log job ở `AGENTS.md`, không dùng ngày snapshot của
+  `offer-history.json`** (snapshot trễ ~1 ngày); click ở ngày chuyển mức thì đọc `dateHour`. Đó là
+  mốc ghi Contentful, không phải mốc người đọc thấy.
+- **Cửa sổ 6 ngày phải dùng CÙNG phép đo với 7 ngày** — đừng ghép "+12% Sessions" với tách theo ngày
+  của `session_start` (Codex bắt 06/12).
+- **Đọc GA4 bằng URL, thêm (đều chạy):** `r=top-events` + `dataFilters` hai điều kiện
+  `eventName=apply_clicked` + `customDimensionsGroup2Slot01=<slug>` + `seldim ["eventName","date"|
+  "city"|"sessionSourceMedium"|"dateHour"]` → một thẻ theo ngày/giờ/nguồn (cách vòng qua việc
+  `seldim ["date", slot]` không chạy). `r=landing-page` + `dataFilters` `sessionSourceMedium` chạy
+  (cột key event khớp dòng nguồn). Lọc `Slot02` (Placement) rồi `seldim` Slot01 → thẻ theo vị trí.
+- **Đọc bảng bằng JS:** dòng tổng dùng `th`, không phải `td`. Output `javascript_tool` bị cắt quanh
+  ~1.5k ký tự cả khi gọi lẻ; quá ~6 lần đổi hash trong một lần gọi thì timeout 45s và lần gọi sau
+  có thể nhận kết quả lẫn của lần trước.
+
 ## Luật welcome bonus theo cửa sổ thời gian (21/09/2026) — đừng đề xuất lại
 
 Chi tiết: `src/lib/recommendation/README.md`, mục "Luật welcome bonus theo cửa sổ
