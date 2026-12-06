@@ -766,11 +766,24 @@ test("quyền lợi có hạn thì hết hạn thật, không chỉ hết trong 
   const lounge = BASE.productBenefits.find(
     (b) => b.productId === vip.id && (b.benefitId as string) === "maple-leaf-lounge",
   )!;
-  assert.equal(lounge.effectiveTo, "2026-12-31");
+  assert.equal(lounge.effectiveTo, "2026-12-30");
   assert.ok(
     !datasetAt(BASE, "2027-06-01").productBenefits.some((b) => b.id === lounge.id),
     "sang 2027 thì engine không được cộng quyền lợi này vào giá trị thẻ nữa",
   );
+  // Thứ hết hạn cuối 2026 là KHÁCH MIỄN PHÍ ("before December 31, 2026"), không
+  // phải quyền vào lounge của chủ thẻ (điều khoản CIBC®, đọc 06/12/2026). Ngày
+  // nào cũng phải còn đúng một dòng Maple Leaf Lounge®, chỉ số khách đi kèm đổi
+  // theo từng giai đoạn.
+  const guestsAt = (asOf: string) =>
+    datasetAt(BASE, asOf)
+      .productBenefits.filter((b) => b.productId === vip.id && (b.benefitId as string) === "maple-leaf-lounge")
+      .map((b) => b.numericValue);
+  assert.deepEqual(guestsAt("2026-12-30"), [1]);
+  assert.deepEqual(guestsAt("2026-12-31"), [0], "\"before December 31\" loại chính ngày 31/12");
+  assert.deepEqual(guestsAt("2027-01-01"), [0], "01–11/01/2027: chủ thẻ vẫn vào, khách trả phí");
+  assert.deepEqual(guestsAt("2027-01-11"), [0]);
+  assert.deepEqual(guestsAt("2027-01-12"), [1], "từ 12/01/2027: toàn cầu, kèm 1 khách miễn phí");
 });
 
 test("chỗ trống dữ liệu là DỮ LIỆU, không phải chuỗi cảnh báo phải đọc", () => {

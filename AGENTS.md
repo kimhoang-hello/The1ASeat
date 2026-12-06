@@ -5862,3 +5862,53 @@ Passport™ 03/01/2027).
 `editorsTakeVi` từ 09/12. RBC® Day to Day 08/12 tự rời bộ lọc. 04/01/2027: viết lại đoạn Gold Amex®/Passport™ ở hai trang "Các
 thẻ tốt nhất", đọc lại PDF lãi Savings Amplifier BMO®. Boost rebate Momentum®/Passport™ hết 31/12; WestJet RBC® $140 → $50 và
 Neo United® $125 → $100 sau 31/12.
+
+## Kiểm toàn diện 06/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
+trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 11 URL + `www` 308 + 5 header bảo mật. Job GitHub:
+`check-rebates` đỏ 05/12 17:26Z + 06/12 01:48Z, cả hai chỉ vì seed United® Neo còn $125 sau khi Finly nâng boost lên $180 (tới
+31/12) — đã sửa ở `b157046` (06/12 03:46Z), `audit:reco-data` xanh. hPanel 06/12 sạch. Không phiên hay task nào chạy song song.
+Codex 4 vòng (diff + mô phỏng mốc ngày; bác kết luận "sạch" kèm bản xuất CDA; bác bản vá; vòng chốt).
+
+**Đã sửa:**
+- **Gợi ý thẻ in hạn chi của ba thẻ CIBC® Aeroplan® bằng NGÀY quy đổi** ("chi $5,000 trong 120 ngày đầu") trong khi cibc.com ghi
+  "first N monthly statement periods" (Visa 4 + 12, Visa Infinite 6 + 12, Visa Infinite Privilege 2 + 4 + 12). 4 kỳ sao kê có thể
+  chỉ ~92 ngày nếu mở thẻ sát ngày chốt sao kê, nên câu cũ hứa dư tới ~4 tuần — người đọc làm theo có thể trễ mốc 40,000 điểm. Thêm
+  `windowText` cho cả 7 mốc (kể cả mốc anniversary có `spend`), sửa tại chỗ theo tiền lệ Aventura® `335cbf9`. Codex: ĐÚNG; rà 38
+  thẻ CDA không còn thẻ nào khác tính theo kỳ sao kê mà thiếu `windowText` (Quicksilver® nói kỳ sao kê là lúc TRẢ cashback).
+- **CIBC® Aeroplan® Visa Infinite Privilege*: dòng Maple Leaf Lounge® biến mất từ 01/01/2027.** `product-benefits.ts` đặt `endsOn:
+  2026-12-31` cho CẢ quyền vào lounge, trong khi hạn đó chỉ là của khuyến mãi khách miễn phí. Điều khoản (PDF
+  `pricing-aeroplan-infinite-privilege-en.pdf`, chú thích B; Benefits Guide chú thích 4): chủ thẻ + thẻ phụ vào Maple Leaf Lounge®
+  ở Canada và Mỹ, khách thêm trả phí; từ 12/01/2027 mọi Maple Leaf Lounge® trên thế giới + Air Canada Café, mỗi người kèm 1 khách
+  miễn phí. Nay ba phiên bản: kèm 1 khách tới 30/12/2026 → 0 khách 31/12/2026–11/01/2027 → toàn cầu kèm 1 khách từ 12/01/2027 (hai
+  bản sau có `source` PDF, `recordedAt` 06/12). Vòng bác bản vá bắt bản đầu HỎNG: mình để khách miễn phí tới hết 31/12, nhưng
+  cibc.com ghi "bring 1 guest with you **before** December 31, 2026" — "before" loại chính ngày 31. Test `lifecycle.test.ts` khoá
+  từng giai đoạn. Snapshot chỉ đổi `datasetFingerprint`.
+
+**Codex báo, mình KHÔNG vá:**
+- *`sync-videos` bỏ sót video nếu feed dùng `<entry xml:lang="en">`*: feed thật của kênh 06/12 có 15/15 thẻ `<entry>` trơn. Lý
+  thuyết, cùng loại với ca entity 03/12.
+- *`audit:rebate-prose` đọc draft (CMA) nên xanh khi bản published lệch mà draft đã sửa chưa publish*: đọc CMA là có chủ ý (CDA bỏ
+  field omitted như `keyBenefitsEn`; `--fix` cần `sys.version`). Bản published đã có job `check-rebates` canh hai lượt mỗi ngày.
+- *`audit:health` báo sạch khi CDA trả 0 thẻ, 0 bài*: lượt này đọc 38 thẻ, 82 bài. Đọc dòng "Đang phục vụ: N thẻ…" trước khi tin
+  dòng "không có vấn đề nào".
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day $150 "Offer Ends December 8, 2026" (mở trước 9 giờ tối giờ miền Đông); EQ Bank™ 1.50% /
+3.00%; Simplii™ $350 + HISA 5.00% "Offer ends January 31, 2027"; Tangerine® Savings 4.50% 5 tháng, chequing $250; bảng lãi
+Scotiabank® MomentumPLUS 0.400% + 0.300% (360 ngày) — site in 0.80% vì cộng 0.10% Ultimate Package (chú thích trong
+`bank-accounts.ts`); Money Master 0.01% / 0.50%; TD® First Class "up to 160,000". TD® Aeroplan® Visa Infinite Privilege*: không
+có thông báo thay đổi 12/01/2027 trên td.com, khách miễn phí ở Maple Leaf Lounge® là quyền lợi thường, không có hạn.
+
+**Chờ tác giả:**
+- **Copy CIBC® Aeroplan® Visa Infinite Privilege*** (`keyBenefitsVi` + `editorsTakeVi`): "kèm 1 khách đi cùng đến hết 31/12/2026" —
+  CIBC® ghi "before December 31, 2026", tức hết 30/12. Từ 12/01/2027 viết lại theo điều khoản mới.
+- **12/01/2027, ba thẻ CIBC® Aeroplan®** (PDF thông báo thay đổi trên cibc.com): giảm 15% điểm khi đổi vé Air Canada® (thay
+  preferred pricing), Maple Leaf Lounge® toàn cầu kèm 1 khách (Privilege), làn an ninh ưu tiên, Air Canada® Flight Benefit $50 hai
+  lần mỗi năm, bỏ hạn "4th Night Free". Cùng ngày tăng phí (đã ghi ở mục 21/10). Chưa kiểm Amex® Aeroplan® có đổi quyền lợi tương tự.
+- **01/01/2027:** Amex® Business Gold "Tới $100 statement credit Dell mỗi năm (tới hết 31/12/2026)" — kiểm Amex® có gia hạn không
+  rồi sửa hoặc gỡ; thẻ Mỹ Chase® Aeroplan® "3x ở siêu thị và nhà hàng tới 31/12/2026 (sau đó 2x)" (`us-credit-cards.ts`).
+- Việc cũ: Venture (thẻ Mỹ) + BMO® VIPorter® — task một lần `ghe-1a-venture-viporter-08-12` chạy 08/12 16:00. RBC® Day to Day 08/12
+  tự rời bộ lọc. 04/01/2027: viết lại đoạn Gold Amex®/Passport™ ở hai trang "Các thẻ tốt nhất", đọc lại PDF lãi Savings Amplifier
+  BMO®. Sau 31/12 boost rebate hết: Neo United® $180 → $100, Momentum®/Passport™ $150 → $100, WestJet RBC® $140 → $50 — job ghi
+  Contentful rồi đỏ vì seed, sửa seed như `b157046`.

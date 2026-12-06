@@ -1766,10 +1766,26 @@ const OFFER_SEEDS: OfferSeed[] = [
     headline: 10000,
     currency: "aeroplan",
     startDate: "2026-09-07",
+    // Ba thẻ CIBC® Aeroplan® tính hạn chi theo "monthly statement periods"
+    // (cibc.com, đọc 06/12/2026), giống CIBC® Aventura®: `windowDays` chỉ là
+    // quy đổi để engine so sức chi, `windowText` là câu in ra trang Gợi ý thẻ.
+    // Thiếu nó, trang hứa "120 ngày" trong khi 4 kỳ sao kê có thể chỉ ~92 ngày.
     components: [
       { type: "first_purchase", points: 2500 },
-      { type: "spend_threshold", points: 2500, spend: 1500, windowDays: 120 },
-      { type: "anniversary", points: 5000, spend: 10000, windowDays: 365 },
+      {
+        type: "spend_threshold",
+        points: 2500,
+        spend: 1500,
+        windowDays: 120,
+        windowText: "trong 4 kỳ sao kê đầu tiên",
+      },
+      {
+        type: "anniversary",
+        points: 5000,
+        spend: 10000,
+        windowDays: 365,
+        windowText: "trong 12 kỳ sao kê đầu tiên",
+      },
     ],
   },
   {
@@ -1781,8 +1797,20 @@ const OFFER_SEEDS: OfferSeed[] = [
     feeFirstYear: 0,
     components: [
       { type: "first_purchase", points: 10000 },
-      { type: "spend_threshold", points: 15000, spend: 6000, windowDays: 180 },
-      { type: "anniversary", points: 25000, spend: 12000, windowDays: 365 },
+      {
+        type: "spend_threshold",
+        points: 15000,
+        spend: 6000,
+        windowDays: 180,
+        windowText: "trong 6 kỳ sao kê đầu tiên",
+      },
+      {
+        type: "anniversary",
+        points: 25000,
+        spend: 12000,
+        windowDays: 365,
+        windowText: "trong 12 kỳ sao kê đầu tiên",
+      },
       { type: "fee_waiver", cash: 189, note: "Thẻ chính $139 và tối đa 3 thẻ phụ $50/thẻ" },
     ],
   },
@@ -1793,9 +1821,27 @@ const OFFER_SEEDS: OfferSeed[] = [
     currency: "aeroplan",
     startDate: "2026-09-07",
     components: [
-      { type: "spend_threshold", points: 10000, spend: 1000, windowDays: 60 },
-      { type: "spend_threshold", points: 40000, spend: 5000, windowDays: 120 },
-      { type: "anniversary", points: 50000, spend: 25000, windowDays: 365 },
+      {
+        type: "spend_threshold",
+        points: 10000,
+        spend: 1000,
+        windowDays: 60,
+        windowText: "trong 2 kỳ sao kê đầu tiên",
+      },
+      {
+        type: "spend_threshold",
+        points: 40000,
+        spend: 5000,
+        windowDays: 120,
+        windowText: "trong 4 kỳ sao kê đầu tiên",
+      },
+      {
+        type: "anniversary",
+        points: 50000,
+        spend: 25000,
+        windowDays: 365,
+        windowText: "trong 12 kỳ sao kê đầu tiên",
+      },
     ],
   },
   {

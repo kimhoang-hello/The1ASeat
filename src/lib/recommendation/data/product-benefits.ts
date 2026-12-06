@@ -122,6 +122,11 @@ const wsFeeRule = (extra: Omit<SeedOpts, "source" | "from"> = {}): SeedOpts => (
   from: WS_FEE_CHECK,
 });
 
+/** Thông báo thay đổi điều khoản CIBC® Aeroplan® Visa Infinite Privilege* hiệu
+ *  lực 12/01/2027 (chú thích B: điều khoản lounge hiện hành và điều khoản mới). */
+const CIBC_AEROPLAN_VIP_TERMS = "https://www.cibc.com/content/dam/legal/pricing-aeroplan-infinite-privilege-en.pdf";
+const CIBC_AEROPLAN_VIP_TERMS_READ = "2026-12-06";
+
 const amexUrl = (path: string) => `https://www.americanexpress.com/en-ca/${path}/`;
 const scotiaUrl = (path: string) => `https://www.scotiabank.com/ca/en/personal/credit-cards/${path}.html`;
 const tdUrl = (path: string) => `https://www.td.com/ca/en/personal-banking/products/credit-cards/${path}`;
@@ -613,10 +618,44 @@ const BY_PRODUCT: Record<string, BenefitSeed[]> = {
   ],
 
   "cibc-aeroplan-visa-infinite-privilege": [
-    // Hạn 31/12/2026 nằm trong `effectiveTo`, KHÔNG chỉ trong chữ: một quyền
-    // lợi hết hạn mà `effectiveTo: null` sẽ được engine cộng vào giá trị thẻ
-    // mãi mãi, và không phép kiểm nào thấy vì hạn đó chỉ là một câu tiếng Việt.
-    ["maple-leaf-lounge", 1, { text: "Kèm 1 khách", endsOn: "2026-12-31" }],
+    // Hạn cuối năm 2026 là hạn của KHÁCH MIỄN PHÍ, không phải của quyền vào
+    // lounge (PDF CIBC® "pricing-aeroplan-infinite-privilege", đọc 06/12/2026).
+    // Bản cũ đặt `endsOn: 2026-12-31` cho cả dòng nên từ 01/01/2027 thẻ mất luôn
+    // dòng Maple Leaf Lounge® trong "Thông tin nhanh" và engine thôi tính quyền
+    // lợi — trong khi chủ thẻ vẫn vào được. Nay là ba phiên bản:
+    // - kèm 1 khách tới 30/12/2026: cibc.com ghi "bring 1 guest with you BEFORE
+    //   December 31, 2026" — "before" loại chính ngày 31 (Codex 06/12/2026), và
+    //   không văn bản nào của CIBC® ghi ngày khác;
+    // - 31/12/2026–11/01/2027: Canada và Mỹ, khách trả phí (chú thích 4 của
+    //   Benefits Guide hiện hành);
+    // - từ 12/01/2027: mọi Maple Leaf Lounge® trên thế giới, mỗi chủ thẻ / thẻ
+    //   phụ kèm 1 khách miễn phí.
+    // Hạn vẫn nằm trong `effectiveTo`, không chỉ trong chữ — engine không được
+    // cộng khách miễn phí ngoài khoảng đó.
+    ["maple-leaf-lounge", 1, { text: "Kèm 1 khách", to: "2026-12-30" }],
+    [
+      "maple-leaf-lounge",
+      0,
+      {
+        text: "Tại Canada và Mỹ; khách đi cùng trả phí",
+        source: CIBC_AEROPLAN_VIP_TERMS,
+        from: "2026-12-31",
+        to: "2027-01-11",
+        verifiedAt: CIBC_AEROPLAN_VIP_TERMS_READ,
+        recordedAt: CIBC_AEROPLAN_VIP_TERMS_READ,
+      },
+    ],
+    [
+      "maple-leaf-lounge",
+      1,
+      {
+        text: "Toàn cầu, kèm 1 khách và Air Canada® Café",
+        source: CIBC_AEROPLAN_VIP_TERMS,
+        from: "2027-01-12",
+        verifiedAt: CIBC_AEROPLAN_VIP_TERMS_READ,
+        recordedAt: CIBC_AEROPLAN_VIP_TERMS_READ,
+      },
+    ],
     ["airport-lounge-passes", 6, { text: "Visa Airport Companion Program, mỗi chủ thẻ" }],
     ["free-checked-bag", 8, { text: "Kèm Priority Check-in, Boarding và Baggage" }],
     ["companion-pass", 99, { text: "Toàn cầu, từ $99 đến tối đa $599 chưa gồm thuế phí", minimumAnnualSpend: 25000 }],
