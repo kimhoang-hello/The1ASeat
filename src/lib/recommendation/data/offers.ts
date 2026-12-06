@@ -1390,11 +1390,32 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "25,000 miles United® MileagePlus®",
     headline: 25000,
     currency: "mileageplus",
+    // Rebate FinlyWealth nâng $125 → $180 (job check-rebates ghi Contentful
+    // 05/12/2026 12:26 giờ Toronto; Affiliate API xác nhận cùng ngày:
+    // `amount 180`, `regularAmount 100`, boost tới 31/12). Bản ghi mới đứng
+    // trước bản đã đóng, offer giữ nguyên.
+    startDate: "2026-09-07",
+    recordedFrom: "2026-12-05",
+    recordedAt: "2026-12-05",
+    verifiedAt: "2026-12-05",
+    rebate: 180,
+    components: [
+      { type: "first_purchase", points: 5000 },
+      { type: "spend_threshold", points: 15000, spend: 3000, windowDays: 90 },
+      { type: "anniversary", points: 5000, windowDays: 365, note: "Thưởng gia hạn mỗi năm" },
+    ],
+  },
+  {
+    slug: "united-mileageplus-neo-world-elite-mastercard",
+    name: "25,000 miles United® MileagePlus®",
+    headline: 25000,
+    currency: "mileageplus",
     // Rebate FinlyWealth $100 → $125 (job check-rebates ghi nhận 02/11/2026
     // 13:45 giờ Toronto, Affiliate API xác nhận 03/11). Bản ghi mới đứng trước
     // bản đã đóng, offer giữ nguyên.
     startDate: "2026-09-07",
     recordedFrom: "2026-11-02",
+    recordedTo: "2026-12-04",
     recordedAt: "2026-11-02",
     verifiedAt: "2026-11-02",
     rebate: 125,
