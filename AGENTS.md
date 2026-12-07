@@ -5836,6 +5836,13 @@ với MariaDB, nhưng nếu có ngày đổi sang MySQL 8 thì phải bật `ssl
 trên MariaDB 11.8.9 cục bộ (`ghe-reco-db`, cổng 3307) với driver mới: 52 pass, 1 skip — Hostinger deploy song song với CI nên
 đừng trông vào CI để bắt lỗi kết nối DB.
 
+## Vá override `js-yaml` 4.3.2 → 4.3.3 (07/12/2026)
+
+hPanel (quét 06/12 15:02) báo GHSA-2xrw-5p2q-h55j (High, CWE-400): khoá mapping dạng sequence lặp alias làm tốn CPU/RAM bậc hai,
+có thể OOM sập tiến trình. Advisory ra ngày 06/12, bản 4.3.3 phát hành cùng ngày; `npm audit` lúc quét vẫn báo 0 (lần thứ ba
+hPanel thấy trước npm audit). Chỉ sửa số ghim trong `overrides` (khối này ghim exact nên mỗi advisory mới phải nâng tay).
+Phơi nhiễm thật: không — `js-yaml` chỉ vào qua `eslint` → `@eslint/eslintrc` (dev-only), `src/` không parse YAML. Commit `b3cd491`.
+
 ## Kiểm toàn diện định kỳ 05/12/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
