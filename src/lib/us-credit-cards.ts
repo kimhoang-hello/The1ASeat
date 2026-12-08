@@ -849,13 +849,12 @@ const US_CARD_DATA: UsCardData[] = [
     issuerId: "capital-one",
     category: "travel",
     business: false,
-    elevatedBonus: true,
-    // 23/11/2026: offer "LIMITED-TIME" có ngày kết thúc thứ Hai 07/12/2026 (tác giả báo; MilesTalk
-    // và InsideFlyer cùng ngày ghi cùng hạn). Trang capitalone.com mở từ Canada vẫn chưa in ngày —
-    // trước đó thẻ mang `offerEndUnannounced`.
-    expiresAt: "2026-12-07",
+    elevatedBonus: false,
+    // 08/12/2026: offer "LIMITED-TIME" (75,000 miles + credit $300 USD) hết 07/12/2026. Trang
+    // capitalone.com/credit-cards/venture/ (hai lần tải) và trang ref chỉ còn "Earn 75,000 bonus miles
+    // once you spend $4,000 on purchases within the first 3 months", không còn credit $300 USD.
     cardImage: "/images/us-cards/capital-one-venture.png",
-    welcomeBonus: "75,000 miles Capital One® + $300 USD credit",
+    welcomeBonus: "75,000 miles Capital One®",
     minimumSpendUsd: 4_000,
     offerPeriod: "3 tháng đầu",
     annualFeeUsd: 95,
@@ -863,11 +862,10 @@ const US_CARD_DATA: UsCardData[] = [
     headline:
       "Bản annual fee thấp của Venture X: 2x miles cho mọi chi tiêu, miles chuyển được sang Aeroplan®.",
     editorsTake:
-      "Cùng hệ miles với Venture X nhưng phí $95 USD thay vì $395 USD, đổi lại không có lounge. Capital One® đang chạy thêm credit khách sạn $300 USD, offer kết thúc 07/12/2026.",
+      "Cùng hệ miles với Venture X nhưng phí $95 USD thay vì $395 USD, đổi lại không có lounge.",
     keyBenefits: [
       "2x miles cho mọi chi tiêu, không giới hạn",
       "5x miles khách sạn và thuê xe đặt qua Capital One® Travel",
-      "Credit $300 USD cho khách sạn và nhà thuê qua Capital One® Travel trong năm đầu (offer kết thúc 07/12/2026)",
       "Không phí giao dịch ngoại tệ",
     ],
     tags: ["Travel", "Chuyển điểm", "Không phí ngoại tệ"],
@@ -885,8 +883,8 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CAPITAL_ONE_REFERRAL,
     sourceUrl: "https://www.capitalone.com/credit-cards/venture/",
     reviewSlug: "capital-one-venture-review",
-    lastUpdated: "2026-11-23",
-    verifiedOn: REVERIFIED_1207,
+    lastUpdated: "2026-12-08",
+    verifiedOn: "2026-12-08",
     needsVerification: false,
   },
   {

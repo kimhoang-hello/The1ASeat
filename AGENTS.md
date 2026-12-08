@@ -5926,3 +5926,20 @@ có thông báo thay đổi 12/01/2027 trên td.com, khách miễn phí ở Mapl
   tự rời bộ lọc. 04/01/2027: viết lại đoạn Gold Amex®/Passport™ ở hai trang "Các thẻ tốt nhất", đọc lại PDF lãi Savings Amplifier
   BMO®. Sau 31/12 boost rebate hết: Neo United® $180 → $100, Momentum®/Passport™ $150 → $100, WestJet RBC® $140 → $50 — job ghi
   Contentful rồi đỏ vì seed, sửa seed như `b157046`.
+
+## Sửa Venture + BMO® VIPorter® 08/12/2026 — đừng đề xuất lại
+
+Task định kỳ `ghe-1a-venture-viporter-08-12` (tác giả đặt 04/12).
+
+- **Capital One® Venture Rewards** (`us-credit-cards.ts`): offer "LIMITED-TIME" 75,000 miles + credit $300 USD (hết 07/12/2026)
+  → mức thường **75,000 miles sau khi chi $4,000 USD trong 3 tháng đầu**, annual fee $95 USD. Nguồn: capitalone.com/credit-cards/venture/
+  (hai lần tải cùng số, không còn "Limited-Time" hay $300) và trang ref `CAPITAL_ONE_REFERRAL` (cùng offer). `elevatedBonus: false`,
+  xoá `expiresAt`, bỏ câu credit $300 USD trong `editorsTake` và dòng `keyBenefits` tương ứng, `lastUpdated`/`verifiedOn` = 2026-12-08.
+  `post-offer-status.ts` giữ `endsOn: "2026-12-07"` cho bài review (tự báo hết hạn).
+- **BMO® VIPorter® World Elite®** (Contentful `card-bmo-viporter-world-elite`, v54 sạch → publish v55): gỡ đoạn "Thêm offer Black
+  Friday: …đừng tính trước." trong `editorsTakeVi`, không đổi trường nào khác. Nguồn: điều khoản BMO® footnote `*†` "apply between
+  November 12 and December 8" (không gia hạn), trang thẻ "Apply by December 8, 2026". Gỡ chiều 08/12 theo lựa chọn của tác giả dù
+  offer còn tới hết ngày — Codex nêu "gỡ sớm một ngày", đã biết, không phải lỗi.
+- **Chờ tác giả (Codex nêu, không sửa vì ngoài phạm vi task):** blogPost `capital-one-venture-review` còn ghi "75K miles + $300
+  travel credit" trong `excerptVi` và `seoDescriptionVi` (hiện ở danh sách blog và kết quả tìm kiếm; banner hết hạn chỉ nằm trong
+  trang bài). Copy VIPorter® không kể điều kiện companion pass (chi $9,000 trong 180 ngày) và trần 3× — có từ trước.
