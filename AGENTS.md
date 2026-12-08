@@ -5843,6 +5843,13 @@ có thể OOM sập tiến trình. Advisory ra ngày 06/12, bản 4.3.3 phát h�
 hPanel thấy trước npm audit). Chỉ sửa số ghim trong `overrides` (khối này ghim exact nên mỗi advisory mới phải nâng tay).
 Phơi nhiễm thật: không — `js-yaml` chỉ vào qua `eslint` → `@eslint/eslintrc` (dev-only), `src/` không parse YAML. Commit `b3cd491`.
 
+## Vá `form-data` 4.0.6 → 4.0.7 (08/12/2026)
+
+hPanel (quét 08/12 03:02) báo CVE-2026-145492 (Moderate, CRLF injection qua Content-Type/header của part multipart); `npm audit`
+cùng lúc báo 0 (lần thứ tư hPanel thấy trước). Gói bắc cầu `contentful` → `axios` → `form-data` (range `^4.0.6`) nên chỉ cần
+`npm update form-data`, không cần override. Phơi nhiễm thật: không — SDK Contentful chỉ đọc, không gửi multipart từ input người
+dùng; các `FormData` trong `src/` là API chuẩn của web, không phải gói này. Commit `4e98ed3`.
+
 ## Kiểm toàn diện định kỳ 05/12/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
