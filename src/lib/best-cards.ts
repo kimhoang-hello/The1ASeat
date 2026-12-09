@@ -278,7 +278,7 @@ export const BEST_CARDS_CATEGORIES: BestCardsCategory[] = [
         slug: "wealthsimple-visa-infinite-privilege",
         roleVi: "Thẻ travel cashback dễ dùng nhất",
         bodyVi: [
-          "Không phải travel rewards lúc nào cũng phải là points. Wealthsimple® Visa Infinite Privilege hoàn 2% trên mọi chi tiêu, không giới hạn, không tính foreign transaction fee và có 6 lượt DragonPass mỗi năm. Phí là $20/tháng nhưng được miễn nếu đáp ứng một số điều kiện của Wealthsimple®.",
+          "Không phải travel rewards lúc nào cũng phải là points. Wealthsimple® Visa Infinite Privilege hoàn 2% trên mọi chi tiêu bằng đô Canada, không giới hạn, không tính foreign transaction fee và có 6 lượt DragonPass mỗi năm. Từ 11/12/2026 (25/01/2027 ở Québec), chi tiêu bằng ngoại tệ không còn được cashback. Phí là $20/tháng nhưng được miễn nếu đáp ứng một số điều kiện của Wealthsimple®.",
           "Nếu bạn không muốn quan tâm category multiplier, transfer partner hay award chart, đây là một cách tiếp cận rất khác: cứ lấy 2% cashback và đi du lịch bằng tiền.",
         ],
         bestForVi: "Người muốn simplicity hơn là tối đa hóa Miles & Points.",

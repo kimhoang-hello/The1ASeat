@@ -392,7 +392,14 @@ export function validateDataset(
         message: `${rate.id}: có trần nhưng không khai rateAfterCap`,
       });
     }
-    if (rate.multiplier <= 0) {
+    // 0 được phép ở MỘT hình dạng: hạng mục riêng, không trần — thẻ nói thẳng
+    // hạng mục đó không tích gì (Wealthsimple® từ 11/12/2026: chi tiêu ngoại
+    // tệ 0% cashback). Không có dòng đó thì engine rơi về tỷ lệ nền và hứa 2%.
+    // Tỷ lệ nền 0, 0 kèm trần, hay 0 kèm `restrictedTo` (engine bỏ dòng giới
+    // hạn rồi rơi lại về tỷ lệ nền — đúng cái 0 muốn chặn) vẫn là lỗi dữ liệu.
+    const explicitZero =
+      rate.multiplier === 0 && rate.category !== "everything_else" && rate.capId === null && rate.restrictedTo === null;
+    if (rate.multiplier < 0 || (rate.multiplier === 0 && !explicitZero)) {
       issues.push({
         level: "error",
         entity: "earning_rates",

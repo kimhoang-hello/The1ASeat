@@ -2265,3 +2265,18 @@ test("từ chối nói thu nhập vẫn là CHƯA BIẾT ở độ đầy đủ 
   assert.equal(completeness(declined), completeness(unanswered));
   assert.ok(completeness(declined) < 1);
 });
+
+/**
+ * Wealthsimple® thôi trả cashback cho chi tiêu ngoại tệ từ 11/12/2026 (trợ giúp
+ * "Earn cash back with your credit card", đọc 08/12/2026). Thiếu dòng 0% thì
+ * `foreign_currency` rơi về tỷ lệ nền và engine hứa 2% — $240/năm trên $1,000
+ * chi tiêu ngoại tệ mỗi tháng, đúng con số Codex mô phỏng ra.
+ */
+test("Wealthsimple®: chi tiêu ngoại tệ được 2% tới 10/12/2026, 0% từ 11/12/2026", () => {
+  const spend = profileWith({ foreign_currency: 1_000 });
+  const ixAt = (asOf: string) => indexDataset(datasetAt(offlineDataset(), asOf, { knownAt: asOf }));
+  for (const card of ["prd_wealthsimple-visa-infinite-plus", "prd_wealthsimple-visa-infinite-privilege"]) {
+    assert.equal(earnFitFor(card, spend, ixAt("2026-12-10"), "2026-12-10").annualValueCents, 24_000, card);
+    assert.equal(earnFitFor(card, spend, ixAt("2026-12-11"), "2026-12-11").annualValueCents, 0, card);
+  }
+});

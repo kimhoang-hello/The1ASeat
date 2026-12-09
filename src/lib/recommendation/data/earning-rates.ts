@@ -94,6 +94,15 @@ const TD_FIRST_CLASS_SRC =
   "https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards/first-class-travel-visa-infinite-card";
 const VIPORTER_SRC = "https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-viporter-world-elite-mastercard/";
 /** Footnote 3 trên trang TD® đọc 05/10/2026: trần $15,000 chi tiêu/năm RIÊNG cho từng nhóm. */
+/**
+ * Wealthsimple® (trợ giúp "Earn cash back with your credit card" và "Learn what's
+ * changing with your Wealthsimple client status", đọc 08/12/2026): từ 11/12/2026
+ * chi tiêu bằng ngoại tệ không còn được cashback, vẫn không phí ngoại tệ. Québec
+ * đổi muộn hơn (25/01/2027) nhưng engine lấy mốc sớm: tính thiếu sáu tuần cho
+ * người ở Québec an toàn hơn hứa 2% cho mọi người còn lại.
+ */
+const WS_FX_CHANGE = "2026-12-11";
+const WS_CASHBACK_SRC = "https://help.wealthsimple.com/hc/en-ca/articles/37750003281563-Earn-cash-back-with-your-credit-card";
 const TD_CASH_BACK_CHECK = "2026-10-05";
 const BEFORE_TD_CASH_BACK_CHECK = "2026-10-04";
 const TD_CASH_BACK_SRC =
@@ -426,8 +435,14 @@ const RATES: Record<string, { program: string; rates: RateSeed[] }> = {
     ],
   },
 
-  "wealthsimple-visa-infinite-privilege": { program: "cash-back", rates: [["everything_else", 2]] },
-  "wealthsimple-visa-infinite-plus": { program: "cash-back", rates: [["everything_else", 2]] },
+  "wealthsimple-visa-infinite-privilege": {
+    program: "cash-back",
+    rates: [["everything_else", 2], ["foreign_currency", 0, { from: WS_FX_CHANGE, verifiedAt: "2026-12-08", source: WS_CASHBACK_SRC }]],
+  },
+  "wealthsimple-visa-infinite-plus": {
+    program: "cash-back",
+    rates: [["everything_else", 2], ["foreign_currency", 0, { from: WS_FX_CHANGE, verifiedAt: "2026-12-08", source: WS_CASHBACK_SRC }]],
+  },
 
   "rbc-avion-visa-infinite-privilege": { program: "avion", rates: [["everything_else", 1.25]] },
 

@@ -5943,3 +5943,51 @@ Task định kỳ `ghe-1a-venture-viporter-08-12` (tác giả đặt 04/12).
 - **Chờ tác giả (Codex nêu, không sửa vì ngoài phạm vi task):** blogPost `capital-one-venture-review` còn ghi "75K miles + $300
   travel credit" trong `excerptVi` và `seoDescriptionVi` (hiện ở danh sách blog và kết quả tìm kiếm; banner hết hạn chỉ nằm trong
   trang bài). Copy VIPorter® không kể điều kiện companion pass (chi $9,000 trong 180 ngày) và trần 3× — có từ trước.
+
+## Kiểm toàn diện 08/12/2026 (lượt tay tối, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (745: 722 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 11 URL + `www` 308 + 5 header bảo mật. Job GitHub:
+`check-bank-rebates` đỏ 08/12 20:54Z chỉ vì Finly API trả 504 sau 3 lượt thử (`finly-api.ts` đã thử lại 5xx) — lượt kế tự chạy
+lại, không phải lỗi code. Task một lần Venture/VIPorter® chạy xong 16:00 (`c8dd4bf`). Không phiên hay task nào chạy song song.
+Codex 2 vòng (rà diff + code ưu tiên; bác bản vá).
+
+**Đã sửa — Wealthsimple® đổi hạng khách hàng từ 11/12/2026** (trợ giúp "Learn what's changing with your Wealthsimple client
+status", "Earn cash back with your credit card", "Open a savings account", đọc 08/12 bằng browser — curl bị 403):
+- **Chequing** (`bank-accounts.ts`): Core 1.25% → 0.50%, Premium 1.75% → 1.00%, Generation 2.25% → 1.00%, bỏ phần cộng 0.50% của
+  direct deposit. Dùng `ratePromoEndsOn: 2026-12-10` + `regularRate: 1` + `regularNoteVi` để trang tự lùi số đúng ngày, dù đây không
+  phải lãi khuyến mãi. Giá có chủ ý: 09–10/12 trang in "Lãi thường: 1.00%" cạnh 2.25% (câu ngay trước nói rõ mốc 11/12).
+- **Savings là sản phẩm RIÊNG**, không phải Chequing như ghi chú cũ khẳng định: 2.50% mọi khách, tài khoản đầu tư không đăng ký nên
+  CIPF $1M (không phải CDIC), không có số tài khoản, mở tới 10 tài khoản; từ 11/12 Premium và Generation 2.75%, Core giữ 2.50%.
+  Số lớn giữ 2.50% (mức Core — mức gần như mọi người mới nhận) thay vì trần 2.75%: in thấp hơn trần là hướng an toàn, và dùng cơ chế
+  `regularRate` thì 09–10/12 trang in "Lãi thường: 2.75%" cao hơn mức đang chạy. Codex vòng bác gọi đây là BẢN VÁ HỎNG (lệch quy ước
+  "lãi cao nhất"); mình giữ, đổi lại khi tác giả muốn. `url` đổi sang `/en-ca/savings`. Trang FinlyWealth của link Savings (đọc 08/12)
+  mô tả đúng Savings và ghi $25 khi mở tài khoản Wealthsimple® đầu tiên qua trang đó.
+- **Hai thẻ Wealthsimple®**: từ 11/12/2026 (25/01/2027 ở Québec) chi tiêu bằng ngoại tệ không còn cashback, vẫn không phí ngoại
+  tệ. Contentful (publish 08/12, Plus v22, Privilege v20): headline "2% cho mọi chi tiêu bằng đô Canada", dòng keyBenefits cashback
+  kèm hai mốc ngày, editor's take hai thẻ; bỏ câu "thẻ FX 0% miễn phí tốt nhất Canada". `best-cards.ts` (/tot-nhat/travel) sửa câu
+  "2% trên mọi chi tiêu" tương tự.
+- **Engine Gợi ý thẻ vẫn tính 2% cho chi tiêu ngoại tệ** (Codex tìm: $1,000/tháng ngoại tệ = $240/năm hứa sai): thêm dòng
+  `foreign_currency` 0 từ 2026-12-11 cho hai thẻ; `validate.ts` nới đúng MỘT hình dạng 0 — hạng mục riêng, không trần, không
+  `restrictedTo` (vòng bác bắt bản đầu cho lọt 0 kèm `restrictedTo`, mà engine bỏ dòng giới hạn rồi rơi lại về 2%). Test
+  `acceptance.test.ts` khoá $240 → $0 qua mốc. "Thông tin nhanh" từ 11/12 in "0% chi tiêu ngoại tệ / 2% mọi chi tiêu khác".
+
+**Codex báo, mình KHÔNG vá:**
+- *Québec mất 2% ngoại tệ sớm 45 ngày trong engine và "Thông tin nhanh"*: dòng tỷ lệ không có chiều tỉnh. Tính thiếu cho Québec
+  tới 24/01 an toàn hơn hứa 2% cho mọi tỉnh khác (comment ở `WS_FX_CHANGE`).
+- *`fee_drag` đọc $0 thành "chưa tính được" (0.5 thay vì 0) khi TOÀN BỘ chi tiêu khai là ngoại tệ*: `earning.ts`/`cash.ts` dùng
+  `annualValueCents > 0` làm cờ "tính được" — cùng cách đã đối xử với chương trình chưa định giá. Hồ sơ chỉ có ngoại tệ hiếm, và
+  điểm tổng vẫn giảm mạnh vì `earn_fit` (trọng số 0.4) về 0. Nếu cần chính xác thì thêm cờ `valued` vào `EarnFit`.
+- *`recordedAt` của dòng mới = 11/12 (theo `from`)*: đúng quy ước của mọi dòng có `from` trong file; chỉ ảnh hưởng dựng lại quá khứ.
+- *`audit:card-mentions` in lỗi axios kèm header `Authorization` khi mất mạng*: có sẵn, chỉ ra terminal/log cục bộ; CI che secret.
+- *Copy 555 ghi "$10,000 chi tiêu đầu tiên" thiếu "hợp lệ"*: có từ trước, điều khoản dùng "net purchases".
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day "Offer Ends December 8, 2026" (từ 09/12 tự rời bộ lọc); National Bank® newcomer
+"promotion ended"; TD® First Class "up to 160,000"; Wealthsimple® card 555 vẫn chạy, không ngày kết thúc (offer 10% và 5% cũ đã
+đóng); offer Savings "5% lãi 5 tuần" trên wealthsimple.com/savings là THEO LỜI MỜI (mời 29/09–19/10/2026) — không đưa lên site.
+Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027).
+
+**Chờ tác giả:** có giữ Wealthsimple® Visa Infinite Privilege làm "Thẻ travel cashback dễ dùng nhất" ở /tot-nhat/travel không, khi
+chi tiêu ở nước ngoài không còn cashback. Việc cũ: 04/01/2027 viết lại Gold Amex®/Passport™ ở hai trang "Các thẻ tốt nhất", đọc lại
+PDF lãi Savings Amplifier BMO®; 01/01/2027 Amex® Business Gold credit Dell, Chase® Aeroplan® 3x; 12/01/2027 ba thẻ CIBC® Aeroplan®;
+blogPost `capital-one-venture-review` còn "$300 travel credit" ở `excerptVi` + `seoDescriptionVi`; sau 31/12 boost rebate hết.

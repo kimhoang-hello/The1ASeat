@@ -489,11 +489,19 @@ export const BANK_ACCOUNTS: BankAccount[] = [
   },
 
   // ------------------------------------------------------- Wealthsimple
-  // Wealthsimple không tách chi tiêu và tiết kiệm: cùng một tài khoản, cùng
-  // một mức lãi. FinlyWealth vẫn liệt kê hai trang riêng và cả hai trang đều
-  // dẫn về đúng sản phẩm đó, nên ở đây cũng là hai mục — người tìm "tài khoản
-  // tiết kiệm" vẫn thấy Wealthsimple — nhưng số liệu buộc phải giống hệt
-  // nhau, và chỗ nào cũng nói thẳng rằng đó là một tài khoản.
+  // Hai sản phẩm KHÁC nhau. Ghi chú cũ ở đây nói Wealthsimple® không có tài
+  // khoản tiết kiệm riêng và bắt hai mục mang cùng số — sai từ khi Wealthsimple®
+  // ra Savings (kiểm 08/12/2026: trang /en-ca/savings, trợ giúp "Open a savings
+  // account", trang FinlyWealth mà link Savings dẫn tới đều nói về nó): lãi
+  // 2.50% cho mọi khách, tài khoản đầu tư không đăng ký nên CIPF chứ không phải
+  // CDIC, không có số tài khoản nên không nhận lương direct deposit.
+  //
+  // Từ 11/12/2026 Wealthsimple® đổi hạng khách hàng (trợ giúp "Learn what's
+  // changing with your Wealthsimple client status", đọc 08/12/2026): chequing
+  // Core 1.25% → 0.50%, Premium 1.75% → 1.00%, Generation 2.25% → 1.00%, bỏ phần
+  // cộng 0.50% của direct deposit; Savings Core giữ 2.50%, Premium và
+  // Generation lên 2.75%. Lên Premium nay có thêm đường nhận từ $4,000 lương
+  // bằng direct deposit trong tháng.
   {
     slug: "wealthsimple-chequing",
     bank: "wealthsimple",
@@ -508,10 +516,16 @@ export const BANK_ACCOUNTS: BankAccount[] = [
       "Mở tài khoản Wealthsimple® đầu tiên qua link ở trang này.",
       "Nạp tối thiểu $1 trong vòng 30 ngày.",
     ],
+    // Không phải lãi khuyến mãi, nhưng `ratePromoEndsOn` đúng là cơ chế cần:
+    // tới hết 10/12/2026 trang in mức hiện tại, từ 11/12 tự lùi về mức mới
+    // (1.00% là mức cao nhất sau khi đổi — Premium và Generation).
     interestRate: 2.25,
-    regularRate: 1.25,
+    regularRate: 1,
+    ratePromoEndsOn: "2026-12-10",
     promoNoteVi:
-      "Lãi đi theo hạng khách hàng chứ không theo số dư: Core 1.25%, Premium 1.75%, Generation 2.25%. Core và Premium được cộng thêm 0.50% khi có direct deposit từ $2,000/tháng, nhưng trần vẫn là 2.25%.",
+      "Lãi đi theo hạng khách hàng chứ không theo số dư: Core 1.25%, Premium 1.75%, Generation 2.25%. Core và Premium được cộng thêm 0.50% khi có direct deposit từ $2,000/tháng, nhưng trần vẫn là 2.25%. Từ 11/12/2026 Wealthsimple® hạ lãi chequing: Core 0.50%, Premium và Generation 1.00%, và bỏ phần cộng direct deposit.",
+    regularNoteVi:
+      "Lãi đi theo hạng khách hàng chứ không theo số dư: Core 0.50%, Premium và Generation 1.00% (từ 11/12/2026). Hộ của bạn lên Premium khi có từ $100,000 tiền nạp ròng hoặc tài sản ở Wealthsimple®, hoặc khi một người trong hộ nhận từ $4,000 lương bằng direct deposit trong tháng này hoặc tháng trước.",
     keyBenefitsVi: [
       "Giao dịch debit, Interac e-Transfer® và thanh toán hoá đơn miễn phí không giới hạn",
       "Không phí ATM và không phí chuyển đổi ngoại tệ, hoàn lại cả phí ATM của bên thứ ba, không giới hạn số lần",
@@ -536,17 +550,21 @@ export const BANK_ACCOUNTS: BankAccount[] = [
       "Mở tài khoản Wealthsimple® đầu tiên qua link ở trang này.",
       "Nạp tối thiểu $1 trong vòng 30 ngày.",
     ],
-    interestRate: 2.25,
-    regularRate: 1.25,
+    // 2.50% là mức của Core, tức mức gần như mọi người mới mở nhận được. Từ
+    // 11/12/2026 Premium và Generation lên 2.75%; con số đó nằm ở ghi chú chứ
+    // không lên số lớn, để trang không phải in "Lãi thường" cao hơn mức đang
+    // chạy trong ba ngày trước đó. In thấp hơn trần là hướng an toàn.
+    interestRate: 2.5,
     promoNoteVi:
-      "Đây chính là tài khoản Wealthsimple® Chequing. Wealthsimple không có tài khoản tiết kiệm riêng, và $25 bonus chỉ tính một lần cho tài khoản đầu tiên. Lãi đi theo hạng khách hàng: Core 1.25%, Premium 1.75%, Generation 2.25%; Core và Premium cộng thêm 0.50% khi có direct deposit từ $2,000/tháng, trần vẫn 2.25%.",
+      "2.50% trên toàn bộ số dư, không chia bậc, cho mọi khách hàng tới hết 10/12/2026. Từ 11/12/2026 Core giữ 2.50%, Premium và Generation lên 2.75%. $25 bonus chỉ tính một lần, dù bạn mở Chequing hay Savings.",
     keyBenefitsVi: [
-      "Không monthly fee, không yêu cầu số dư tối thiểu",
-      "Rút tiền lúc nào cũng được, không cần báo trước",
-      "Mở tới 8 tài khoản cá nhân và 8 tài khoản chung để tách mục tiêu tiết kiệm",
-      "Bảo hiểm CDIC tới $1,000,000 cho khoản tiền gửi CAD đủ điều kiện",
+      "Không monthly fee, không yêu cầu số dư tối thiểu, không phí chuyển tiền",
+      "Chuyển sang tài khoản Wealthsimple® khác ngay lập tức, rút về ngân hàng khác trong 1–3 ngày làm việc",
+      "Mở tới 10 tài khoản Savings để tách mục tiêu tiết kiệm",
+      "Tiền mặt được CIPF bảo vệ tới $1,000,000",
+      "Không có số tài khoản nên không nhận lương direct deposit hay e-Transfer",
     ],
-    url: "https://www.wealthsimple.com/en-ca/product/cash",
+    url: "https://www.wealthsimple.com/en-ca/savings",
     affiliateUrl:
       "https://www.finlywealth.com/r/pYQhcEuX?url=%2Fbanking%2Fsavings-accounts%2Fwealthsimple-savings&utm_source=ghe-1a",
   },
@@ -802,7 +820,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
   // Xếp vào "savings" theo đúng cách FinlyWealth phân loại cả ba (đích của
   // `affiliateUrl` nằm dưới mục savings account). Trên thực tế đây vẫn là tài
   // khoản tiêu hằng ngày có thẻ prepaid Mastercard® — `keyBenefitsVi` nói rõ
-  // phần đó, thay vì tách mỗi gói thành hai mục như đã làm với Wealthsimple®.
+  // phần đó, thay vì tách mỗi gói thành hai mục.
   {
     slug: "koho-everything",
     bank: "koho",
