@@ -6002,3 +6002,24 @@ Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex®
 chi tiêu ở nước ngoài không còn cashback. Việc cũ: 04/01/2027 viết lại Gold Amex®/Passport™ ở hai trang "Các thẻ tốt nhất", đọc lại
 PDF lãi Savings Amplifier BMO®; 01/01/2027 Amex® Business Gold credit Dell, Chase® Aeroplan® 3x; 12/01/2027 ba thẻ CIBC® Aeroplan®;
 blogPost `capital-one-venture-review` còn "$300 travel credit" ở `excerptVi` + `seoDescriptionVi`; sau 31/12 boost rebate hết.
+
+## Kiểm toàn diện định kỳ 09/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (745: 722 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; "1 mô tả dưới 70 ký tự" — đã biết), smoke test 11 URL + `www` 308 + 5 header bảo mật. Job GitHub
+08–09/12 xanh trừ `check-bank-rebates` 08/12 20:54Z (Finly 504, đã ghi ở mục 08/12; lượt 09/12 05:03Z xanh). `audit:health`
+không có mục "Nhắc". IndexNow: 16 URL, 200. **Không sửa code hay nội dung.**
+
+**Codex báo, mình KHÔNG vá:**
+- *`expire-offers` gỡ transfer bonus còn hạn* (route.ts ~276): cần đồng thời tác giả publish gia hạn, rồi lưu nháp QUAY LẠI hạn cũ,
+  và CDA còn trả bản trước gia hạn đúng lúc job chạy. Hiện không có transfer bonus Canada nào. Lý thuyết.
+- *Meta/JSON-LD Wealthsimple® Chequing từ 11/12 in "Lãi suất 1.00%" không kèm hạng (Core 0.50%)*: cùng quy ước "lãi cao nhất" mọi
+  tài khoản đang dùng (trước đó in 2.25% của Generation); thân trang kể đủ ba hạng.
+- *JSON-LD Wealthsimple® Savings vẫn là `BankAccount` + `BankOrCreditUnion`* dù là tài khoản đầu tư: chỉ structured data, cùng
+  kiểu với mọi tài khoản fintech trên site (Wealthsimple® Chequing, KOHO, Neo™). Nit SEO.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026", chưa có offer mới (site tự rời bộ lọc từ 09/12);
+EQ Bank™ Base Rate 1.50%; TD® First Class "up to 160,000" (elevated không ngày duy nhất). Không thẻ Canada nào có `expiresAt` trong
+7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027; Hilton 11/01 không qua `/rebates/`). Tài khoản bonus không ngày (Wealthsimple®
+×2, Neo™, KOHO ×3): offer qua Finly, mục 31/10. Codex mô phỏng 10→11/12 (Wealthsimple® Chequing 2.25% → 1.00%, cashback ngoại tệ
+2% → 0% ở "Thông tin nhanh" và engine) và 14/12 (không caller nào dùng base Finly cũ): đúng.
