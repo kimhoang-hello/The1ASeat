@@ -5850,6 +5850,17 @@ cùng lúc báo 0 (lần thứ tư hPanel thấy trước). Gói bắc cầu `co
 `npm update form-data`, không cần override. Phơi nhiễm thật: không — SDK Contentful chỉ đọc, không gửi multipart từ input người
 dùng; các `FormData` trong `src/` là API chuẩn của web, không phải gói này. Commit `4e98ed3`.
 
+## Vá `mysql2` 3.26.1 → 3.26.4 (09/12/2026)
+
+hPanel (quét 09/12 07:02) báo 4 advisory của `mysql2@3.26.1`, ra 08–09/12: GHSA-v93x-5vhm-8mm2 (High, `nestTables` ghi đè
+`Object` toàn cục, vá 3.26.2), GHSA-g674-6p6p-289q (High, SQL injection khi charset server lệch sau `SET NAMES`/`reset()`, vá
+3.26.2), GHSA-c9h3-m48x-p3gh (Moderate, `readBuffer` đọc tràn packet, vá 3.26.3), GHSA-c9xp-j7v3-465c (Unknown, server mode
+dispatch lệnh trước `authCallback`, vá 3.26.4). `npm audit` báo 0 (lần thứ năm hPanel thấy trước; GitHub global advisory API
+cũng 404). Dependency trực tiếp, range `^3.26.1` → `npm install mysql2@^3.26.4` nâng sàn. Phơi nhiễm thật: thấp — chỉ dùng chế
+độ client (`createPool` trong `src/lib/recommendation/mysql.ts`, charset `utf8mb4` cố định, không `nestTables`, không
+`SET NAMES`, không `createServer`); lỗi đọc tràn packet cần chính MySQL server Hostinger trả gói độc. Commit `5efac45`.
+Bất ngờ: Codex review tự bật colima chạy MariaDB thật cho test MySQL (744 pass) rồi tự `colima stop`.
+
 ## Kiểm toàn diện định kỳ 05/12/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
