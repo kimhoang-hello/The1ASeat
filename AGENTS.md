@@ -6001,7 +6001,11 @@ Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex®
 **Chờ tác giả:** có giữ Wealthsimple® Visa Infinite Privilege làm "Thẻ travel cashback dễ dùng nhất" ở /tot-nhat/travel không, khi
 chi tiêu ở nước ngoài không còn cashback. Việc cũ: 04/01/2027 viết lại Gold Amex®/Passport™ ở hai trang "Các thẻ tốt nhất", đọc lại
 PDF lãi Savings Amplifier BMO®; 01/01/2027 Amex® Business Gold credit Dell, Chase® Aeroplan® 3x; 12/01/2027 ba thẻ CIBC® Aeroplan®;
-blogPost `capital-one-venture-review` còn "$300 travel credit" ở `excerptVi` + `seoDescriptionVi`; sau 31/12 boost rebate hết.
+sau 31/12 boost rebate hết.
+
+**09/12/2026 — tác giả chốt bài `capital-one-venture-review`: giữ nguyên bài, chỉ thêm note nhỏ.** `excerptVi` thành "Welcome offer:
+75K miles + $300 travel credit (credit $300 đã kết thúc ngày 07/12/2026)." (bỏ chữ "hiện tại"), `seoDescriptionVi` thành "75K miles
+(credit $300 USD kết thúc 07/12/2026)" (169/170 ký tự). Thân bài và banner hết hạn giữ nguyên — đừng đề xuất viết lại bài.
 
 ## Kiểm toàn diện định kỳ 09/12/2026 — đừng đề xuất lại
 
