@@ -6007,6 +6007,11 @@ sau 31/12 boost rebate hết.
 75K miles + $300 travel credit (credit $300 đã kết thúc ngày 07/12/2026)." (bỏ chữ "hiện tại"), `seoDescriptionVi` thành "75K miles
 (credit $300 USD kết thúc 07/12/2026)" (169/170 ký tự). Thân bài và banner hết hạn giữ nguyên — đừng đề xuất viết lại bài.
 
+**09/12/2026 — tác giả chốt Wealthsimple® Savings: số lớn là trần 2.75% (Premium/Generation), ghi chú nói Core 2.50% và điều kiện
+lên hạng.** Thay quyết định "giữ 2.50% mức Core" ở trên. Hai ngày 09–10/12 số lớn đi trước mốc 11/12; ghi chú nói rõ ngày.
+Câu "giữ Wealthsimple® làm thẻ travel cashback ở /tot-nhat/travel" tác giả để tới 11/12 rồi đổi một lượt cùng mọi copy
+Wealthsimple® — task một lần `ghe-1a-wealthsimple-11-12`.
+
 ## Kiểm toàn diện định kỳ 09/12/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, `npm test` (745: 722 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248

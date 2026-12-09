@@ -550,13 +550,13 @@ export const BANK_ACCOUNTS: BankAccount[] = [
       "Mở tài khoản Wealthsimple® đầu tiên qua link ở trang này.",
       "Nạp tối thiểu $1 trong vòng 30 ngày.",
     ],
-    // 2.50% là mức của Core, tức mức gần như mọi người mới mở nhận được. Từ
-    // 11/12/2026 Premium và Generation lên 2.75%; con số đó nằm ở ghi chú chứ
-    // không lên số lớn, để trang không phải in "Lãi thường" cao hơn mức đang
-    // chạy trong ba ngày trước đó. In thấp hơn trần là hướng an toàn.
-    interestRate: 2.5,
+    // Số lớn là TRẦN 2.75% (Premium và Generation, từ 11/12/2026), đúng quy ước
+    // "lãi cao nhất" của cả file — tác giả chốt 09/12/2026. Mức Core 2.50% và
+    // điều kiện lên hạng nằm ở ghi chú. Hai ngày 09–10/12 số lớn đi trước mốc;
+    // ghi chú nói rõ "từ 11/12/2026".
+    interestRate: 2.75,
     promoNoteVi:
-      "2.50% trên toàn bộ số dư, không chia bậc, cho mọi khách hàng tới hết 10/12/2026. Từ 11/12/2026 Core giữ 2.50%, Premium và Generation lên 2.75%. $25 bonus chỉ tính một lần, dù bạn mở Chequing hay Savings.",
+      "Tối đa 2.75% cho khách Premium và Generation từ 11/12/2026 (trước đó 2.50%). Khách Core 2.50%. Lãi tính trên toàn bộ số dư, không chia bậc. Hộ của bạn lên Premium khi có từ $100,000 tiền nạp ròng hoặc tài sản ở Wealthsimple®, hoặc khi một người trong hộ nhận từ $4,000 lương bằng direct deposit trong tháng. Lên Generation khi có từ $500,000. $25 bonus chỉ tính một lần, dù bạn mở Chequing hay Savings.",
     keyBenefitsVi: [
       "Không monthly fee, không yêu cầu số dư tối thiểu, không phí chuyển tiền",
       "Chuyển sang tài khoản Wealthsimple® khác ngay lập tức, rút về ngân hàng khác trong 1–3 ngày làm việc",
