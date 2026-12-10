@@ -5861,6 +5861,14 @@ cũng 404). Dependency trực tiếp, range `^3.26.1` → `npm install mysql2@^3
 `SET NAMES`, không `createServer`); lỗi đọc tràn packet cần chính MySQL server Hostinger trả gói độc. Commit `5efac45`.
 Bất ngờ: Codex review tự bật colima chạy MariaDB thật cho test MySQL (744 pass) rồi tự `colima stop`.
 
+## Vá `mysql2` 3.26.4 → 3.26.6 (10/12/2026)
+
+hPanel (quét 09/12 23:01) báo GHSA-c6cg-h79r-5wjp (Moderate 5.9, CWE-400, vá 3.26.5): server MySQL độc hại nhồi mảnh gói
+16 MiB qua giao thức nén, `largePacketParts` phình không giới hạn → client OOM. `npm audit` báo 0 (lần thứ sáu hPanel thấy
+trước). Nâng lên 3.26.6 (latest cùng minor). Phơi nhiễm thật: không — pool không bật `compress`, chỉ nối MySQL Hostinger.
+Bản vá thêm option `maxAllowedPacket` (mặc định 1 GiB), không cần đặt vì không bật nén. Commit `b816793`. Codex sạch (744 pass).
+Bất ngờ: advisory ghi "latest 3.24.4, chưa vá" (viết 14/09) nhưng phần Fix cuối trang nói đã vá ở 3.26.5 — đọc hết trang.
+
 ## Kiểm toàn diện định kỳ 05/12/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
