@@ -6040,3 +6040,43 @@ EQ Bank™ Base Rate 1.50%; TD® First Class "up to 160,000" (elevated không ng
 7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027; Hilton 11/01 không qua `/rebates/`). Tài khoản bonus không ngày (Wealthsimple®
 ×2, Neo™, KOHO ×3): offer qua Finly, mục 31/10. Codex mô phỏng 10→11/12 (Wealthsimple® Chequing 2.25% → 1.00%, cashback ngoại tệ
 2% → 0% ở "Thông tin nhanh" và engine) và 14/12 (không caller nào dùng base Finly cũ): đúng.
+
+## Kiểm toàn diện 11/12/2026 (lượt tay sáng, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (745: 722 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 11 URL + `www` 308
++ 5 header bảo mật. Job GitHub: `sync-videos` 11/12 00:15Z đỏ 5 lượt HTTP 000 (runner không kết nối được ghe1a.com ~13 phút, cùng
+kiểu mục 23/11); feed YouTube không có video mới từ 22/11 nên không sót gì. Mọi job khác xanh. hPanel 11/12 sạch. Không phiên hay
+task nào chạy song song. Codex 3 vòng (rà diff + code ưu tiên + mô phỏng 11→25/12; bác bản vá; bác bản vá gói Preferred).
+
+**Đã sửa — lãi suất và quyền lợi lệch trang ngân hàng (`bank-accounts.ts`):**
+- **Wealthsimple® sửa bảng thay đổi sáng 11/12 (08:24):** Ngân hàng Trung ương Canada tăng lãi 0.25% ngày 09/12, nên mức có hiệu lực
+  11/12 cao hơn bản 25/11 (bản mà mục 08/12 dùng) 0.25%. Chequing Core 0.75%, Premium/Generation 1.25% (site in 0.50% / 1.00%);
+  Savings Core 2.75%, Premium/Generation 3.00% (site in 2.50% / 2.75%). Nguồn: trợ giúp "Learn what's changing with your Wealthsimple
+  client status" ("Updated December 11, 2026"), trang /en-ca/savings ("up to 3%", Core 2.75%). Chỉ đổi SỐ; cơ chế `ratePromoEndsOn`
+  tạm của Chequing và việc chuyển copy sang thì hiện tại để task `ghe-1a-wealthsimple-11-12` chiều nay làm (brief của task đã cập nhật
+  số mới). Offer Savings "5% trong 35 ngày" vẫn THEO LỜI MỜI (T&C cập nhật 09/12) — không đưa lên site.
+- **Neo™ Savings nâng mọi gói 0.25%** ("Rate as of December 9, 2026", neofinancial.com/accounts/interest-rates): Essentials 2.50%,
+  Start 2.75%, Build 3.00%, Grow 3.25% (site in 2.25–3.00%). Ghi chú rebate thêm điều kiện của Finly: chỉ cho khách mở sản phẩm Neo™
+  ĐẦU TIÊN (trước chỉ ghi "nạp tối thiểu $100").
+- **Scotiabank® MomentumPLUS 0.80% → 0.70%.** 0.10% "Ultimate Interest Rate Boost" đã bị Scotiabank® bỏ từ 22/06/2026 (trang
+  bank-accounts/changes-to-account-services.html, "No longer offered", cả bản Preferred); site cộng nó từ 08/2026 tới nay. Bảng lãi
+  hiệu lực 11/12/2026: 0.400% + premium 0.050/0.100/0.150/0.300% (90/180/270/360 ngày). Ghi chú: rút HAY chuyển tiền ra khỏi kỳ là mất
+  lãi premium của cả kỳ; lãi thường trả hằng tháng, premium trả cuối kỳ. Trang sản phẩm còn nhãn mẫu trống "Package Interest Rate
+  boost³" — đừng đọc đó là khoản cộng còn sống.
+- **Scotiabank® Preferred Package + Preferred Package for Students and Youth:** "Rebate tới $150 annual fee năm đầu" sai từ 22/06/2026.
+  Nay $40 mỗi năm cho một thẻ đủ điều kiện mà bạn là chủ thẻ chính, từ năm thứ hai của thẻ (phí năm đầu không được rebate), khi thẻ có từ
+  $15,000 chi tiêu hợp lệ trong 12 kỳ sao kê trước (điều khoản trên preferred.html và preferred-student-youth-bank-account.html).
+  Ultimate Package vẫn "up to $150" mỗi năm — đúng. Vòng bác bắt câu $40 đầu tiên thiếu "chủ thẻ chính" và "năm thứ hai của THẺ".
+
+**Codex báo, mình KHÔNG vá:**
+- *`getJson` (`finly-api.ts`) không thử lại khi HTTP 200 mà JSON bị cắt*: `res.json()` ném, job đỏ và dừng TRƯỚC khi ghi gì; lượt
+  kế (12 giờ sau) chạy lại. Lý thuyết, hướng hỏng an toàn.
+- *Rebate Neo™ Savings $80 hết đợt 15/12* ("Promotional Finly rebate expires on December 15, 2026", trang Finly hiện giá gạch $0):
+  job `check-bank-rebates` hạ số theo API; nếu API trả pause thì job gỡ dòng `rebate:` như ca 19/11. Không sửa trước.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026", chưa có offer mới; National Bank® newcomer "promotion
+ended"; Tangerine® Savings 0.30% + 4.50% 5 tháng; Simplii™ HISA 5.00% tới 31/01/2027, bậc thường 0.30%; EQ Bank™ 3.00%; KOHO
+Everything 3.5%; Money Master 0.01% / 0.50%; TD® First Class "up to 160,000" (elevated không ngày duy nhất). Không thẻ Canada nào có
+`expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027). `audit:rebates` nhắc 2 tài khoản dùng link `/banking/`: link
+tác giả chọn (mục 31/10).

@@ -36,7 +36,8 @@
 //
 // Lãi suất thì FinlyWealth CHẬM hơn ngân hàng. Đối chiếu 10/10/2026: ba tài
 // khoản lệch, cả ba FinlyWealth còn số cũ còn ngân hàng đã đổi — MomentumPLUS
-// (0.95% → 0.80%), Money Master (0.40% → 0.50%), EQ Bank™ Base Rate (1.00% →
+// (0.95% → 0.80%; 11/12/2026 → 0.70% vì khoản cộng Ultimate Package đã bỏ từ
+// 22/06/2026), Money Master (0.40% → 0.50%), EQ Bank™ Base Rate (1.00% →
 // 1.50%). Lãi suất lấy theo trang/bảng lãi của chính ngân hàng; FinlyWealth chỉ
 // còn là nguồn cho welcome bonus và rebate.
 //
@@ -236,7 +237,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     keyBenefitsVi: [
       "Giao dịch debit không giới hạn",
       "Tích điểm Scene+™ ngay khi quẹt thẻ debit",
-      "Rebate tới $150 annual fee thẻ tín dụng Scotiabank® năm đầu",
+      "Rebate $40 annual fee mỗi năm cho một thẻ tín dụng Scotiabank® đủ điều kiện mà bạn là chủ thẻ chính, từ năm thứ hai của thẻ, khi thẻ có từ $15,000 chi tiêu hợp lệ trong 12 kỳ sao kê trước",
     ],
     url: "https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts/preferred.html",
     affiliateUrl:
@@ -314,7 +315,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     keyBenefitsVi: [
       "Giao dịch debit và Interac e-Transfer® không giới hạn",
       "Tích điểm Scene+™ khi quẹt thẻ debit",
-      "Rebate tới $150 annual fee thẻ tín dụng năm đầu",
+      "Rebate $40 annual fee mỗi năm cho một thẻ tín dụng Scotiabank® đủ điều kiện mà bạn là chủ thẻ chính, từ năm thứ hai của thẻ, khi thẻ có từ $15,000 chi tiêu hợp lệ trong 12 kỳ sao kê trước",
     ],
     // Trang cũ (.../chequing-accounts/student-banking.html) đã 404 — Scotiabank®
     // đổi sang đường dẫn dưới đây. Kiểm lại 19/08/2026.
@@ -330,17 +331,21 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     kind: "savings",
     tags: [],
     monthlyFee: 0,
-    // 0.40% + 0.30% (premium period 360 ngày) + 0.10% (Ultimate Package), theo
-    // bảng lãi Scotiabank® hiệu lực 10/10/2026 — premium 360 ngày từ 0.45%
-    // xuống 0.30%. Trang FinlyWealth còn ghi mức cũ 0.95%.
-    interestRate: 0.8,
+    // 0.40% + 0.30% (premium period 360 ngày), theo bảng lãi Scotiabank®
+    // (rates-prices/savings-account-rates.html) hiệu lực 11/12/2026: tổng cao
+    // nhất 0.700%. Site từng cộng thêm 0.10% "Ultimate Interest Rate Boost",
+    // nhưng Scotiabank® đã bỏ khoản cộng đó (cả bản Preferred) từ 22/06/2026
+    // (trang bank-accounts/changes-to-account-services.html: "No longer
+    // offered"); site chỉ phát hiện và gỡ ngày 11/12/2026. Trang FinlyWealth còn
+    // ghi mức cũ 0.95%.
+    interestRate: 0.7,
     regularRate: 0.4,
     promoNoteVi:
-      "Đây là mức cao nhất và rất khó chạm: phải vừa có Ultimate Package, vừa chọn premium period 360 ngày và để tiền yên suốt kỳ đó. Không kèm gì thì chỉ 0.40%.",
+      "Đây là mức cao nhất: phải chọn premium period 360 ngày và để tiền yên suốt kỳ đó. Rút hay chuyển tiền ra khỏi kỳ là mất phần lãi premium của cả kỳ. Không chọn premium period thì chỉ 0.40%.",
     keyBenefitsVi: [
       "Chia được nhiều mục tiêu tiết kiệm trong cùng một tài khoản",
       "Không mất monthly fee, không yêu cầu số dư tối thiểu",
-      "Lãi tính theo ngày, trả hàng tháng",
+      "Lãi thường trả hằng tháng, lãi premium trả cuối mỗi kỳ",
     ],
     url: "https://www.scotiabank.com/ca/en/personal/bank-accounts/savings-accounts/momentum-plus-savings-account.html",
     affiliateUrl:
@@ -497,11 +502,15 @@ export const BANK_ACCOUNTS: BankAccount[] = [
   // CDIC, không có số tài khoản nên không nhận lương direct deposit.
   //
   // Từ 11/12/2026 Wealthsimple® đổi hạng khách hàng (trợ giúp "Learn what's
-  // changing with your Wealthsimple client status", đọc 08/12/2026): chequing
-  // Core 1.25% → 0.50%, Premium 1.75% → 1.00%, Generation 2.25% → 1.00%, bỏ phần
-  // cộng 0.50% của direct deposit; Savings Core giữ 2.50%, Premium và
-  // Generation lên 2.75%. Lên Premium nay có thêm đường nhận từ $4,000 lương
-  // bằng direct deposit trong tháng.
+  // changing with your Wealthsimple client status"). Bản đọc 08/12/2026 ghi
+  // chequing Core 0.50%, Premium/Generation 1.00%, Savings Core 2.50%,
+  // Premium/Generation 2.75%. Sáng 11/12/2026 Wealthsimple® sửa bài: Ngân hàng
+  // Trung ương Canada tăng lãi 0.25% ngày 09/12, nên mức có hiệu lực 11/12 cao
+  // hơn 0.25% so với bản 25/11 — chequing Core 1.25% → 0.75%, Premium 1.75% →
+  // 1.25%, Generation 2.25% → 1.25%, bỏ phần cộng 0.50% của direct deposit;
+  // Savings Core 2.50% → 2.75%, Premium và Generation 2.50% → 3.00% (trang
+  // /en-ca/savings cùng số: "up to 3%", Core 2.75%). Lên Premium nay có thêm
+  // đường nhận từ $4,000 lương bằng direct deposit trong tháng.
   {
     slug: "wealthsimple-chequing",
     bank: "wealthsimple",
@@ -518,14 +527,14 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     ],
     // Không phải lãi khuyến mãi, nhưng `ratePromoEndsOn` đúng là cơ chế cần:
     // tới hết 10/12/2026 trang in mức hiện tại, từ 11/12 tự lùi về mức mới
-    // (1.00% là mức cao nhất sau khi đổi — Premium và Generation).
+    // (1.25% là mức cao nhất sau khi đổi — Premium và Generation).
     interestRate: 2.25,
-    regularRate: 1,
+    regularRate: 1.25,
     ratePromoEndsOn: "2026-12-10",
     promoNoteVi:
-      "Lãi đi theo hạng khách hàng chứ không theo số dư: Core 1.25%, Premium 1.75%, Generation 2.25%. Core và Premium được cộng thêm 0.50% khi có direct deposit từ $2,000/tháng, nhưng trần vẫn là 2.25%. Từ 11/12/2026 Wealthsimple® hạ lãi chequing: Core 0.50%, Premium và Generation 1.00%, và bỏ phần cộng direct deposit.",
+      "Lãi đi theo hạng khách hàng chứ không theo số dư: Core 1.25%, Premium 1.75%, Generation 2.25%. Core và Premium được cộng thêm 0.50% khi có direct deposit từ $2,000/tháng, nhưng trần vẫn là 2.25%. Từ 11/12/2026 Wealthsimple® hạ lãi chequing: Core 0.75%, Premium và Generation 1.25%, và bỏ phần cộng direct deposit.",
     regularNoteVi:
-      "Lãi đi theo hạng khách hàng chứ không theo số dư: Core 0.50%, Premium và Generation 1.00% (từ 11/12/2026). Hộ của bạn lên Premium khi có từ $100,000 tiền nạp ròng hoặc tài sản ở Wealthsimple®, hoặc khi một người trong hộ nhận từ $4,000 lương bằng direct deposit trong tháng này hoặc tháng trước.",
+      "Lãi đi theo hạng khách hàng chứ không theo số dư: Core 0.75%, Premium và Generation 1.25% (từ 11/12/2026). Hộ của bạn lên Premium khi có từ $100,000 tiền nạp ròng hoặc tài sản ở Wealthsimple®, hoặc khi một người trong hộ nhận từ $4,000 lương bằng direct deposit trong tháng này hoặc tháng trước.",
     keyBenefitsVi: [
       "Giao dịch debit, Interac e-Transfer® và thanh toán hoá đơn miễn phí không giới hạn",
       "Không phí ATM và không phí chuyển đổi ngoại tệ, hoàn lại cả phí ATM của bên thứ ba, không giới hạn số lần",
@@ -550,13 +559,13 @@ export const BANK_ACCOUNTS: BankAccount[] = [
       "Mở tài khoản Wealthsimple® đầu tiên qua link ở trang này.",
       "Nạp tối thiểu $1 trong vòng 30 ngày.",
     ],
-    // Số lớn là TRẦN 2.75% (Premium và Generation, từ 11/12/2026), đúng quy ước
-    // "lãi cao nhất" của cả file — tác giả chốt 09/12/2026. Mức Core 2.50% và
-    // điều kiện lên hạng nằm ở ghi chú. Hai ngày 09–10/12 số lớn đi trước mốc;
-    // ghi chú nói rõ "từ 11/12/2026".
-    interestRate: 2.75,
+    // Số lớn là TRẦN (Premium và Generation, từ 11/12/2026), đúng quy ước "lãi
+    // cao nhất" của cả file — tác giả chốt 09/12/2026. Trần 3.00% và Core 2.75%
+    // theo bản sửa sáng 11/12/2026 của Wealthsimple® (cao hơn bản 25/11 0.25%).
+    // Mức Core và điều kiện lên hạng nằm ở ghi chú.
+    interestRate: 3,
     promoNoteVi:
-      "Tối đa 2.75% cho khách Premium và Generation từ 11/12/2026 (trước đó 2.50%). Khách Core 2.50%. Lãi tính trên toàn bộ số dư, không chia bậc. Hộ của bạn lên Premium khi có từ $100,000 tiền nạp ròng hoặc tài sản ở Wealthsimple®, hoặc khi một người trong hộ nhận từ $4,000 lương bằng direct deposit trong tháng. Lên Generation khi có từ $500,000. $25 bonus chỉ tính một lần, dù bạn mở Chequing hay Savings.",
+      "Tối đa 3.00% cho khách Premium và Generation từ 11/12/2026 (trước đó 2.50%). Khách Core 2.75%. Lãi tính trên toàn bộ số dư, không chia bậc. Hộ của bạn lên Premium khi có từ $100,000 tiền nạp ròng hoặc tài sản ở Wealthsimple®, hoặc khi một người trong hộ nhận từ $4,000 lương bằng direct deposit trong tháng. Lên Generation khi có từ $500,000. $25 bonus chỉ tính một lần, dù bạn mở Chequing hay Savings.",
     keyBenefitsVi: [
       "Không monthly fee, không yêu cầu số dư tối thiểu, không phí chuyển tiền",
       "Chuyển sang tài khoản Wealthsimple® khác ngay lập tức, rút về ngân hàng khác trong 1–3 ngày làm việc",
@@ -609,17 +618,19 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     kind: "savings",
     tags: [],
     monthlyFee: 0,
-    // Từ 29/10/2026 lãi đi theo gói membership chứ không theo số dư nữa (bảng
-    // lãi + trang memberships của Neo™, đọc 11/11/2026; trang FinlyWealth cùng
-    // số): Essentials $0 2.25%, Start $4.99 2.50%, Build $9.99 2.75%, Grow
-    // $14.99 3.00%. Con số chính là 2.25% của gói miễn phí, không phải 3.00%:
-    // `monthlyFee` ở đây là $0, mà mô tả SEO ghép "Lãi suất X. Không mất
-    // monthly fee." — 3.00% đi kèm phí $14.99/tháng thì câu đó nói sai. Cùng
-    // lý do KOHO ghi phí của gói vào `monthlyFee`. Không đặt `regularRate`:
-    // các gói là lựa chọn song song, không phải mức tụt xuống sau khuyến mãi.
-    interestRate: 2.25,
+    // Từ 29/10/2026 lãi đi theo gói membership chứ không theo số dư nữa. Bảng
+    // lãi của Neo™ (neofinancial.com/accounts/interest-rates, "Rate as of
+    // December 9, 2026", đọc 11/12/2026; trang memberships cùng số) nâng mọi
+    // gói thêm 0.25%: Essentials $0 2.50%, Start $4.99 2.75%, Build $9.99
+    // 3.00%, Grow $14.99 3.25%. Con số chính là 2.50% của gói miễn phí, không
+    // phải 3.25%: `monthlyFee` ở đây là $0, mà mô tả SEO ghép "Lãi suất X.
+    // Không mất monthly fee." — 3.25% đi kèm phí $14.99/tháng thì câu đó nói
+    // sai. Cùng lý do KOHO ghi phí của gói vào `monthlyFee`. Không đặt
+    // `regularRate`: các gói là lựa chọn song song, không phải mức tụt xuống
+    // sau khuyến mãi.
+    interestRate: 2.5,
     promoNoteVi:
-      "2.25% là gói Essentials miễn phí. Lãi đi theo gói membership trả phí hằng tháng, không theo số dư và không phải khuyến mãi có hạn: Essentials ($0) 2.25%, Start ($4.99/tháng) 2.50%, Build ($9.99/tháng, miễn phí nếu bạn có thẻ World Elite® Mastercard® của Neo™) 2.75%, Grow ($14.99/tháng) 3.00%. Để nhận rebate của FinlyWealth phải nạp tối thiểu $100.",
+      "2.50% là gói Essentials miễn phí. Lãi đi theo gói membership trả phí hằng tháng, không theo số dư và không phải khuyến mãi có hạn: Essentials ($0) 2.50%, Start ($4.99/tháng) 2.75%, Build ($9.99/tháng, miễn phí nếu bạn có thẻ World Elite® Mastercard® của Neo™) 3.00%, Grow ($14.99/tháng) 3.25%. Rebate của FinlyWealth chỉ dành cho khách mở sản phẩm Neo™ đầu tiên và nạp tối thiểu $100.",
     keyBenefitsVi: [
       "Không monthly fee, không yêu cầu số dư tối thiểu",
       "Giao dịch và Interac e-Transfer® không giới hạn",
