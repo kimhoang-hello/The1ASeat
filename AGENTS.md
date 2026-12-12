@@ -6080,3 +6080,30 @@ ended"; Tangerine® Savings 0.30% + 4.50% 5 tháng; Simplii™ HISA 5.00% tới 
 Everything 3.5%; Money Master 0.01% / 0.50%; TD® First Class "up to 160,000" (elevated không ngày duy nhất). Không thẻ Canada nào có
 `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027). `audit:rebates` nhắc 2 tài khoản dùng link `/banking/`: link
 tác giả chọn (mục 31/10).
+
+## Kiểm toàn diện định kỳ 12/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 10 audit, `npm test` (745: 722 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 8 URL + `www` 308
++ 5 header bảo mật. Job GitHub 11–12/12 xanh hết (`bd1b04d`: job tự nâng rebate Scotiabank® Preferred $125 → $150, Ultimate
+$150 → $175, `audit:rebates` khớp). `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). **Không sửa code hay
+nội dung.** Codex 1 vòng (code ưu tiên + mô phỏng 13/12 → 04/01/2027).
+
+**Task một lần `ghe-1a-wealthsimple-11-12` KHÔNG chạy xong:** tác giả ngắt ở tool call đầu (11/12 19:17Z), không commit, không
+ghi Contentful. Copy Wealthsimple® còn dạng "Từ 11/12/2026 …", `wealthsimple-chequing` còn cơ chế tạm `ratePromoEndsOn` (trang tự
+lùi đúng: production in 1.25%), /tot-nhat/travel còn Wealthsimple® Visa Infinite Privilege. Lượt định kỳ không tự làm thay vì tác
+giả đã chủ động dừng — chờ tác giả.
+
+**Codex báo, mình KHÔNG vá:**
+- *`revalidate` đặt lịch Kit 5 giây sau publish trong khi CDA có thể chưa phân phối bài → link trong bản tin 404 tới 60 giây*:
+  độ trễ CDA sau webhook publish thường dưới giây; thêm một vòng kiểm CDA vào route nguy hiểm nhất (kèm câu hỏi retry/chống
+  trùng) không đáng cho một khe lý thuyết chưa từng xảy ra.
+- *`field(entry, "slug")` ném khi draft CMA thiếu `fields`*: CMA trả `fields: {}` cho entry rỗng, không bỏ hẳn khoá. Lý thuyết.
+- *Neo™ Savings: nếu Finly API trả pause sau 15/12, job gỡ `rebate:` nhưng `promoNoteVi` vẫn nói điều kiện rebate FinlyWealth*:
+  có điều kiện, không hứa số tiền. Nếu job gỡ dòng `rebate:` thì gỡ tay luôn câu cuối của `promoNoteVi`.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026", chưa có offer mới; TD® First Class "up to
+160,000" (elevated không ngày duy nhất). Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™
+03/01/2027); không tài khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới (gần nhất Simplii™ 31/01/2027). Codex mô
+phỏng 13/12 → 04/01: Maple Leaf Lounge® CIBC® chuyển "khách trả phí" từ 31/12, Chase® Aeroplan® ghi rõ 2x sau 31/12, mốc 03/01
+tính hết ngày — đúng.
