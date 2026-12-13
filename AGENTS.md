@@ -2333,10 +2333,6 @@ Lượt `sync-videos` đỏ 24/09 03:06 UTC lại là **YouTube 404 cho feed Ato
 - **Property GA4 báo cáo theo giờ VANCOUVER (GMT−7/−8)** — Admin → Property details, kiểm 06/12.
   Mọi `date`/`dateHour` GA4 và cửa sổ tuần là ngày Pacific (cùng múi GSC). Log job trong file này
   ghi giờ Toronto → trừ 3 giờ trước khi so với `dateHour`. Mục 27/09 nói "múi giờ property" mà không
-  ghi giá trị; vòng 1 ngày 06/12 mình đã chốt sai một phép đếm vì giả định Toronto.
-- **Property GA4 báo cáo theo giờ VANCOUVER (GMT−7/−8)** — Admin → Property details, kiểm 06/12.
-  Mọi `date`/`dateHour` GA4 và cửa sổ tuần là ngày Pacific (cùng múi GSC). Log job trong file này
-  ghi giờ Toronto → trừ 3 giờ trước khi so với `dateHour`. Mục 27/09 nói "múi giờ property" mà không
   ghi giá trị; vòng 1 ngày 06/12 mình đã chốt sai một phép đếm vì chưa biết múi giờ.
 - **Mốc đổi rebate/offer: dùng giờ trong log job ở `AGENTS.md`, không dùng ngày snapshot của
   `offer-history.json`** (snapshot trễ ~1 ngày); click ở ngày chuyển mức thì đọc `dateHour`. Đó là
@@ -2351,6 +2347,31 @@ Lượt `sync-videos` đỏ 24/09 03:06 UTC lại là **YouTube 404 cho feed Ato
 - **Đọc bảng bằng JS:** dòng tổng dùng `th`, không phải `td`. Output `javascript_tool` bị cắt quanh
   ~1.5k ký tự cả khi gọi lẻ; quá ~6 lần đổi hash trong một lần gọi thì timeout 45s và lần gọi sau
   có thể nhận kết quả lẫn của lần trước.
+
+## Đo đạc GA4 (13/12/2026) — đừng đề xuất lại
+
+- **"Phần thừa của bảng nguồn = đúng dòng `(not set)`" (mục 15/11) không còn luôn đúng.** Tuần
+  06–12/12: kênh cộng 124, tổng 121 (thừa 3) nhưng dòng `(not set)` là 4; `session_start` direct 73 vs
+  Sessions 72. Đếm `session_start` theo nguồn vẫn cộng đúng tổng — giữ cách đó cho bảng nguồn.
+- **Một ngày có thể chi phối cả mức giảm tuần:** thứ Ba 08/12 có 8 `session_start` (01/12: 22) = 14 / 18
+  phiên giảm ròng của cửa sổ 6 ngày. Thử bỏ cặp ngày cùng thứ như phép thử độ nhạy (không thay số chính)
+  (Codex bắt ở vòng 1 ngày 13/12; mình đã viết "Google rơi chủ yếu ở trang chủ" mà chưa đọc landing
+  cùng cửa sổ — thật ra `/` chỉ 8 / 18).
+- **Đừng ghép ba phép đo khác cửa sổ thành một câu nguyên nhân** (6 ngày `session_start`, 7 ngày landing
+  *Sessions*, 5 ngày GSC). Landing Google cùng 6 ngày: `r=landing-page` + `dataFilters`
+  `sessionSourceMedium=google / organic`.
+- **Phi thương hiệu GSC: click vào trang sâu với truy vấn chưa xác định KHÔNG mặc nhiên là phi thương
+  hiệu** — bảng *Queries* không nối được với URL. Cận dưới là 0 trừ khi bảng *Queries* đã hiện truy vấn
+  phi thương hiệu có click.
+- **Đọc GA4 bằng JS, thêm:** đặt một helper `window.__ga(r, d0, d1, extra, collectionId)` (đổi hash, chờ
+  6.5s, đọc `table` cuối) rồi gọi ≤4 lần mỗi lần `javascript_tool`. Tham số lặp trong `params`
+  (`rowsPerPage=50` rồi `rowsPerPage=250`) → cái sau thắng; dùng để lấy đủ trang GSC (85 dòng).
+  `seldim ["eventName","customDimensionsGroup2Slot04"]` với `newsletter_subscribed` ra toàn `(not set)` —
+  slot của `newsletter_source` chưa xác định.
+- **Trang gợi ý thẻ giật cục theo vài người** (18/11: 38 view / 4 user; tuần 06–12/12: 2 view). Một
+  `recommender_result` không chứng minh engine chạy (`runForDisplay` có thể trả bản ghi đã lưu).
+- **Phép "giữ tỷ lệ click/phiên cũ" không nói được nguyên nhân** khi cơ cấu nguồn đổi — Codex tự rút ý
+  này ở vòng 2 ngày 13/12, sau khi mình đã nhận nó ở vòng 1 mà không bác.
 
 ## Luật welcome bonus theo cửa sổ thời gian (21/09/2026) — đừng đề xuất lại
 
