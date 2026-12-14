@@ -83,10 +83,13 @@ test("trang không offer nào nhận là missing", () => {
 });
 
 test("link giữ nguyên chỉ được miễn khi đúng cả slug lẫn trang đích", () => {
-  assert.ok(keptUnlisted("koho-essential", "/banking/savings-accounts/koho-essential-plan"));
+  const kept = "/banking/savings-accounts/scotiabank-momentum-plus-savings-account";
+  assert.ok(keptUnlisted("scotiabank-momentumplus-savings", kept));
   // Đổi sang một trang khác cũng không có trong API là lựa chọn mới, phải đỏ lại.
-  assert.ok(!keptUnlisted("koho-essential", "/banking/savings-accounts/koho-other-plan"));
-  assert.ok(!keptUnlisted("rbc-advantage", "/banking/savings-accounts/koho-essential-plan"));
+  assert.ok(!keptUnlisted("scotiabank-momentumplus-savings", "/banking/savings-accounts/scotiabank-other"));
+  assert.ok(!keptUnlisted("rbc-advantage", kept));
+  // Gỡ khỏi danh sách 14/12/2026 (đổi sang KOHO Core): link cũ không còn được miễn.
+  assert.ok(!keptUnlisted("koho-essential", "/banking/savings-accounts/koho-essential-plan"));
 });
 
 test("formatRebate từ chối số lẻ xu, số 0 và số âm thay vì làm tròn", () => {

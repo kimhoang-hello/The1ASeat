@@ -99,6 +99,14 @@ const nextConfig: NextConfig = {
         destination: "/us-credit-cards/capital-one-venture-rewards",
         permanent: true,
       },
+      // KOHO stopped opening the Essential plan for new clients and replaced
+      // it with the free Core plan (koho.ca/essential 301s to /core/,
+      // 13/12/2026). The old page had been in the sitemap since August.
+      {
+        source: "/bank-accounts/koho-essential",
+        destination: "/bank-accounts/koho-core",
+        permanent: true,
+      },
     ];
   },
 };

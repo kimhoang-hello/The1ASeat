@@ -844,8 +844,9 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     bonusConditionsVi: [
       "Chỉ dành cho khách hàng mới, chưa từng có tài khoản KOHO.",
       "Đăng ký bằng promo code FW10C26 khi mở tài khoản.",
-      "Nạp tiền trong vòng 30 ngày kể từ ngày mở và chi tối thiểu $20 trong 30 ngày đầu.",
-      "Được 10% cashback trên chi tiêu 3 tháng đầu, tối đa $1,000 chi tiêu (tức tối đa $100).",
+      "Nạp tiền và chi tối thiểu $20 cho những giao dịch đầu tiên, cả hai trong 30 ngày kể từ ngày mở.",
+      "Xác minh danh tính với KOHO.",
+      "Được tới 10% cashback trên các giao dịch mua hợp lệ trong 3 tháng đầu kể từ ngày mở, tối đa $1,000 chi tiêu (tức tối đa $100).",
       "Không cộng dồn với khuyến mãi khác. Loại trừ cash advance, rút ATM, chuyển tiền, crypto, cờ bạc và gift card.",
     ],
     interestRate: 3.5,
@@ -873,8 +874,10 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     bonusConditionsVi: [
       "Chỉ dành cho khách hàng mới, chưa từng có tài khoản KOHO.",
       "Đăng ký bằng promo code FW10C26 khi mở tài khoản.",
-      "Nạp tiền trong vòng 30 ngày kể từ ngày mở và chi tối thiểu $20 trong 30 ngày đầu.",
-      "Được 10% cashback trên chi tiêu 3 tháng đầu, tối đa $1,000 chi tiêu (tức tối đa $100).",
+      "Nạp tiền và chi tối thiểu $20 cho những giao dịch đầu tiên, cả hai trong 30 ngày kể từ ngày mở.",
+      "Xác minh danh tính với KOHO.",
+      "Được tới 10% cashback trên các giao dịch mua hợp lệ trong 3 tháng đầu kể từ ngày mở, tối đa $1,000 chi tiêu (tức tối đa $100).",
+      "Không cộng dồn với khuyến mãi khác. Loại trừ cash advance, rút ATM, chuyển tiền, crypto, cờ bạc và gift card.",
       "Để nhận rebate của FinlyWealth: nạp tối thiểu $100 trong 30 ngày đầu, xác minh danh tính với KOHO và giữ tiền trong tài khoản ít nhất 30 ngày.",
     ],
     interestRate: 2.5,
@@ -892,33 +895,42 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     rebate: "$100",
   },
   {
-    slug: "koho-essential",
+    // Thay KOHO Essential Plan ($4/tháng, miễn khi nạp $1,000/tháng) từ
+    // 14/12/2026: KOHO ngừng mở Essential cho khách mới, koho.ca/essential
+    // chuyển 301 sang /core/ (đọc 13/12/2026). Core miễn phí, không điều kiện.
+    // Slug cũ `koho-essential` chuyển hướng 308 ở next.config.ts. Số liệu:
+    // koho.ca/core/ (2%, 1% cashback, $0/tháng) và trang rebate Finly
+    // `koho-core-plan` (phí ngoại tệ 1.5%, rebate $100, điều kiện FW10C26).
+    slug: "koho-core",
     bank: "koho",
-    name: "KOHO Essential Plan",
+    name: "KOHO Core",
     kind: "savings",
     tags: [],
-    monthlyFee: 4,
-    feeWaiverVi: "Miễn monthly fee nếu có khoản nạp định kỳ $1,000/tháng, nạp tay hay direct deposit đều được.",
+    monthlyFee: 0,
     bonusValue: 100,
     bonusLabelVi: "Tối đa $100 cashback",
     bonusConditionsVi: [
       "Chỉ dành cho khách hàng mới, chưa từng có tài khoản KOHO.",
       "Đăng ký bằng promo code FW10C26 khi mở tài khoản.",
-      "Nạp tiền trong vòng 30 ngày kể từ ngày mở và chi tối thiểu $20 trong 30 ngày đầu.",
-      "Được 10% cashback trên chi tiêu 3 tháng đầu, tối đa $1,000 chi tiêu (tức tối đa $100).",
+      "Nạp tiền và chi tối thiểu $20 cho những giao dịch đầu tiên, cả hai trong 30 ngày kể từ ngày mở.",
+      "Xác minh danh tính với KOHO.",
+      "Được tới 10% cashback trên các giao dịch mua hợp lệ trong 3 tháng đầu kể từ ngày mở, tối đa $1,000 chi tiêu (tức tối đa $100).",
+      "Không cộng dồn với khuyến mãi khác. Loại trừ cash advance, rút ATM, chuyển tiền, crypto, cờ bạc và gift card.",
+      "Để nhận rebate của FinlyWealth: nạp tối thiểu $100 trong 30 ngày đầu, xác minh danh tính với KOHO và giữ tiền trong tài khoản ít nhất 30 ngày.",
     ],
     interestRate: 2,
     promoNoteVi:
-      "2.00% áp dụng cho mọi mức số dư. Đây là gói duy nhất của KOHO có thể miễn monthly fee, nên nếu bạn vẫn nạp lương về đây thì đây là gói rẻ nhất. Đổi lại lãi và cashback thấp nhất, và vẫn còn phí chuyển đổi ngoại tệ 1.5%.",
+      "2.00% áp dụng cho mọi mức số dư, nhưng bạn phải bật nhận lãi ở mục Interest trong app thì mới bắt đầu tính. Core là gói miễn phí của KOHO: không monthly fee, không cần direct deposit hay số dư tối thiểu. Đổi lại lãi và cashback thấp nhất trong ba gói, và vẫn mất phí chuyển đổi ngoại tệ 1.5%.",
     keyBenefitsVi: [
+      "Không monthly fee, không cần direct deposit hay số dư tối thiểu",
       "Lãi 2.00% trên toàn bộ số dư",
-      "1% cashback cho tạp hoá, đi lại, ăn uống; thêm tới 6.5% tại một số cửa hàng",
-      "Giao dịch và Interac e-Transfer® không giới hạn, miễn phí",
-      "Chuyển tiền quốc tế tới hơn 190 nước, theo dõi credit score miễn phí",
+      "1% cashback cho tạp hoá, đi lại, ăn uống",
+      "Interac e-Transfer® không giới hạn, miễn phí; theo dõi credit score miễn phí",
     ],
-    url: "https://www.koho.ca/essential/",
+    url: "https://www.koho.ca/core/",
     affiliateUrl:
-      "https://www.finlywealth.com/r/pYQhcEuX?url=%2Fbanking%2Fsavings-accounts%2Fkoho-essential-plan&utm_source=ghe-1a",
+      "https://www.finlywealth.com/r/pYQhcEuX?url=%2Frebates%2Fbank-accounts%2Fkoho-core-plan&utm_source=ghe-1a",
+    rebate: "$100",
   },
 
   // ------------------------------------------------------- National Bank

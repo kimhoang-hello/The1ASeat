@@ -1,5 +1,6 @@
 import { BANK_ACCOUNTS, type BankAccount, withLiveRate } from "./bank-accounts";
 import { BANK_COMPARE_PATH, BANK_COMPARE_PARAM, BANK_RESERVED_SLUG } from "./bank-compare-path";
+import { withCurrentBankSlugs } from "./bank-renamed-slugs";
 import {
   assertNoSlugClash as assertNoClash,
   compareHref,
@@ -20,7 +21,7 @@ export {
 } from "./bank-compare-path";
 
 export function parseBankCompareSlugs(raw: string | string[] | undefined): BankAccount[] {
-  return pickBySlugs(raw, BANK_ACCOUNTS).map(withLiveRate);
+  return pickBySlugs(withCurrentBankSlugs(raw), BANK_ACCOUNTS).map(withLiveRate);
 }
 
 export function bankComparePath(slugs: string[]): string {

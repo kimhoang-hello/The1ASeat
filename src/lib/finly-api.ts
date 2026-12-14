@@ -299,7 +299,8 @@ export type PageLookup =
 const KEPT_UNLISTED_LINKS: ReadonlyMap<string, string> = new Map([
   ["scotiabank-scene-plus-visa-students", "/rebates/credit-cards/scotia-scene-plus-visa-students"],
   ["scotiabank-momentumplus-savings", "/banking/savings-accounts/scotiabank-momentum-plus-savings-account"],
-  ["koho-essential", "/banking/savings-accounts/koho-essential-plan"],
+  // `koho-essential` từng nằm ở đây; gỡ 14/12/2026 khi tài khoản đổi sang KOHO
+  // Core, link `/rebates/bank-accounts/koho-core-plan` mà API có liệt kê.
 ]);
 
 /** Tác giả đã chốt giữ đúng link này (slug + trang đích) dù API không liệt kê. */

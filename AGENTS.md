@@ -6135,3 +6135,54 @@ giả đã chủ động dừng — chờ tác giả.
 03/01/2027); không tài khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới (gần nhất Simplii™ 31/01/2027). Codex mô
 phỏng 13/12 → 04/01: Maple Leaf Lounge® CIBC® chuyển "khách trả phí" từ 31/12, Chase® Aeroplan® ghi rõ 2x sau 31/12, mốc 03/01
 tính hết ngày — đúng.
+
+## Kiểm toàn diện 13–14/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate 13/12: lint, tsc, build, 11 audit, `npm test` (745: 722 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 11 URL + `www` 308
++ 5 header bảo mật. Job GitHub 11–13/12 xanh hết. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). Tác giả trả
+lời câu hỏi KOHO chiều 14/12; trong lúc chờ, task hPanel (`bebe838`, postcss-selector-parser) và task thẻ Mỹ (`391eca7`) chạy xong,
+không trùng file. Gate chạy lại 14/12 sau bản vá: `npm test` 748 (725 pass), build, audit:rebates, audit:trademarks xanh. Codex 3 vòng
+(bác kết luận "sạch" + mô phỏng mốc 15/12 → 01/02; bác bản vá + bác 7 phán quyết của mình; vòng chốt).
+
+**Đã sửa — KOHO thay gói Essential bằng KOHO Core miễn phí** (tác giả chọn 14/12: đổi sang Core + link rebate + slug mới):
+- koho.ca/essential/ trả 301 → /core/ (đọc 13/12): "No monthly fees", 2% mọi số dư (phải bật ở mục Interest trong app), 1% cashback
+  tạp hoá/đi lại/ăn uống. Báo chí: Essential ngừng cho khách MỚI. Site vẫn in "KOHO Essential Plan, $4/tháng, miễn khi nạp $1,000/tháng"
+  và link Finly `/banking/savings-accounts/koho-essential-plan` (không rebate, trang Finly còn ghi $4) — link tác giả chốt giữ 29/10
+  khi Essential còn mở.
+- `bank-accounts.ts`: slug `koho-core`, tên "KOHO Core", `monthlyFee: 0`, bỏ `feeWaiverVi`, link `/rebates/bank-accounts/koho-core-plan`
+  (Affiliate API: `bank_account:koho-core-plan`, amount 100), `rebate: "$100"`. Phí ngoại tệ 1.5% theo trang rebate Finly.
+- `next.config.ts`: 308 `/bank-accounts/koho-essential` → `/bank-accounts/koho-core`. `bank-renamed-slugs.ts` (mới): link so sánh cũ
+  `?accounts=koho-essential,…` đổi sang slug mới trước `pickBySlugs` — Codex bắt bản đầu làm mất một cột. Đổi slug tài khoản lần sau
+  thì thêm CẢ HAI chỗ.
+- `finly-api.ts`: gỡ `koho-essential` khỏi `KEPT_UNLISTED_LINKS` (còn Scotiabank® Scene+™ Students + MomentumPLUS).
+- Điều kiện promo FW10C26 của cả ba gói KOHO (Codex bắt): thêm xác minh danh tính, "giao dịch mua hợp lệ … 3 tháng đầu kể từ ngày
+  mở", dòng loại trừ cho Core và Extra — điều khoản trên trang rebate Finly giống hệt nhau ở ba gói. Hạn 30 ngày chỉ áp cho nạp tiền và
+  chi $20, KHÔNG áp cho KYC (vòng chốt bắt bản thứ hai gắn hạn cho cả KYC).
+
+**Codex báo, mình KHÔNG vá trong lượt này:**
+- *`revalidate`: claim 30 phút trong bộ nhớ, giao lại sau 30:00.001 gửi trùng*: giới hạn ghi trong comment route; Contentful retry
+  mặc định ~1 phút. Codex: phán quyết ĐÚNG, nhưng "chỉ Replay tay" chưa chứng minh được (Contentful nhận có thể giao trùng hiếm).
+- *`standingCopyProblems` kiểm tập số, không kiểm cặp (điểm, mốc chi)*: cần ngân hàng đảo đúng hai mức điểm mà giữ tập số. Rủi ro đã biết.
+- *Race `check-rebates` ↔ `expire-offers` ghi lại rebate cũ*: mục 05/12; lượt `check-rebates` thành công kế tiếp tự đối chiếu lại.
+- *Hilton 12/01 còn 70,000 điểm ở meta/JSON-LD/danh sách*: link không qua `/rebates/`, `expire-offers` đỏ có chủ ý tới khi viết lại tay.
+- *Test `isTransient` với chuỗi `no <title>` không còn caller*: P3.
+
+**Engine Gợi ý thẻ — Codex chứng minh khuyên SAI thẻ, CHỜ TÁC GIẢ (việc riêng, đổi `ENGINE_VERSION` + snapshot):**
+- *`statement_credit` tính cashback tỷ lệ như ngưỡng* (Momentum® 10% tối đa $2,000 chi): chi $1,000 trong 3 tháng được tính $0 thay
+  vì $100. Codex chạy seed 14/12: hồ sơ cashback, chi $1,000–$2,500/tháng, dồn $1,000 → engine khuyên Quicksilver®; tính đúng $100 và
+  bỏ phạt chưa chạm trần thì đổi sang Momentum®. Mục 13/11 đã ghi đây là giới hạn mô hình; nay có ca khuyên sai thật.
+- *"N kỳ sao kê" quy ra ngày gần TRẦN* (4 kỳ = 120 ngày, quyết định 17/09 `335cbf9`): 4 kỳ thực tế có thể chỉ ~92 ngày. Codex: hồ sơ
+  cashback chỉ thẻ miễn phí, dồn $2,500/90 ngày → engine khuyên CIBC® Aventura® Gold; với cửa sổ 100 ngày người đó hụt mốc $3,000, mất
+  20,000 điểm, và thẻ đầu đổi sang Quicksilver®. Hướng hỏng là HỨA DƯ.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026", chưa có offer mới; National Bank® newcomer "promotion
+ended"; EQ Bank™ Base Rate 1.50%, 3.00% với direct deposit, Notice 3.00%; KOHO Everything 3.5% $14.75, Extra 2.5% (bảng trang Extra ghi
+"$12-18", Finly ghi $12 — giữ $12); Neo™ Savings 2.50–3.25% ("Rate as of December 9"); Tangerine® 0.30% + 4.50% 5 tháng (client number
+tới 31/03/2027); Simplii™ 5.00% tới 31/01/2027, bậc 0.30%; TD® First Class "up to 160,000", TD® Aeroplan® VI 50,000. Production đã
+phục vụ số 11/12 (MomentumPLUS 0.70%, Wealthsimple® Chequing 1.25%).
+
+**Chờ tác giả:** hai lỗi engine ở trên; việc dang dở của task `ghe-1a-wealthsimple-11-12` (mục 12/12); copy CIBC® Aeroplan® VI
+Privilege* "kèm 1 khách đến hết 31/12/2026" (CIBC® ghi "before December 31" = hết 30/12); 01/01 boost rebate hết (sửa seed như
+`b157046`), Amex® Business Gold credit Dell, Chase® Aeroplan® 3x; 03/01 Gold Amex® + Passport™ (hai trang "Các thẻ tốt nhất"); 11/01 viết
+lại copy Hilton; 12/01 ba thẻ CIBC® Aeroplan® (phí + quyền lợi — `splitAnnualFee` lấy số đầu của chuỗi chuyển tiếp).
