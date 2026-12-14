@@ -5890,6 +5890,13 @@ trước). Nâng lên 3.26.6 (latest cùng minor). Phơi nhiễm thật: không 
 Bản vá thêm option `maxAllowedPacket` (mặc định 1 GiB), không cần đặt vì không bật nén. Commit `b816793`. Codex sạch (744 pass).
 Bất ngờ: advisory ghi "latest 3.24.4, chưa vá" (viết 14/09) nhưng phần Fix cuối trang nói đã vá ở 3.26.5 — đọc hết trang.
 
+## Vá `postcss-selector-parser` 7.1.6 → 7.1.8 (14/12/2026)
+
+hPanel (quét 14/12 06:17) báo GHSA-67xj-gfww-g738 (Moderate 5.9, CWE-407): bốn đường parse selector bậc hai → selector độc hại
+vài chục KB chiếm CPU nhiều giây. `npm audit` báo 0 (lần thứ bảy hPanel thấy trước). Chỉ nâng số ghim trong `overrides` dưới
+`@tailwindcss/typography`; 7.1.8 bỏ dependency `cssesc`. Phơi nhiễm thật: không — chỉ chạy lúc build trên CSS của repo.
+Commit `bebe838`. Codex sạch: CSS sinh ra giống hệt từng byte so với bản trước.
+
 ## Kiểm toàn diện định kỳ 05/12/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
