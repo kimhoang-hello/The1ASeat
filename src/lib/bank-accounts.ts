@@ -644,7 +644,6 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     // khi offer quay về — thêm tay 21/11/2026: trang Finly ghi $80 khuyến mãi
     // ("Promotional Finly rebate expires on December 15, 2026", mức thường
     // $50); hết đợt thì job tự hạ số theo API.
-    rebate: "$80",
   },
 
   // ----------------------------------------------------------- Tangerine
