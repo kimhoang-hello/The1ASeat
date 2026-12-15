@@ -1257,6 +1257,23 @@ export function validateDataset(
         message: `${component.id}: repeatCount chỉ dùng cho monthly_spend`,
       });
     }
+    // `spend_cashback` co theo sức dồn bằng trần tiền × (chi trong cửa sổ ÷ mức
+    // chạm trần). Thiếu một trong ba số là phép tính không có tử hoặc không có
+    // mẫu, và `scaledBySpend` lặng lẽ trả trọn trần cho mọi người. Trả điểm thì
+    // không phải hoàn tiền theo tỷ lệ — kiểu đó chưa có trong mô hình.
+    if (
+      component.componentType === "spend_cashback" &&
+      (!Number.isFinite(component.cashAmount) ||
+        !Number.isFinite(component.spendRequirement) ||
+        !Number.isFinite(component.spendWindowDays) ||
+        component.pointsAmount != null)
+    ) {
+      issues.push({
+        level: "error",
+        entity: "offer_components",
+        message: `${component.id}: spend_cashback cần cashAmount, spendRequirement, spendWindowDays và không có pointsAmount`,
+      });
+    }
   }
 
   // Sản phẩm chưa có offer nào: không nhất thiết sai (thẻ không có welcome

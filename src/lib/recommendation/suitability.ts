@@ -182,6 +182,11 @@ export function evaluateSuitability(input: SuitabilityInput): SuitabilityVerdict
   const noMilestone = input.welcomeOfferBlocked === true || (!facts.termsUnknown && required === null);
   if (noMilestone && capacity === null) {
     minSpendFit = null;
+    // Không có mốc để chấm, nhưng cashback theo tỷ lệ (`spend_cashback`) vẫn
+    // lớn nhỏ theo sức dồn — chưa biết sức dồn là chưa biết nhận bao nhiêu, và
+    // câu §30 hỏi sức dồn vẫn phải được nhắc như với thẻ có mốc.
+    const scales = facts.active?.components.some((component) => component.componentType === "spend_cashback");
+    if (input.welcomeOfferBlocked !== true && scales === true) reasonCodes.push("MIN_SPEND_CAPACITY_UNKNOWN");
   } else if (input.welcomeOfferBlocked === true) {
     // Bonus bị chặn: mốc chi của nó là mốc để lấy một thứ người này không
     // được nhận. Chấm như "không có mốc" — bản trước phạt MIN_SPEND_TOO_HIGH

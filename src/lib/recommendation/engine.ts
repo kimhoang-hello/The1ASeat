@@ -378,6 +378,19 @@ import type { ReasonCode, WarningCode } from "./reason-codes.ts";
  *     hệ sinh thái đang dồn nhiều nhất (`addsOtherEcosystem`), và chiến lược
  *     điểm 0 không làm hướng đi.
  *
+ * 4.40.0 — kiểm toàn diện 14/12/2026 (Codex chạy ra hai ca khuyên sai thẻ):
+ *   - `spend_cashback`: hoàn X% tới một trần (Scotiabank® Momentum®) không còn
+ *     là mốc được ăn cả. Giá trị dùng được co theo sức dồn (`scaledBySpend`),
+ *     và §13 không phạt "trượt mốc" một mốc không tồn tại. Người chi
+ *     $1,000–$2,500/tháng, dồn $1,000, muốn cashback từng được khuyên
+ *     Quicksilver thay vì Momentum® vì engine tính cashback $0 thay vì $100.
+ *   - "N kỳ sao kê" quy ra độ dài NGẮN NHẤT theo lịch (`statementPeriods`: 2 kỳ
+ *     = 29 ngày, 4 = 90, 6 = 151, 12 = 335) thay vì ~N × 30. Đổi DỮ LIỆU, cùng
+ *     lượt nên cùng version: CIBC® Aventura® Gold từng được hứa đạt mốc $3,000
+ *     với người dồn $2,500/90 ngày, trong khi 4 kỳ có thể chỉ ~90 ngày.
+ *   - Cả hai đổi bằng bản ghi MỚI mở 14/12/2026; bản ghi cũ giữ nguyên cách
+ *     đọc cũ để `knownAt` dựng lại đúng điều engine đã biết.
+ *
  * 3.3.0 và 3.4.0 KHÔNG đổi kết quả của 15 nhân vật mẫu — chúng không chứa đầu
  * vào hỏng nào — nhưng chúng đổi kết quả cho những đầu vào đó, và §20 nói về
  * MỌI đầu vào chứ không chỉ về fixture.
@@ -390,7 +403,7 @@ import type { ReasonCode, WarningCode } from "./reason-codes.ts";
  * chính version này. Đổi hành vi mà không tăng version là test ĐỎ, và thông
  * báo lỗi nói thẳng phải làm gì.
  */
-export const ENGINE_VERSION = "4.39.0";
+export const ENGINE_VERSION = "4.40.0";
 
 export interface RecommendInput {
   state: UserState;

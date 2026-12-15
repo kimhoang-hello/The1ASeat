@@ -1,10 +1,10 @@
 {
-  "engineVersion": "4.39.0",
-  "datasetFingerprint": "307795-c717e88a86d9b64f",
+  "engineVersion": "4.40.0",
+  "datasetFingerprint": "307885-d3c975af11cb942a",
   "runs": [
     {
       "user": "u_beginner",
-      "run": "193672-884c8826e04e9181",
+      "run": "195139-ecd4ddb9c99afc0c",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "td-aeroplan-visa-infinite",
@@ -49,7 +49,7 @@
     },
     {
       "user": "u_undeclared",
-      "run": "204368-379146b771484adc",
+      "run": "205547-0ea8b025520fdc14",
       "goalResolution": "resolved",
       "followUp": "cards_undeclared",
       "primary": "rbc-avion-visa-platinum",
@@ -94,7 +94,7 @@
     },
     {
       "user": "u_aeroplan_heavy",
-      "run": "203239-946fe90d4aa9c670",
+      "run": "204691-9296d5aa7faccc0b",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "amex-gold-rewards",
@@ -143,7 +143,7 @@
     },
     {
       "user": "u_japan_funded",
-      "run": "181110-a6eea2d245782905",
+      "run": "182251-918cf1f112ee9d28",
       "goalResolution": "resolved",
       "followUp": "spend_profile_missing",
       "primary": "no_new_card",
@@ -188,7 +188,7 @@
     },
     {
       "user": "u_japan_gap",
-      "run": "208703-2c1ae4854b6645cc",
+      "run": "210237-94a2a81862d1ff51",
       "goalResolution": "resolved",
       "followUp": "business_ownership_unknown",
       "primary": "amex-gold-rewards",
@@ -238,7 +238,7 @@
     },
     {
       "user": "u_low_capacity",
-      "run": "175917-f3503f096284e620",
+      "run": "177351-ecbd290f214aedae",
       "goalResolution": "resolved",
       "followUp": "spend_category_unknown",
       "primary": "td-aeroplan-visa-infinite",
@@ -283,7 +283,7 @@
     },
     {
       "user": "u_dup_benefit",
-      "run": "199213-f5135d7feb5201ae",
+      "run": "200646-45cbe8cca03fc02f",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "rbc-avion-visa-platinum",
@@ -330,7 +330,7 @@
     },
     {
       "user": "u_flexible",
-      "run": "202423-9323ab1e0626a5e7",
+      "run": "203889-4c9db3b8a6b7cb79",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "cibc-aeroplan-visa-infinite-privilege",
@@ -376,7 +376,7 @@
     },
     {
       "user": "u_sparse",
-      "run": "215862-3be9a5572cd02c3c",
+      "run": "217037-37e344ac0f6f821d",
       "goalResolution": "resolved",
       "followUp": "minimum_spend_capacity_unknown",
       "primary": "rbc-avion-visa-platinum",
@@ -422,7 +422,7 @@
     },
     {
       "user": "u_student",
-      "run": "204703-eee65784195365cd",
+      "run": "206148-0342812493406177",
       "goalResolution": "resolved",
       "followUp": "spend_category_unknown",
       "primary": "scotiabank-scene-plus-visa-students",
@@ -466,7 +466,7 @@
     },
     {
       "user": "u_advanced",
-      "run": "176984-498c0032b2fb9551",
+      "run": "178317-aa261a684d82e02d",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "rbc-avion-visa-platinum",
@@ -511,7 +511,7 @@
     },
     {
       "user": "u_high_spend",
-      "run": "188902-e93a693b3227dda8",
+      "run": "190266-c729bf02f5340e3d",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "no_new_card",
@@ -557,7 +557,7 @@
     },
     {
       "user": "u_vague",
-      "run": "202403-24dcb9167260afa7",
+      "run": "203553-4e6fdfb444aa9229",
       "goalResolution": "resolved",
       "followUp": "minimum_spend_capacity_unknown",
       "primary": "amex-green",
@@ -603,7 +603,7 @@
     },
     {
       "user": "u_cash",
-      "run": "232030-533071435f62b668",
+      "run": "234631-7aee15bd22849240",
       "goalResolution": "resolved",
       "followUp": "personal_income_unknown",
       "primary": "scotiabank-momentum-visa-infinite-plus",
@@ -648,7 +648,7 @@
     },
     {
       "user": "u_vn_funded",
-      "run": "194994-a2cb4b907e537dbb",
+      "run": "196413-b0b742a9e927761c",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "no_new_card",
@@ -696,7 +696,7 @@
     },
     {
       "user": "u_vn_gap",
-      "run": "190468-62bcbcdbadb17f08",
+      "run": "191956-98434a180ffad50b",
       "goalResolution": "resolved",
       "followUp": "household_income_unknown",
       "primary": "amex-gold-rewards",
@@ -746,7 +746,7 @@
     },
     {
       "user": "u_snapshot_two_goals",
-      "run": "296060-3a023757f5062598",
+      "run": "297805-5472e43ad19ef453",
       "goalResolution": "ambiguous",
       "followUp": "goal_priority_ambiguous",
       "primary": "amex-gold-rewards",
@@ -793,7 +793,7 @@
     },
     {
       "user": "u_snapshot_no_goal",
-      "run": "82300-d79b0a4eacc18071",
+      "run": "83502-c03e49f9574b5a16",
       "goalResolution": "none",
       "followUp": "goal_missing",
       "primary": null,

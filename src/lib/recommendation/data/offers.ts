@@ -56,8 +56,9 @@ type ComponentSeed = {
   spend?: number;
   windowDays?: number;
   /** Thời hạn nói bằng lời điều khoản, khi `windowDays` chỉ là quy đổi gần
-   *  đúng ("4 kỳ sao kê đầu tiên" ≈ 120 ngày). Xem `OfferComponent.spendWindowText`.
-   *  Viết trọn cụm trạng ngữ, đúng dạng trang sẽ in: "trong 4 kỳ sao kê đầu tiên". */
+   *  đúng. Xem `OfferComponent.spendWindowText`. Viết trọn cụm trạng ngữ, đúng
+   *  dạng trang sẽ in: "trong 3 tháng đầu". Hạn tính theo kỳ sao kê thì dùng
+   *  `statementPeriods(n)`, đừng tự quy ra ngày. */
   windowText?: string;
   /** Cửa sổ mở ra sau bao nhiêu ngày kể từ lúc mở thẻ. Bỏ trống = mở ngay.
    *  Xem `OfferComponent.windowStartsAfterDays` — đây là chỗ phân biệt mốc
@@ -112,6 +113,39 @@ type OfferSeed = {
   /** Vì sao dữ liệu chưa đầy đủ, khi nó chưa đầy đủ. */
   incomplete?: string;
 };
+
+/** Số ngày của 12 tháng trong năm thường — tháng 2 là kỳ sao kê ngắn nhất. */
+const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+/**
+ * Hạn chi "trong N kỳ sao kê đầu tiên" → số ngày ĐỂ TÍNH và câu ĐỂ NÓI.
+ *
+ * Số ngày là độ dài NGẮN NHẤT mà N kỳ có thể có. Kỳ đầu chạy từ ngày mở thẻ
+ * tới ngày chốt sao kê kế tiếp — có thể chỉ một ngày — rồi mỗi kỳ trọn dài
+ * đúng một tháng lịch, nên lấy 1 + tổng N − 1 tháng liền nhau ngắn nhất (có
+ * tháng 2): 2 kỳ = 29 ngày, 4 kỳ = 90, 6 kỳ = 151, 12 kỳ = 335.
+ *
+ * Bản đầu quy 4 kỳ = 120 ngày, gần độ dài DÀI nhất: engine nói người dồn đều
+ * $4,000 mỗi 90 ngày đạt mốc $5,000 của CIBC® Aeroplan® Visa Infinite
+ * Privilege*, trong khi kỳ thứ tư có thể chốt sau 92 ngày, lúc họ mới chi
+ * ~$4,089 và mất 40,000 điểm. Bản thứ hai quy (N − 1) × 30 vẫn dư một ngày ở
+ * 2 kỳ có tháng 2 — mở 01/02, chốt 02/02 rồi 02/03 — đủ cộng 10,000 điểm cho
+ * người chỉ chi được $966.67 (Codex, 14/12/2026). Quy theo độ dài ngắn nhất
+ * thì "với tới được" đúng dù mở thẻ vào ngày nào — cùng hướng an toàn với mọi
+ * con số tiền khác của engine.
+ */
+function statementPeriods(n: number): { windowDays: number; windowText: string } {
+  if (!Number.isInteger(n) || n < 2 || n > 13) {
+    throw new Error(`statementPeriods: cần từ 2 tới 13 kỳ sao kê, nhận ${n}`);
+  }
+  let shortest = Infinity;
+  for (let start = 0; start < 12; start += 1) {
+    let days = 0;
+    for (let k = 0; k < n - 1; k += 1) days += MONTH_DAYS[(start + k) % 12];
+    shortest = Math.min(shortest, days);
+  }
+  return { windowDays: 1 + shortest, windowText: `trong ${n} kỳ sao kê đầu tiên` };
+}
 
 const OFFER_SEEDS: OfferSeed[] = [
   {
@@ -323,12 +357,46 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "Cashback 10% trong 3 tháng đầu (tối đa $200)",
     headline: null,
     currency: null,
+    // Bản ghi mở 14/12/2026: `spend_cashback`, không phải `statement_credit` —
+    // hoàn 10% trên MỌI khoản chi tới trần $2,000, nên chi $1,000 nhận $100 chứ
+    // không phải $0 (xem `OfferComponentType`). Điều khoản không đổi; đổi là
+    // cách engine ĐỌC nó. Bản dưới và các bản cũ hơn giữ `statement_credit`
+    // như engine đã biết lúc đó, để `knownAt` dựng lại được (README, hai trục).
+    // Rebate FinlyWealth hạ $200 → $150 khi boost cũ hết (job check-rebates ghi
+    // Contentful 30/11/2026 16:37 giờ Toronto; Affiliate API xác nhận 01/12:
+    // `amount 150`, `regularAmount 100`, boost mới tới 31/12). Bản ghi mới như
+    // bản dưới, offer giữ nguyên.
+    startDate: "2026-11-02",
+    recordedFrom: "2026-12-14",
+    recordedAt: "2026-12-14",
+    verifiedAt: "2026-12-01",
+    endDate: "2027-04-30",
+    feeFirstYear: 0,
+    rebate: 150,
+    components: [
+      {
+        type: "spend_cashback",
+        cash: 200,
+        spend: 2000,
+        windowDays: 90,
+        windowText: "trong 3 tháng đầu",
+        note: "Hoàn 10% cho mọi chi tiêu, áp dụng cho tối đa $2,000 chi tiêu",
+      },
+      { type: "fee_waiver", cash: 120, note: "Miễn annual fee $120 năm đầu, kể cả thẻ phụ" },
+    ],
+  },
+  {
+    slug: "scotiabank-momentum-visa-infinite-plus",
+    name: "Cashback 10% trong 3 tháng đầu (tối đa $200)",
+    headline: null,
+    currency: null,
     // Rebate FinlyWealth hạ $200 → $150 khi boost cũ hết (job check-rebates ghi
     // Contentful 30/11/2026 16:37 giờ Toronto; Affiliate API xác nhận 01/12:
     // `amount 150`, `regularAmount 100`, boost mới tới 31/12). Bản ghi mới như
     // bản dưới, offer giữ nguyên.
     startDate: "2026-11-02",
     recordedFrom: "2026-11-30",
+    recordedTo: "2026-12-13",
     recordedAt: "2026-11-30",
     verifiedAt: "2026-12-01",
     endDate: "2027-04-30",
@@ -455,7 +523,35 @@ const OFFER_SEEDS: OfferSeed[] = [
     // Offer thường thay offer 60,000 (cibc.com, đọc 16/11/2026): thẻ duyệt từ
     // 16/11/2026, không ghi ngày kết thúc. 15,000 điểm lần mua đầu + 20,000 điểm
     // khi chi $3,000 trong 4 kỳ sao kê đầu. Bản đang mở đứng TRƯỚC bản đã đóng.
+    // Bản ghi mở 14/12/2026: "N kỳ sao kê" quy theo `statementPeriods` — độ
+    // dài NGẮN NHẤT N kỳ có thể có. Bản dưới giữ cách quy cũ (~N × 30 ngày) như
+    // engine đã biết lúc đó, để `knownAt` dựng lại được (README, hai trục).
     startDate: "2026-11-16",
+    recordedFrom: "2026-12-14",
+    verifiedAt: "2026-11-16",
+    recordedAt: "2026-12-14",
+    feeFirstYear: 0,
+    components: [
+      { type: "first_purchase", points: 15000 },
+      {
+        type: "spend_threshold",
+        points: 20000,
+        spend: 3000,
+        ...statementPeriods(4),
+      },
+      { type: "fee_waiver", cash: 139 },
+    ],
+  },
+  {
+    slug: "cibc-aventura-gold-visa",
+    name: "35,000 điểm Aventura®",
+    headline: 35000,
+    currency: "aventura",
+    // Offer thường thay offer 60,000 (cibc.com, đọc 16/11/2026): thẻ duyệt từ
+    // 16/11/2026, không ghi ngày kết thúc. 15,000 điểm lần mua đầu + 20,000 điểm
+    // khi chi $3,000 trong 4 kỳ sao kê đầu. Bản đang mở đứng TRƯỚC bản đã đóng.
+    startDate: "2026-11-16",
+    recordedTo: "2026-12-13",
     verifiedAt: "2026-11-16",
     recordedAt: "2026-11-16",
     feeFirstYear: 0,
@@ -937,7 +1033,34 @@ const OFFER_SEEDS: OfferSeed[] = [
     currency: "aventura",
     // Cùng offer với bản Gold ở trên (một điều khoản cho cả hai thẻ). Mức 45,000 ở
     // trang offer riêng chỉ cho người nhận lời mời trực tiếp — không phải link site.
+    // Bản ghi mở 14/12/2026: "N kỳ sao kê" quy theo `statementPeriods` — độ
+    // dài NGẮN NHẤT N kỳ có thể có. Bản dưới giữ cách quy cũ (~N × 30 ngày) như
+    // engine đã biết lúc đó, để `knownAt` dựng lại được (README, hai trục).
     startDate: "2026-11-16",
+    recordedFrom: "2026-12-14",
+    verifiedAt: "2026-11-16",
+    recordedAt: "2026-12-14",
+    feeFirstYear: 0,
+    components: [
+      { type: "first_purchase", points: 15000 },
+      {
+        type: "spend_threshold",
+        points: 20000,
+        spend: 3000,
+        ...statementPeriods(4),
+      },
+      { type: "fee_waiver", cash: 139 },
+    ],
+  },
+  {
+    slug: "cibc-aventura-visa-infinite",
+    name: "35,000 điểm Aventura®",
+    headline: 35000,
+    currency: "aventura",
+    // Cùng offer với bản Gold ở trên (một điều khoản cho cả hai thẻ). Mức 45,000 ở
+    // trang offer riêng chỉ cho người nhận lời mời trực tiếp — không phải link site.
+    startDate: "2026-11-16",
+    recordedTo: "2026-12-13",
     verifiedAt: "2026-11-16",
     recordedAt: "2026-11-16",
     feeFirstYear: 0,
@@ -1231,6 +1354,10 @@ const OFFER_SEEDS: OfferSeed[] = [
     feeFirstYear: 0,
     rebate: 50,
     components: [
+      // Vẫn là `statement_credit` (ngưỡng) chứ không phải `spend_cashback`: 10%
+      // chỉ tính trên nhóm bonus, mà sức dồn người dùng khai là chi tiêu TỔNG.
+      // Nhân tỷ lệ lên sức dồn tổng là hứa phần hoàn trên khoản không thuộc
+      // nhóm; ngưỡng thì đánh giá thấp người chi dưới $3,500 — hướng an toàn.
       {
         type: "statement_credit",
         cash: 350,
@@ -1254,9 +1381,9 @@ const OFFER_SEEDS: OfferSeed[] = [
     currency: null,
     // Từ 13/11/2026 trang thẻ trên site có ghi "555 Cash Back Welcome Offer" của Wealthsimple®
     // (5% tổng cashback 35 ngày, tối đa $10,000 chi tiêu), nhưng offer đó CHỈ THEO LỜI MỜI qua
-    // email/app — engine chỉ seed offer công khai (xem `isTargeted` ở `OFFERS`), và mô hình
-    // `statement_credit` coi $10,000 là ngưỡng nhận trọn chứ không tính 3% theo từng đô chi.
-    // Nên engine vẫn coi thẻ này không có welcome bonus. Codex 13/11/2026.
+    // email/app — engine chỉ seed offer công khai (xem `isTargeted` ở `OFFERS`), nên engine vẫn
+    // coi thẻ này không có welcome bonus. Codex 13/11/2026. Ngày nó thành công khai thì phần
+    // THÊM 3% là một `spend_cashback` trên tối đa $10,000 (từ 14/12/2026), không phải ngưỡng.
     startDate: "2026-09-07",
     components: [],
   },
@@ -1267,9 +1394,9 @@ const OFFER_SEEDS: OfferSeed[] = [
     currency: null,
     // Từ 13/11/2026 trang thẻ trên site có ghi "555 Cash Back Welcome Offer" của Wealthsimple®
     // (5% tổng cashback 35 ngày, tối đa $10,000 chi tiêu), nhưng offer đó CHỈ THEO LỜI MỜI qua
-    // email/app — engine chỉ seed offer công khai (xem `isTargeted` ở `OFFERS`), và mô hình
-    // `statement_credit` coi $10,000 là ngưỡng nhận trọn chứ không tính 3% theo từng đô chi.
-    // Nên engine vẫn coi thẻ này không có welcome bonus. Codex 13/11/2026.
+    // email/app — engine chỉ seed offer công khai (xem `isTargeted` ở `OFFERS`), nên engine vẫn
+    // coi thẻ này không có welcome bonus. Codex 13/11/2026. Ngày nó thành công khai thì phần
+    // THÊM 3% là một `spend_cashback` trên tối đa $10,000 (từ 14/12/2026), không phải ngưỡng.
     startDate: "2026-09-07",
     components: [],
   },
@@ -1765,11 +1892,43 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "10,000 điểm Aeroplan®",
     headline: 10000,
     currency: "aeroplan",
+    // Bản ghi mở 14/12/2026: "N kỳ sao kê" quy theo `statementPeriods` — độ
+    // dài NGẮN NHẤT N kỳ có thể có. Bản dưới giữ cách quy cũ (~N × 30 ngày) như
+    // engine đã biết lúc đó, để `knownAt` dựng lại được (README, hai trục).
     startDate: "2026-09-07",
+    recordedFrom: "2026-12-14",
+    recordedAt: "2026-12-14",
     // Ba thẻ CIBC® Aeroplan® tính hạn chi theo "monthly statement periods"
     // (cibc.com, đọc 06/12/2026), giống CIBC® Aventura®: `windowDays` chỉ là
     // quy đổi để engine so sức chi, `windowText` là câu in ra trang Gợi ý thẻ.
-    // Thiếu nó, trang hứa "120 ngày" trong khi 4 kỳ sao kê có thể chỉ ~92 ngày.
+    // Thiếu nó, trang in số ngày quy đổi như thể đó là điều khoản.
+    components: [
+      { type: "first_purchase", points: 2500 },
+      {
+        type: "spend_threshold",
+        points: 2500,
+        spend: 1500,
+        ...statementPeriods(4),
+      },
+      {
+        type: "anniversary",
+        points: 5000,
+        spend: 10000,
+        ...statementPeriods(12),
+      },
+    ],
+  },
+  {
+    slug: "cibc-aeroplan-visa",
+    name: "10,000 điểm Aeroplan®",
+    headline: 10000,
+    currency: "aeroplan",
+    startDate: "2026-09-07",
+    recordedTo: "2026-12-13",
+    // Ba thẻ CIBC® Aeroplan® tính hạn chi theo "monthly statement periods"
+    // (cibc.com, đọc 06/12/2026), giống CIBC® Aventura®: `windowDays` chỉ là
+    // quy đổi để engine so sức chi, `windowText` là câu in ra trang Gợi ý thẻ.
+    // Thiếu nó, trang in số ngày quy đổi như thể đó là điều khoản.
     components: [
       { type: "first_purchase", points: 2500 },
       {
@@ -1793,7 +1952,37 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "50,000 điểm Aeroplan®",
     headline: 50000,
     currency: "aeroplan",
+    // Bản ghi mở 14/12/2026: "N kỳ sao kê" quy theo `statementPeriods` — độ
+    // dài NGẮN NHẤT N kỳ có thể có. Bản dưới giữ cách quy cũ (~N × 30 ngày) như
+    // engine đã biết lúc đó, để `knownAt` dựng lại được (README, hai trục).
     startDate: "2026-09-07",
+    recordedFrom: "2026-12-14",
+    recordedAt: "2026-12-14",
+    feeFirstYear: 0,
+    components: [
+      { type: "first_purchase", points: 10000 },
+      {
+        type: "spend_threshold",
+        points: 15000,
+        spend: 6000,
+        ...statementPeriods(6),
+      },
+      {
+        type: "anniversary",
+        points: 25000,
+        spend: 12000,
+        ...statementPeriods(12),
+      },
+      { type: "fee_waiver", cash: 189, note: "Thẻ chính $139 và tối đa 3 thẻ phụ $50/thẻ" },
+    ],
+  },
+  {
+    slug: "cibc-aeroplan-visa-infinite",
+    name: "50,000 điểm Aeroplan®",
+    headline: 50000,
+    currency: "aeroplan",
+    startDate: "2026-09-07",
+    recordedTo: "2026-12-13",
     feeFirstYear: 0,
     components: [
       { type: "first_purchase", points: 10000 },
@@ -1819,7 +2008,40 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "100,000 điểm Aeroplan®",
     headline: 100000,
     currency: "aeroplan",
+    // Bản ghi mở 14/12/2026: "N kỳ sao kê" quy theo `statementPeriods` — độ
+    // dài NGẮN NHẤT N kỳ có thể có. Bản dưới giữ cách quy cũ (~N × 30 ngày) như
+    // engine đã biết lúc đó, để `knownAt` dựng lại được (README, hai trục).
     startDate: "2026-09-07",
+    recordedFrom: "2026-12-14",
+    recordedAt: "2026-12-14",
+    components: [
+      {
+        type: "spend_threshold",
+        points: 10000,
+        spend: 1000,
+        ...statementPeriods(2),
+      },
+      {
+        type: "spend_threshold",
+        points: 40000,
+        spend: 5000,
+        ...statementPeriods(4),
+      },
+      {
+        type: "anniversary",
+        points: 50000,
+        spend: 25000,
+        ...statementPeriods(12),
+      },
+    ],
+  },
+  {
+    slug: "cibc-aeroplan-visa-infinite-privilege",
+    name: "100,000 điểm Aeroplan®",
+    headline: 100000,
+    currency: "aeroplan",
+    startDate: "2026-09-07",
+    recordedTo: "2026-12-13",
     components: [
       {
         type: "spend_threshold",
@@ -2275,7 +2497,7 @@ function shapeOf(components: ComponentSeed[]): SpendComponentShape[] {
  * Thẻ này thưởng bằng gì, khi seed không nói rõ.
  *
  * Có đồng tiền điểm thì là điểm. Không có, mà có thành phần trả tiền
- * (`statement_credit`, hoặc `fee_waiver` đứng một mình như TD® Cash Back), thì
+ * (`statement_credit`, `spend_cashback`, hoặc `fee_waiver` đứng một mình), thì
  * là tiền. Không có gì cả thì là không có welcome bonus — trường hợp thật của
  * National Bank® và hai thẻ Wealthsimple®.
  */

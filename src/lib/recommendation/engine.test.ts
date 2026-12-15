@@ -913,6 +913,86 @@ test("sản phẩm ngừng phát hành rơi khỏi tập ứng viên nhưng KHÔ
  * §11 — mức DÙNG ĐƯỢC, và hai phép đếm hai lần
  * ================================================================== */
 
+/**
+ * `spend_cashback` có từ bản ghi mở 14/12/2026 (bản cũ giữ `statement_credit`
+ * như engine đã biết lúc đó), nên hai bài dưới chạy trên thế giới ngày ấy chứ
+ * không trên `ASOF` chung của file.
+ */
+const CASHBACK_ASOF = "2026-12-14";
+const CASHBACK_DATA = datasetAt(RAW, CASHBACK_ASOF);
+const CASHBACK_IX = indexDataset(CASHBACK_DATA);
+
+test("§11 — spend_cashback co theo sức dồn, không phải mốc được ăn cả (Codex 14/12/2026)", () => {
+  // Scotiabank® Momentum®: hoàn 10% tới trần $200 ($2,000 chi trong 90 ngày).
+  // Mô hình ngưỡng tính người dồn $1,000 nhận $0 — đúng ra $100.
+  const product = CASHBACK_DATA.products.find((p) => p.slug === "scotiabank-momentum-visa-infinite-plus")!;
+  const at = (low: number, high: number | null = low) =>
+    offerFacts(product, CASHBACK_IX, CASHBACK_ASOF, { low, high }, []);
+  const unknown = offerFacts(product, CASHBACK_IX, CASHBACK_ASOF, null, []);
+  const cashback = unknown.active!.components.find((c) => c.componentType === "spend_cashback");
+  assert.ok(cashback !== undefined, "tiền đề: bản ghi đang mở của Momentum® mang spend_cashback");
+  assert.deepEqual([cashback!.cashAmount, cashback!.spendRequirement, cashback!.spendWindowDays], [200, 2000, 90]);
+
+  assert.equal(at(0).usableValueCents, 0);
+  assert.equal(at(500).usableValueCents, 5_000);
+  assert.equal(at(1_000).usableValueCents, 10_000);
+  assert.equal(at(2_000).usableValueCents, 20_000, "chạm trần thì nhận trọn");
+  assert.equal(at(5_000).usableValueCents, 20_000, "quá trần không nhận thêm");
+  assert.equal(at(1_000, 3_000).usableValueCents, 20_000, "khoảng đọc ở điểm điển hình, như §13");
+  assert.equal(at(1_500, null).usableValueCents, 15_000, "khoảng mở đọc ở đầu thấp");
+
+  // Không có mốc nào để trượt: §13 không có gì để so.
+  assert.equal(at(1_000).fullRequiredPerNinetyDays, null);
+  // Phần đặt cược là phần hoàn ĐÃ CO theo sức dồn: dồn $0 thì không có gì đặt
+  // cược, nên `spend_fit` không thưởng $200 người đó không lấy được.
+  assert.equal(at(0).gatedValueCents, 0);
+  assert.equal(at(1_000).gatedValueCents, 10_000);
+  assert.equal(at(5_000).gatedValueCents, 20_000);
+  assert.equal(unknown.gatedValueCents, 20_000, "chưa biết sức dồn: trọn trần");
+  // §11 chia giá trị cho đúng số tiền phải chi — 10¢ mỗi đô ở mọi sức dồn,
+  // không phải "không cần chi"; sức dồn rất nhỏ cũng không được làm tròn về 0.
+  for (const capacity of [0.05, 0.15, 0.49, 500, 1_000, 2_000, 5_000]) {
+    const f = at(capacity);
+    assert.ok(f.valueSpendPerNinetyDays !== null && f.valueSpendPerNinetyDays > 0, `sức dồn $${capacity}`);
+    assert.ok(Math.abs(f.usableValueCents! / f.valueSpendPerNinetyDays! - 10) < 1e-9, `sức dồn $${capacity}`);
+  }
+  assert.equal(at(0).valueSpendPerNinetyDays, 2_000, "sức dồn $0: mẫu số là trần, không rỗng");
+  assert.equal(unknown.valueSpendPerNinetyDays, 2_000);
+  // Chưa biết sức dồn thì không đoán — cùng luật với mọi offer khác.
+  assert.equal(unknown.usableValueCents, null);
+  assert.equal(unknown.fullValueCents, 20_000);
+});
+
+test("§13 — spend_cashback không bị phạt mốc chi; sức dồn vào điểm qua phần đặt cược; chưa biết thì nhắc hỏi", () => {
+  const runAt = (capacity: { low: number; high: number } | null) =>
+    recommend({
+      state: { ...cashSeeker, spend: { ...cashSeeker.spend!, minimumSpendCapacity3m: capacity } },
+      data: CASHBACK_DATA,
+      ix: CASHBACK_IX,
+      asOf: CASHBACK_ASOF,
+    });
+  const momentum = (record: RecommendationRun) => {
+    const candidate = [record.results[0].primaryAction, ...record.results[0].alternatives].find(
+      (c) => c.productSlug === "scotiabank-momentum-visa-infinite-plus",
+    );
+    assert.ok(candidate !== undefined, "tiền đề: Momentum® có mặt trong kết quả");
+    return candidate!;
+  };
+  const spendFit = (candidate: ReturnType<typeof momentum>) =>
+    candidate.components.find((row) => row.key === "spend_fit")!.raw;
+
+  const low = momentum(runAt({ low: 500, high: 500 }));
+  assert.equal(low.suitability?.minSpendFit, 1);
+  assert.ok(!low.reasonCodes.includes("MIN_SPEND_TOO_HIGH"));
+  const high = momentum(runAt({ low: 3_000, high: 3_000 }));
+  assert.ok(spendFit(high) > spendFit(low), `dồn nhiều hơn phải hơn: ${spendFit(high)} vs ${spendFit(low)}`);
+
+  const unknown = momentum(runAt(null));
+  assert.equal(unknown.suitability?.minSpendFit ?? null, null);
+  assert.equal(spendFit(unknown), 0.5);
+  assert.ok(unknown.reasonCodes.includes("MIN_SPEND_CAPACITY_UNKNOWN"));
+});
+
 test("§11 — miễn phí năm đầu KHÔNG được tính hai lần", () => {
   // Cả chín thẻ có `fee_waiver` trong bộ dữ liệu đều đồng thời khai
   // `annualFeeFirstYear: 0`. Cộng cả hai thì thẻ được cộng $139 vào phần
@@ -2585,13 +2665,19 @@ test("một thay đổi đầu vào cho thay đổi HIỂU ĐƯỢC, không hỗ
   // Trước 4.26.0 nó KHÔNG thắng ở đây, nhưng vì một lỗi: `earn_fit` bỏ hẳn
   // $1,200/tháng người này đã khai theo hạng mục, nên thẻ chỉ có tỷ lệ nền
   // kiếm $192 — thua phí. Bài kiểm cũ khoá đúng con số sai đó.
+  //
+  // Từ 4.40.0 "bonus" ở đây là bonus SAU MỐC CHI: cashback theo tỷ lệ
+  // (`spend_cashback`, Scotiabank® Momentum®: 10% tới trần $2,000) không có mốc
+  // nào để trượt, và $500 vẫn nhận $50. Bất biến thật là người thắng không có
+  // mốc chi nào vượt sức dồn — không phải "không có welcome bonus nào".
   const first = runs[0].winner;
   if (first !== null) {
-    const offer = activeAt(IX.offersByProduct.get(productIdFor(first)) ?? [], ASOF)[0];
-    assert.equal(
-      offer?.bonusKind ?? "none",
-      "none",
-      `dồn $500 mà vẫn khuyên một thẻ sống bằng welcome bonus: ${first}`,
+    const product = DATA.products.find((p) => p.slug === first)!;
+    const facts = offerFacts(product, IX, ASOF, { low: 500, high: 500 }, []);
+    const bonusKind = facts.active?.offer.bonusKind ?? "none";
+    assert.ok(
+      bonusKind === "none" || (facts.fullRequiredPerNinetyDays ?? 0) <= 500,
+      `dồn $500 mà vẫn khuyên một thẻ có mốc chi $${facts.fullRequiredPerNinetyDays}/90 ngày: ${first}`,
     );
   }
 });

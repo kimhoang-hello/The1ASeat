@@ -10,6 +10,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { longestWindowMonths, spendPerNinetyDays, totalSpend } from "./spend.ts";
+import { compareToThreshold } from "./user.ts";
 
 test("không có mốc chi nào thì không có con số nào", () => {
   assert.equal(totalSpend([]), null);
@@ -102,14 +103,29 @@ test("quy về 90 ngày: cửa sổ dài thì nhẹ đi", () => {
       { from: 0, to: 90, needed: 2000 },
       { from: 0, to: 365, needed: 40000 },
     ]),
-    9863,
+    (40_000 * 90) / 365,
   );
 });
 
 test("quy về 90 ngày: Cobalt® trải 12 chu kỳ nên nhẹ", () => {
-  // $750 mỗi chu kỳ × 12 = $9,000 trải trên 365 ngày ≈ $2,219 mỗi quý. So
+  // $750 mỗi chu kỳ × 12 = $9,000 trải trên 365 ngày ≈ $2,219.18 mỗi quý. So
   // thẳng $9,000 với sức chi 3 tháng sẽ loại người thừa sức đạt.
-  assert.equal(spendPerNinetyDays([{ from: 0, to: 365, needed: 9000 }]), 2219);
+  assert.equal(spendPerNinetyDays([{ from: 0, to: 365, needed: 9000 }]), 9000 / 365 * 90);
+});
+
+test("quy về 90 ngày KHÔNG làm tròn: ngưỡng là đúng số tiền thật (Codex 14/12/2026)", () => {
+  // CIBC® Aeroplan® VIP*: $1,000 trong 2 kỳ sao kê = 29 ngày → $3,103.45/quý.
+  // Làm tròn xuống thì người dồn $3,103 được cộng 10,000 điểm khi chỉ chi được
+  // $999.86 trong 29 ngày; làm tròn lên thì loại oan người dồn đúng $3,103.45.
+  const required = spendPerNinetyDays([{ from: 0, to: 29, needed: 1000 }])!;
+  assert.ok(required > 3103 && required < 3104, String(required));
+  assert.equal(compareToThreshold({ low: 3103, high: 3103 }, required), "below");
+  assert.equal(compareToThreshold({ low: required, high: required }, required), "at_or_above");
+  assert.equal(spendPerNinetyDays([{ from: 0, to: 120, needed: 5000 }]), 3750);
+  assert.equal(spendPerNinetyDays([{ from: 0, to: 90, needed: 3000 }]), 3000);
+  // Kết quả chính xác phải giữ chính xác: chia trước rồi nhân ra 755.2500000000001.
+  assert.equal(spendPerNinetyDays([{ from: 0, to: 120, needed: 1007 }]), 755.25);
+  assert.equal(compareToThreshold({ low: 755.25, high: 755.25 }, 755.25), "at_or_above");
 });
 
 test("thời lượng offer tính cả độ trễ của mốc kỷ niệm", () => {

@@ -651,6 +651,24 @@ export type OfferComponentType =
   | "monthly_spend" // Amex® Cobalt®/Gold: mỗi chu kỳ sao kê đạt mốc lại được một phần
   | "anniversary"
   | "statement_credit"
+  /**
+   * Hoàn X% trên chi tiêu, tới một TRẦN — Scotiabank® Momentum®: 10% trên tối
+   * đa $2,000 trong 3 tháng đầu. `cashAmount` là trần thưởng, `spendRequirement`
+   * là mức chi CHẠM trần chứ KHÔNG phải ngưỡng: chi $1,000 nhận $100.
+   *
+   * Tách khỏi `statement_credit` vì hai thứ đó hỏng theo hai chiều ngược nhau
+   * nếu gộp. Mô hình ngưỡng (được ăn cả) chấm người chi $1,000 là nhận $0 VÀ
+   * phạt mốc chi §13 vì "không đạt" một mốc không hề tồn tại — đủ để engine
+   * khuyên thẻ khác cho đúng người hợp với thẻ này (Codex, 14/12/2026). Nên
+   * `requiredSpendOf` trả `null` cho nó (không có mốc để trượt), còn giá trị
+   * dùng được co theo sức dồn ở `offer-quality.ts`.
+   *
+   * Chỉ dùng khi MỌI khoản chi hợp lệ đều được tính. Hoàn tiền chỉ trên một
+   * nhóm chi tiêu (TD® Cash Back: 10% trên nhóm bonus) vẫn là `statement_credit`
+   * — đem sức dồn tổng nhân với tỷ lệ là hứa phần hoàn trên những khoản không
+   * thuộc nhóm đó.
+   */
+  | "spend_cashback"
   | "fee_waiver";
 
 export interface OfferComponent {
@@ -668,9 +686,10 @@ export interface OfferComponent {
    * `spendWindowDays` là một QUY ĐỔI gần đúng, không phải con số nhà phát hành
    * viết ra.
    *
-   * CIBC® Aventura® đòi chi "trong 4 kỳ sao kê đầu tiên". Kỳ sao kê không dài
-   * 30 ngày và kỳ đầu thường ngắn hơn, nên 120 ngày là con số engine tự quy ra
-   * để so với sức chi 3 tháng — đủ tốt cho một phép so, nhưng đem in cho người
+   * CIBC® Aventura® đòi chi "trong 4 kỳ sao kê đầu tiên". Kỳ đầu có thể chỉ
+   * dài một ngày (mở thẻ sát ngày chốt sao kê), nên engine quy N kỳ ra độ dài
+   * NGẮN NHẤT có thể theo lịch (4 kỳ = 90 ngày) — xem `statementPeriods` ở
+   * `data/offers.ts` — để so với sức chi 3 tháng. Đem in con số đó cho người
    * đọc là bịa ra một điều khoản ngân hàng không hề viết. Hai nghĩa đó phải
    * nằm ở hai trường: một cái để TÍNH, một cái để NÓI.
    *

@@ -24,7 +24,7 @@ import { activeAt, firstRenewalOf } from "./temporal.ts";
 import { requiredSpendOf, spendPerNinetyDays, spendWindowsOf } from "./spend.ts";
 import type { DatasetIndex } from "./indexes.ts";
 import type { OfferComponent, Product, RedemptionMode } from "./types.ts";
-import type { EstimatedAmount } from "./user-types.ts";
+import { typicalAmount, type EstimatedAmount } from "./user-types.ts";
 import type { OfferHistoryPoint } from "./offer-history.ts";
 import type { OfferUnit } from "../offer-history.ts";
 import type { ActiveOffer } from "./engine-types.ts";
@@ -85,6 +85,56 @@ function componentValueCents(
 }
 
 /**
+ * Phần `spend_cashback` người này thật sự nhận: tỷ lệ số tiền chi được trong
+ * cửa sổ so với mức chạm trần, cắt ở 1. Mọi thành phần khác giữ nguyên giá trị.
+ *
+ * Đọc sức dồn ở `typicalAmount` — cùng điểm §13 dùng để chấm mốc chi
+ * (`suitability.ts`) — rồi quy theo độ dài cửa sổ như `spendPerNinetyDays`:
+ * sức dồn là chi tiêu 90 ngày, cửa sổ Momentum® cũng 90 ngày nên chi $1,000
+ * nhận $100 trên trần $200.
+ */
+function scaledBySpend(component: OfferComponent, valueCents: number, capacity: EstimatedAmount): number {
+  if (component.componentType !== "spend_cashback") return valueCents;
+  const cap = component.spendRequirement;
+  if (cap === null || cap <= 0) return valueCents;
+  const spend = (typicalAmount(capacity) * (component.spendWindowDays ?? 90)) / 90;
+  // Không làm tròn tới cent: tử số làm tròn mà mẫu số thì không làm tỷ lệ
+  // hoàn lệch ở sức dồn rất nhỏ ($0.05 ra 20¢/đô cho một offer 10% — Codex).
+  return valueCents * Math.min(1, spend / cap);
+}
+
+/**
+ * Mức chi quy về 90 ngày để có phần `spend_cashback` mà §11 đếm: tới TRẦN khi
+ * chưa biết sức dồn (khi đó §11 đếm trọn giá trị), tới sức dồn khi đã biết
+ * (đếm phần đã co theo `scaledBySpend`). Cùng điểm đọc sức dồn với hàm đó,
+ * nên giá trị ÷ mức chi luôn ra đúng tỷ lệ hoàn: 10% là 10¢ mỗi đô, ở mọi sức
+ * dồn. Sức dồn $0 thì lấy mức chạm trần — giá trị $0 trên mẫu số dương là
+ * hiệu quả 0, còn mẫu số rỗng là hiệu quả TỐI ĐA cho một khoản không nhận gì.
+ */
+function cashbackSpendPerNinetyDays(
+  components: readonly OfferComponent[],
+  capacity: EstimatedAmount | null,
+): number | null {
+  let worst = 0;
+  for (const component of components) {
+    if (component.componentType !== "spend_cashback" || component.spendRequirement === null) continue;
+    const toCap = (component.spendRequirement * 90) / (component.spendWindowDays ?? 90);
+    const typical = capacity === null ? 0 : typicalAmount(capacity);
+    worst = Math.max(worst, typical > 0 ? Math.min(typical, toCap) : toCap);
+  }
+  // KHÔNG làm tròn: sức dồn $0.49 làm tròn ra 0, mẫu số rỗng, và §11 đọc thành
+  // "không cần chi gì" — hiệu quả TỐI ĐA (Codex, 14/12/2026).
+  return worst > 0 ? worst : null;
+}
+
+/** Số lớn hơn trong hai, bỏ qua `null`; cả hai `null` thì `null`. */
+function maxOrNull(a: number | null, b: number | null): number | null {
+  if (a === null) return b;
+  if (b === null) return a;
+  return Math.max(a, b);
+}
+
+/**
  * `monthly_spend` trả thưởng MỖI chu kỳ, nên cả điểm lẫn chi tiêu đều nhân
  * `repeatCount`. `requiredSpendOf` đã nhân vế chi tiêu; vế điểm phải nhân ở
  * đây, và bỏ sót nó là báo Cobalt® thưởng 1,250 điểm thay vì 15,000.
@@ -106,6 +156,19 @@ export interface OfferFacts {
    * — thứ §13 quyết định lấy được hay không. Thưởng lượt quẹt đầu hay thưởng
    * gia hạn không đòi chi thì nhận được dù mốc chi quá sức: RBC® Avion® có
    * 50,000/70,000 điểm như thế. `null` khi không có offer.
+   *
+   * Gồm cả `spend_cashback`: nó không có mốc, nhưng phần hoàn đứng sau chi
+   * tiêu — đúng thứ "phần đặt cược" của `spend_fit` đo. Bỏ nó ra thì Momentum®
+   * không còn gì đặt cược, `spend_fit` rơi về 0.5 trung tính dù không có mốc
+   * nào để trượt, và trung vị `medianGatedValueCents` của cả thị trường dịch
+   * theo (người dùng giả 14/12/2026: hai hồ sơ đổi người thắng vì đúng chỗ này).
+   *
+   * Đếm phần ĐÃ CO theo sức dồn (`scaledBySpend`), không phải trọn trần. Mốc thì
+   * đặt cược trọn giá trị vì `minSpendFit` đã chấm khả năng đạt; cashback có
+   * `minSpendFit` 1 ở mọi sức dồn (không có gì để trượt), nên sức dồn chỉ còn
+   * vào được qua phần đặt cược. Trọn trần thì người dồn $0 vẫn nhận `spend_fit`
+   * 0.864 nhờ $200 họ không thể lấy, đủ đổi người thắng (Codex, 14/12/2026).
+   * Chưa biết sức dồn thì trọn trần — `spend_fit` khi đó đã là 0.5 trung tính.
    */
   gatedValueCents: number | null;
   /** `usable / full`. `null` khi chưa biết sức dồn — KHÔNG phải 1. */
@@ -114,6 +177,17 @@ export interface OfferFacts {
   requiredPerNinetyDays: number | null;
   /** Mốc chi quy về 90 ngày của TOÀN BỘ offer — con số §13 đem so. */
   fullRequiredPerNinetyDays: number | null;
+  /**
+   * Mức chi quy về 90 ngày ĐỨNG SAU giá trị §11 đang đếm — mẫu số của "hiệu
+   * quả chi". Bằng mốc chi (`requiredPerNinetyDays`, không có thì
+   * `fullRequiredPerNinetyDays`) với mọi offer chỉ có mốc. Khác ở
+   * `spend_cashback`: nó không có mốc nên hai trường kia bỏ qua nó, nhưng
+   * tiền hoàn vẫn phải chi mới có — đọc `null` ở đây là "không cần chi gì",
+   * tức hiệu quả TỐI ĐA, và Momentum® rời luôn thước `maxValuePerSpendDollar`
+   * của cả tập (người dùng giả 14/12/2026: một hồ sơ đổi người thắng giữa hai
+   * thẻ khác chỉ vì thước đó dịch).
+   */
+  valueSpendPerNinetyDays: number | null;
   historicalPercentile: number | null;
   historyPoints: number;
   /**
@@ -160,13 +234,15 @@ function bestReachableSubset(
 } | null {
   const spending = components.filter((component) => requiredSpendOf(component) !== null);
   const free = components.filter((component) => requiredSpendOf(component) === null);
-  const freeValue = free.reduce(
-    (sum, component) => sum + componentValueCents(component, cpp, repeatsOf(component), countsFeeWaiver),
-    0,
-  );
 
   if (spending.length > 12) return null;
   if (capacity === null) return null;
+
+  const freeValue = free.reduce(
+    (sum, component) =>
+      sum + scaledBySpend(component, componentValueCents(component, cpp, repeatsOf(component), countsFeeWaiver), capacity),
+    0,
+  );
 
   let best: {
     valueCents: number;
@@ -376,6 +452,7 @@ export function offerFacts(
       usableRatio: null,
       requiredPerNinetyDays: null,
       fullRequiredPerNinetyDays: null,
+      valueSpendPerNinetyDays: null,
       historicalPercentile: null,
       historyPoints: 0,
       termsUnknown: false,
@@ -407,8 +484,11 @@ export function offerFacts(
     0,
   );
   const gatedValueCents = components
-    .filter((component) => requiredSpendOf(component) !== null)
-    .reduce((sum, component) => sum + componentValueCents(component, cpp, repeatsOf(component), countsFeeWaiver), 0);
+    .filter((component) => requiredSpendOf(component) !== null || component.componentType === "spend_cashback")
+    .reduce((sum, component) => {
+      const full = componentValueCents(component, cpp, repeatsOf(component), countsFeeWaiver);
+      return sum + (capacity === null ? full : scaledBySpend(component, full, capacity));
+    }, 0);
 
   if (components.length === 0 && offer.headlineBonus !== null) {
     // DataGap `offer_terms_unknown`: có con số quảng cáo mà không có mốc nào.
@@ -445,6 +525,10 @@ export function offerFacts(
     usableRatio,
     requiredPerNinetyDays: reachable?.requiredPerNinetyDays ?? null,
     fullRequiredPerNinetyDays: offer.spendPerNinetyDays,
+    valueSpendPerNinetyDays: maxOrNull(
+      reachable?.requiredPerNinetyDays ?? offer.spendPerNinetyDays,
+      cashbackSpendPerNinetyDays(components, capacity),
+    ),
     historicalPercentile: percentile,
     historyPoints: points,
     termsUnknown: components.length === 0 && offer.headlineBonus !== null,
@@ -522,8 +606,8 @@ export function offerClimate(
     if (fact.gatedValueCents !== null && fact.gatedValueCents > 0) {
       gatedValues.push({ value: fact.gatedValueCents, weight: weights?.[index] ?? 1 });
     }
-    const required = fact.requiredPerNinetyDays ?? fact.fullRequiredPerNinetyDays;
-    if (required !== null && required > 0) {
+    const required = fact.valueSpendPerNinetyDays;
+    if (required != null && required > 0) {
       maxPerDollar = Math.max(maxPerDollar, offerValueCents(fact) / required);
     }
     if (fact.historicalPercentile !== null) {
@@ -596,7 +680,7 @@ export function offerQuality(fact: OfferFacts, climate: OfferClimate): { score: 
 
   const usableScore = fact.usableRatio ?? 0.5;
 
-  const required = fact.requiredPerNinetyDays ?? fact.fullRequiredPerNinetyDays;
+  const required = fact.valueSpendPerNinetyDays ?? null;
   const perDollar = required !== null && required > 0 ? value / required : null;
   const efficiencyScore = fact.termsUnknown
     ? // Điều khoản chưa biết: `required` là null vì KHÔNG AI BIẾT mốc chi, không

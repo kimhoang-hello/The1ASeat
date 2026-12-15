@@ -6168,7 +6168,7 @@ không trùng file. Gate chạy lại 14/12 sau bản vá: `npm test` 748 (725 p
 - *Hilton 12/01 còn 70,000 điểm ở meta/JSON-LD/danh sách*: link không qua `/rebates/`, `expire-offers` đỏ có chủ ý tới khi viết lại tay.
 - *Test `isTransient` với chuỗi `no <title>` không còn caller*: P3.
 
-**Engine Gợi ý thẻ — Codex chứng minh khuyên SAI thẻ, CHỜ TÁC GIẢ (việc riêng, đổi `ENGINE_VERSION` + snapshot):**
+**Engine Gợi ý thẻ — Codex chứng minh khuyên SAI thẻ — ĐÃ SỬA 14/12 (tác giả: "Sửa luôn đi"), engine 4.40.0, xem mục "Sửa engine Gợi ý thẻ 14/12/2026":**
 - *`statement_credit` tính cashback tỷ lệ như ngưỡng* (Momentum® 10% tối đa $2,000 chi): chi $1,000 trong 3 tháng được tính $0 thay
   vì $100. Codex chạy seed 14/12: hồ sơ cashback, chi $1,000–$2,500/tháng, dồn $1,000 → engine khuyên Quicksilver®; tính đúng $100 và
   bỏ phạt chưa chạm trần thì đổi sang Momentum®. Mục 13/11 đã ghi đây là giới hạn mô hình; nay có ca khuyên sai thật.
@@ -6182,7 +6182,50 @@ ended"; EQ Bank™ Base Rate 1.50%, 3.00% với direct deposit, Notice 3.00%; KO
 tới 31/03/2027); Simplii™ 5.00% tới 31/01/2027, bậc 0.30%; TD® First Class "up to 160,000", TD® Aeroplan® VI 50,000. Production đã
 phục vụ số 11/12 (MomentumPLUS 0.70%, Wealthsimple® Chequing 1.25%).
 
-**Chờ tác giả:** hai lỗi engine ở trên; việc dang dở của task `ghe-1a-wealthsimple-11-12` (mục 12/12); copy CIBC® Aeroplan® VI
+**Chờ tác giả:** việc dang dở của task `ghe-1a-wealthsimple-11-12` (mục 12/12); copy CIBC® Aeroplan® VI
 Privilege* "kèm 1 khách đến hết 31/12/2026" (CIBC® ghi "before December 31" = hết 30/12); 01/01 boost rebate hết (sửa seed như
 `b157046`), Amex® Business Gold credit Dell, Chase® Aeroplan® 3x; 03/01 Gold Amex® + Passport™ (hai trang "Các thẻ tốt nhất"); 11/01 viết
 lại copy Hilton; 12/01 ba thẻ CIBC® Aeroplan® (phí + quyền lợi — `splitAnnualFee` lấy số đầu của chuỗi chuyển tiếp).
+
+## Sửa engine Gợi ý thẻ 14/12/2026 (tác giả: "Sửa luôn đi") — engine 4.40.0, đừng đề xuất lại
+
+Hai lỗi Codex chứng minh ở lượt kiểm 13–14/12 (mục ngay trên). Codex 4 vòng bác bản vá, cả 4 đều chặn push và đều đúng; phát
+hiện vòng 4 (dấu phẩy động) đã sửa kèm test, không mở vòng thứ năm — chỉ chạm sức dồn có số lẻ cent, trang không cho nhập.
+
+**Đã sửa:**
+- **`spend_cashback`** (`types.ts`): hoàn X% tới một trần — Scotiabank® Momentum® 10% trên tối đa $2,000 trong 3 tháng. `cashAmount`
+  là trần, `spendRequirement` là mức chạm trần, KHÔNG phải ngưỡng. `requiredSpendOf` trả `null` (không vào `minimumSpend`,
+  `spendPerNinetyDays`, §13 không phạt "trượt mốc"); giá trị dùng được co theo `typicalAmount(capacity)` × ngày/90 ÷ trần
+  (`scaledBySpend`, không làm tròn); phần đặt cược của `spend_fit` là phần ĐÃ CO (dồn $0 → 0.5 trung tính; trọn trần chỉ khi chưa
+  biết sức dồn); mẫu số "hiệu quả chi" của §11 là trường mới `valueSpendPerNinetyDays` (bằng đúng mốc chi cũ với offer chỉ có mốc,
+  Codex đối chiếu 858 tổ hợp). Chưa biết sức dồn → `MIN_SPEND_CAPACITY_UNKNOWN`. Câu trên trang: "chi tới $2,000 … Cashback tính
+  theo tỷ lệ số tiền bạn chi, nên chi ít hơn vẫn nhận được một phần."
+- **"N kỳ sao kê"** (`statementPeriods` ở `data/offers.ts`): 1 + tổng N − 1 tháng lịch liền nhau NGẮN NHẤT → 2 kỳ = 29 ngày, 4 = 90,
+  6 = 151, 12 = 335. Bản trước 4 kỳ = 120 (gần độ dài dài nhất); bản vá đầu (N − 1) × 30 vẫn dư một ngày ở 2 kỳ có tháng 2 (Codex).
+  Test dataset mô phỏng ĐỘC LẬP trên lịch thật (ngày chốt 1–28, mọi ngày mở, năm thường + nhuận).
+- **`spendPerNinetyDays` KHÔNG làm tròn**: con số là ngưỡng đem so với sức dồn. Làm tròn gần nhất hạ ngưỡng ($1,000/29 ngày =
+  $3,103.45 → $3,103 cộng 10,000 điểm cho người chỉ chi được $999.86); bản vá làm tròn LÊN thì loại oan người dồn đúng $3,103.45
+  (Codex, hai vòng liền). Nhân TRƯỚC rồi chia (`needed * 90 / days`): chia trước thì $1,007/120 ngày ra 755.2500000000001 và người
+  dồn đúng $755.25 bị báo thiếu. Lỗi gốc có từ trước (mọi cửa sổ 365 ngày), cửa sổ 29/335 ngày làm lộ ra. Debug in ngưỡng có hai số
+  lẻ (`exact()`); trang không in con số này.
+- **Lịch sử không sửa đè** (hợp đồng chỉ-thêm, README "Hai trục thời gian"): bản ghi đã đóng giữ `statement_credit` và 120 ngày như
+  engine đã biết lúc đó. Sáu bản ghi đang mở (Momentum®, Aventura® Gold, Aventura® VI, ba CIBC® Aeroplan®) đóng `recordedTo:
+  2026-12-13` với cách đọc cũ, thêm bản mới `recordedFrom/recordedAt: 2026-12-14` mang cách đọc mới. Bản vá đầu sửa đè cả năm bản
+  Momentum® — Codex bắt `knownAt` trả khác `HEAD` với cùng id. Giới hạn đã biết của mô hình hai trục: `asOf=14/12, knownAt=13/12` trả
+  0 offer cho sáu thẻ đó.
+- `validate.ts`: `spend_cashback` dùng `Number.isFinite` cho ba trường (null và `Infinity` đều lỗi).
+
+**Tác động đo được:** bản chụp §20 (15 nhân vật ở 08/09/2026) giữ nguyên điểm — đúng vì lịch sử không đổi. `reco:walk --replay` 300 hồ
+sơ ngày 14/12: đổi người thắng đúng 10, cả 10 là CIBC® Aeroplan® VI → TD® Aeroplan® VI (6 kỳ = 151 ngày làm mốc $6,000 nặng hơn mốc
+$3,000/90 ngày của TD®), hướng đi 0. Hai hồ sơ dựng lại theo ca gốc của Codex: (5) Quicksilver® → Momentum®; (6) không còn hứa mốc
+Aventura®. Kiểm ngược 14 mutant, cả 14 làm test đỏ.
+
+**Đã kiểm, cố ý KHÔNG sửa:**
+- **TD® Cash Back giữ `statement_credit`**: 10% chỉ trên nhóm bonus, mà sức dồn là chi tiêu TỔNG. Codex: mô hình ngưỡng vẫn tính trọn
+  $350 cho người dồn $3,500 hoàn toàn ngoài nhóm bonus — lỗi có từ trước, cần sức dồn theo hạng mục. Việc riêng nếu tác giả muốn.
+- *Momentum® dồn $0 vẫn nhận 0.125 điểm §11 từ percentile trung tính*: cùng cách mọi offer không với tới được (dùng được $0) đang được
+  chấm từ trước; không riêng `spend_cashback`.
+- *`spend_fit` của thẻ trượt mốc vẫn > 0.5 (Aventura® Gold dồn $2,500: 0.5331)*: đường cong `minimumSpendFit` có từ trước, không đổi ở
+  lượt này.
+- Đổi tiền đề hai test cũ (giải thích trong comment): `engine.test` "HIỂU ĐƯỢC" — bất biến $500 nay là "người thắng không có mốc chi
+  vượt sức dồn"; `present.test` — câu "chi tới $X" được phép khi `minSpendPer90Days` null nếu offer có `spend_cashback`.

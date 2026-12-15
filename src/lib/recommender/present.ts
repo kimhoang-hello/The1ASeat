@@ -379,10 +379,23 @@ export function spendSentenceOf(components: readonly OfferComponent[]): string |
   /** `period` tách riêng để gộp được khi mọi mốc cùng một thời hạn. */
   const steps: { text: string; period: string | null }[] = [];
   let spendSteps = 0;
+  let proportional = false;
   for (const component of ordered) {
     const from = component.windowStartsAfterDays;
     const days = component.spendWindowDays ?? 90;
     const needed = requiredSpendOf(component);
+    // Hoàn theo tỷ lệ tới một trần: KHÔNG phải mốc (`requiredSpendOf` trả
+    // `null`), nhưng vẫn là việc người đọc phải làm để nhận đủ — và câu phải nói
+    // rằng chi ít hơn vẫn được một phần, không thì nó đọc như một mốc được ăn cả.
+    if (component.componentType === "spend_cashback" && component.spendRequirement !== null) {
+      spendSteps += 1;
+      proportional = true;
+      steps.push({
+        text: `chi tới ${usd(component.spendRequirement)}`,
+        period: periodOf(from, days, component.spendWindowText),
+      });
+      continue;
+    }
     if (needed === null) {
       // Điều kiện không phải chi tiêu nhưng mở muộn (Amex®: quẹt một giao dịch
       // ở tháng 15–17) vẫn là một mốc người đọc phải biết.
@@ -421,9 +434,11 @@ export function spendSentenceOf(components: readonly OfferComponent[]): string |
   const paidLater = ordered.some(
     (component) => component.componentType === "anniversary" || component.windowStartsAfterDays > 0,
   );
-  const keepCard = paidLater
-    ? " Phần bonus trả từ mốc anniversary trở đi chỉ về khi bạn còn giữ thẻ tới lúc đó."
-    : "";
+  const keepCard =
+    (paidLater
+      ? " Phần bonus trả từ mốc anniversary trở đi chỉ về khi bạn còn giữ thẻ tới lúc đó."
+      : "") +
+    (proportional ? " Cashback tính theo tỷ lệ số tiền bạn chi, nên chi ít hơn vẫn nhận được một phần." : "");
   // Mọi mốc cùng một thời hạn (CIBC® Aventura®: cả hai "trong 4 kỳ sao kê đầu
   // tiên") thì nói thời hạn MỘT lần ở cuối. Lặp lại y nguyên cụm đó sau mỗi
   // con số làm câu đọc như máy đọc, và tệ hơn: nó trông như hai thời hạn khác
@@ -441,7 +456,7 @@ export function spendSentenceOf(components: readonly OfferComponent[]): string |
     // phải làm, không hứa "trọn".
     return paidLater
       ? `Mở thẻ này, rồi ${parts[0]}${tail}.${keepCard}`
-      : `Mở thẻ này, rồi ${parts[0]}${tail} để nhận đủ welcome bonus.`;
+      : `Mở thẻ này, rồi ${parts[0]}${tail} để nhận đủ welcome bonus.${keepCard}`;
   }
   const list = `${parts.slice(0, -1).join(", ")}, rồi ${parts[parts.length - 1]}`;
   return `Mở thẻ này. Welcome bonus trả theo từng mốc: ${list}${tail}.${keepCard}`;

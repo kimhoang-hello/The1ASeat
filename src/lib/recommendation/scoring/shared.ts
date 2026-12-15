@@ -136,7 +136,7 @@ function spendStake(candidate: CandidateFacts, ctx: ScoringContext): { value: nu
   }
   return {
     value: Math.min(1, gated / median),
-    note: `đặt cược: phần bị mốc chi khoá ${dollars(gated)} ÷ trung vị thị trường ${dollars(median)}`,
+    note: `đặt cược: phần thưởng đứng sau chi tiêu ${dollars(gated)} ÷ trung vị thị trường ${dollars(median)}`,
   };
 }
 

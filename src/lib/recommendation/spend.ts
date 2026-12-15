@@ -72,16 +72,26 @@ export function totalSpend(windows: SpendWindow[]): number | null {
  *
  * GIẢ ĐỊNH: chi tiêu rải đều trong cửa sổ. Đúng với mọi mốc trong bộ dữ liệu
  * hiện tại. Sai nếu có ngày một mốc đòi dồn vào cuối kỳ — chưa gặp.
+ *
+ * KHÔNG làm tròn. Con số này là NGƯỠNG đem so với sức dồn: làm tròn xuống là
+ * hạ ngưỡng — $1,000 trong 29 ngày (2 kỳ sao kê có tháng 2) là $3,103.45 mỗi
+ * quý, làm tròn thành $3,103 thì người dồn đúng $3,103 được cộng 10,000 điểm
+ * họ chỉ chi tới $999.86 để lấy; làm tròn lên thì loại oan người dồn đúng
+ * $3,103.45 (Codex, 14/12/2026, hai vòng liền). Chỗ in ra cho người đọc tự
+ * làm tròn khi định dạng.
  */
 export function spendPerNinetyDays(windows: SpendWindow[]): number | null {
   let worst = 0;
   for (const window of windows) {
     const days = window.to - window.from;
     if (days <= 0) continue;
-    const rate = (window.needed / days) * 90;
+    // Nhân TRƯỚC rồi chia: phép chia IEEE làm tròn đúng nên kết quả chính xác
+    // giữ nguyên; chia trước thì $1,007/120 ngày ra 755.2500000000001 và người
+    // dồn đúng $755.25 bị báo thiếu (Codex, 14/12/2026).
+    const rate = (window.needed * 90) / days;
     if (rate > worst) worst = rate;
   }
-  return worst > 0 ? Math.round(worst) : null;
+  return worst > 0 ? worst : null;
 }
 
 /**
@@ -131,9 +141,16 @@ export interface SpendComponentShape {
  * phép kiểm cùng một khái niệm viết thành hai dòng riêng thì chúng sẽ lệch;
  * bài học đó đã trả giá một lần ở `isObject` của Phase 2. Một khái niệm, một
  * hàm.
+ *
+ * `spend_cashback` trả `null` dù CÓ `spendRequirement`: con số đó là mức chạm
+ * trần của một phần hoàn theo tỷ lệ, không phải mốc phải đạt. Coi nó là mốc thì
+ * §13 phạt người chi dưới trần vì trượt một mốc không tồn tại, và mọi tổng
+ * "phải chi bao nhiêu" (`minimumSpend`, `spendPerNinetyDays`) đếm nó như điều
+ * kiện bắt buộc.
  */
 export function requiredSpendOf(component: SpendComponentShape): number | null {
   if (component.spendRequirement === null) return null;
+  if (component.componentType === "spend_cashback") return null;
   return component.componentType === "monthly_spend"
     ? component.spendRequirement * (component.repeatCount ?? 1)
     : component.spendRequirement;

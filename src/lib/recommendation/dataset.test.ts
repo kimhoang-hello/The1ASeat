@@ -204,6 +204,65 @@ test("khai cashOut 'redeemable' mà thiếu dòng định giá cash là LỖI", 
   assert.ok(errors.some((e) => e.message.includes("cashOut \"redeemable\"")), JSON.stringify(errors));
 });
 
+/**
+ * Độ dài ngắn nhất của N kỳ sao kê đầu, MÔ PHỎNG trên lịch thật — độc lập với
+ * phép cộng tháng của `statementPeriods`: mọi ngày chốt 1–28, mọi ngày mở thẻ
+ * trong một năm thường và một năm nhuận; kỳ đầu khép ở lần chốt đầu tiên SAU
+ * ngày mở.
+ */
+function shortestStatementWindow(n: number): number {
+  let best = Infinity;
+  for (const year of [2027, 2028]) {
+    for (let statementDay = 1; statementDay <= 28; statementDay += 1) {
+      for (let day = 0; day < 366; day += 1) {
+        const open = Date.UTC(year, 0, 1 + day);
+        const opened = new Date(open);
+        let first = Date.UTC(opened.getUTCFullYear(), opened.getUTCMonth(), statementDay);
+        if (first <= open) first = Date.UTC(opened.getUTCFullYear(), opened.getUTCMonth() + 1, statementDay);
+        const f = new Date(first);
+        const nth = Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + (n - 1), statementDay);
+        best = Math.min(best, Math.round((nth - open) / 86_400_000));
+      }
+    }
+  }
+  return best;
+}
+
+test("hạn 'N kỳ sao kê' của bản ghi đang mở quy ra độ dài NGẮN NHẤT trên lịch thật (Codex 14/12/2026)", () => {
+  // 4 kỳ = 120 ngày (gần độ dài DÀI nhất) từng hứa người dồn $4,000/90 ngày đạt
+  // mốc $5,000 của CIBC® Aeroplan® VIP*; (N − 1) × 30 vẫn dư một ngày ở 2 kỳ có
+  // tháng 2. Bản ghi đã đóng giữ cách quy cũ — đó là điều engine đã biết lúc ấy.
+  const live = datasetAt(data, "2026-12-14");
+  const rows = live.offerComponents.filter((c) => (c.spendWindowText ?? "").includes("kỳ sao kê"));
+  assert.ok(rows.length >= 9, `tiền đề: bộ dữ liệu có các mốc theo kỳ sao kê (${rows.length})`);
+  const seen = new Set<number>();
+  for (const row of rows) {
+    const n = Number(/trong (\d+) kỳ sao kê đầu tiên/.exec(row.spendWindowText ?? "")?.[1]);
+    assert.ok(n >= 2, `${row.id}: không đọc được số kỳ từ "${row.spendWindowText}"`);
+    assert.equal(row.spendWindowDays, shortestStatementWindow(n), `${row.id}: ${n} kỳ`);
+    seen.add(n);
+  }
+  assert.deepEqual([...seen].sort((a, b) => a - b), [2, 4, 6, 12], "tiền đề: đủ bốn độ dài đang dùng");
+  assert.equal(shortestStatementWindow(2), 29, "mở 01/02, chốt 02/02 rồi 02/03");
+});
+
+test("spend_cashback thiếu trần hay mức chạm trần là LỖI", () => {
+  const cashback = data.offerComponents.find((c) => c.componentType === "spend_cashback")!;
+  assert.ok(cashback !== undefined, "tiền đề: có ít nhất một spend_cashback");
+  // `Infinity` qua được phép kiểm "phải dương" chung, rồi engine trả trọn trần
+  // và mẫu số rỗng (Codex, 14/12/2026) — nên số không hữu hạn cũng là thiếu.
+  for (const field of ["cashAmount", "spendRequirement", "spendWindowDays"] as const) {
+    for (const value of [null, Number.POSITIVE_INFINITY]) {
+      const broken: RecommendationDataset = {
+        ...data,
+        offerComponents: data.offerComponents.map((c) => (c === cashback ? { ...c, [field]: value } : c)),
+      };
+      const errors = validateDataset(broken).filter((i) => i.level === "error");
+      assert.ok(errors.some((e) => e.message.includes("spend_cashback cần")), `${field}=${value}: ${JSON.stringify(errors)}`);
+    }
+  }
+});
+
 test("dòng định giá cash MỒ CÔI cũng là LỖI", () => {
   // Chiều ngược lại, và là chiều tệ hơn: một giá engine sẽ dùng cho một
   // chương trình vừa được khai là không rút ra tiền được.

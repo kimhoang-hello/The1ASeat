@@ -39,6 +39,14 @@ function int(value: number | null | undefined): string {
   return value == null || !Number.isFinite(value) ? "—" : INT.format(Math.round(value));
 }
 
+/** Đô có tới hai số lẻ — cho NGƯỠNG: mốc $9,863.01 in thành $9,863 là nói sức
+ *  dồn $9,863 đủ, trong khi engine báo thiếu (Codex, 14/12/2026). */
+function exact(value: number | null | undefined): string {
+  return value == null || !Number.isFinite(value)
+    ? "—"
+    : value.toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+
 function score(value: number | null | undefined): string {
   return value == null || !Number.isFinite(value) ? "—" : value.toFixed(4);
 }
@@ -629,7 +637,7 @@ export function renderProductExplanation(explanation: ProductExplanation): strin
     const o = facts.offer;
     out.push(
       `  offer ${o.activeOfferId ?? "không có"} · headline ${int(o.headlineBonus)} · giá trị đầy đủ ${money(o.fullValueCents)}` +
-        ` · dùng được ${money(o.usableValueCents)} · mốc/90 ngày $${int(o.fullRequiredPerNinetyDays)}` +
+        ` · dùng được ${money(o.usableValueCents)} · mốc/90 ngày $${exact(o.fullRequiredPerNinetyDays)}` +
         ` · percentile ${o.historicalPercentile ?? "—"} (${o.historyPoints} điểm lịch sử)${o.termsUnknown ? " · ĐIỀU KHOẢN CHƯA BIẾT" : ""}`,
     );
     // Thước TIỀN MẶT, in ra ngay dưới thước đổi vé và CHỈ khi hai bên lệch

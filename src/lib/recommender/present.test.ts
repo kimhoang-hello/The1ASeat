@@ -635,6 +635,21 @@ test("offer nhiều mốc liệt kê ĐÚNG từng mốc và thời hạn, khôn
   assert.ok(!sentence.includes("3 tháng đầu"), sentence);
 });
 
+test("cashback theo tỷ lệ nói \"chi tới\" và chi ít hơn vẫn nhận một phần — không đọc như mốc được ăn cả", () => {
+  // Momentum®: hoàn 10% tới trần $200 trong 3 tháng. Trước 4.40.0 nó là một
+  // mốc: "chi $2,000 … để nhận đủ welcome bonus", và người chi $1,000 hiểu là
+  // mất hết (Codex 14/12/2026).
+  // `spend_cashback` có từ bản ghi mở 14/12/2026; bản cũ giữ cách đọc cũ.
+  const live = datasetAt(offlineDataset(), "2026-12-14");
+  const product = live.products.find((row) => row.slug === "scotiabank-momentum-visa-infinite-plus")!;
+  const offer = live.offers.find((row) => row.productId === product.id)!;
+  const components = live.offerComponents.filter((row) => row.offerId === offer.id);
+  assert.ok(components.some((c) => c.componentType === "spend_cashback"), "tiền đề: Momentum® mang spend_cashback");
+  const sentence = spendSentenceOf(components);
+  assert.ok(sentence?.includes("chi tới $2,000 trong 3 tháng đầu"), sentence ?? "null");
+  assert.ok(sentence?.includes("chi ít hơn vẫn nhận được một phần"), sentence ?? "null");
+});
+
 test("mốc mở muộn nói \"thêm\" (tiền không dùng lại được), và điều kiện không phải chi tiêu vẫn được kể", () => {
   const reserve = spendSentenceOf(componentsOf("amex-aeroplan-reserve").components);
   assert.ok(reserve?.includes("$7,500 trong 90 ngày đầu, rồi chi thêm $2,500 trong tháng thứ 13"), reserve ?? "null");
@@ -672,7 +687,11 @@ test("câu mốc chi trên trang chỉ in số tiền có thật trong điều k
       const facts = record.derivedState.candidates.find((row) => row.productSlug === action.slug);
       assert.ok(facts !== undefined);
       const components = DATA.offerComponents.filter((row) => facts.offer.componentIds.includes(row.id));
-      if (action.minSpendPer90Days === null) {
+      // Cashback theo tỷ lệ (`spend_cashback`, từ 4.40.0) không có mốc nào nên
+      // `minSpendPer90Days` là null, nhưng vẫn có câu "chi tới $X" — câu đó vẫn
+      // phải qua phép kiểm số tiền có thật bên dưới.
+      const proportional = components.some((row) => row.componentType === "spend_cashback");
+      if (action.minSpendPer90Days === null && !proportional) {
         assert.equal(action.spendSentence, null, `${action.slug}: hứa mốc chi khi engine không dựng được mốc nào`);
         continue;
       }
