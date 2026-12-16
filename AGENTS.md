@@ -6239,3 +6239,36 @@ Aventura®. Kiểm ngược 14 mutant, cả 14 làm test đỏ.
   lượt này.
 - Đổi tiền đề hai test cũ (giải thích trong comment): `engine.test` "HIỂU ĐƯỢC" — bất biến $500 nay là "người thắng không có mốc chi
   vượt sức dồn"; `present.test` — câu "chi tới $X" được phép khi `minSpendPer90Days` null nếu offer có `spend_cashback`.
+
+## Kiểm toàn diện định kỳ 16/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 11 audit, `npm test` (754: 731 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 10 URL + `www` 308
++ 5 header bảo mật. Job GitHub 15–16/12 xanh hết. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). Codex 2
+vòng (code ưu tiên + next 16.5.2 + mô phỏng 17/12 → 11/01; bác bản vá).
+
+**Đã sửa (`bank-accounts.ts`, đọc trang ngân hàng bằng browser 16/12):**
+- **Tangerine® Savings lãi thường 0.30% → 0.40%** ("since December 16, 2026"). Offer 4.50% 5 tháng không đổi. Máy tính lãi trên
+  cùng trang vẫn ghi "current interest rate of 0.30%" — chữ cũ, đừng đọc là số đang chạy.
+- **Simplii™ HISA đổi ba bậc trên**: 0.75% trên $100,000, 2.50% trên $500,000, 2.75% trên $1,000,000 (site in 0.60/0.70/1.00%).
+  Trang sản phẩm và `/en/rates/high-interest-savings-account-rates.html` cùng bảng. Mỗi bậc bắt đầu ở mốc + $0.01 nên copy viết
+  "tới $50,000 / trên $X" (vòng bác bản vá bắt bản đầu viết "từ $X").
+- **Neo™ Savings**: job gỡ `rebate: "$80"` 15/12 (`ac16db3`, đợt Finly hết); gỡ tay câu điều kiện rebate cuối `promoNoteVi` theo
+  dặn ở mục 12/12.
+
+**Codex báo, mình KHÔNG vá:**
+- *`OfferHistoryNote` không đọc `expiresAt` → 00:00–~04:00 Toronto ngày 04/01 Gold Amex® 65,000 / Passport™ 45,000 vẫn ghi "mức
+  hiện tại là mức cao nhất"*: trong cùng cửa sổ đó cả trang thẻ (`OfferStats`, headline) vẫn in số cũ cho tới khi `expire-offers`
+  chạy lượt 09:01Z và viết lại copy — đó là thiết kế của job (lượt 03:18Z rơi vào 22:18 ngày 03/01, trước hạn). Vá riêng dòng ghi
+  chú thì trang nói hai giọng. Lỗi có từ khi dựng lịch sử offer (29/08); khe đêm vài tiếng.
+- next 16.5.2: Codex kiểm `revalidateTag({ expire: 0 })`, `unstable_cache`, route handler, `headers()`, redirect 308 giữ UTM — không
+  đổi hành vi.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026" (đã tự rời bộ lọc); National Bank® newcomer
+"promotion ended"; EQ Bank™ Base Rate 1.50% / 3.00%; Scotiabank® MomentumPLUS 0.400% + 0.300% = 0.700% ("Effective December 16,
+2026"); Simplii™ $350 chequing + HISA 5.00% tới 31/01/2027; Tangerine® chequing $250, lãi tới 0.10%; TD® First Class "up to
+160,000". Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027); không tài khoản nào có
+`bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới (gần nhất Simplii™ 31/01/2027).
+
+**Chờ tác giả:** như mục 13–14/12 (Wealthsimple® dở dang; CIBC® Privilege* "before December 31"; 01/01 boost rebate hết + Dell +
+Chase® Aeroplan® 3x; 03/01 Gold Amex®/Passport™; 11/01 Hilton; 12/01 ba thẻ CIBC® Aeroplan®).

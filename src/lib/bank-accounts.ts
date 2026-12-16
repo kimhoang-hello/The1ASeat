@@ -630,7 +630,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     // sau khuyến mãi.
     interestRate: 2.5,
     promoNoteVi:
-      "2.50% là gói Essentials miễn phí. Lãi đi theo gói membership trả phí hằng tháng, không theo số dư và không phải khuyến mãi có hạn: Essentials ($0) 2.50%, Start ($4.99/tháng) 2.75%, Build ($9.99/tháng, miễn phí nếu bạn có thẻ World Elite® Mastercard® của Neo™) 3.00%, Grow ($14.99/tháng) 3.25%. Rebate của FinlyWealth chỉ dành cho khách mở sản phẩm Neo™ đầu tiên và nạp tối thiểu $100.",
+      "2.50% là gói Essentials miễn phí. Lãi đi theo gói membership trả phí hằng tháng, không theo số dư và không phải khuyến mãi có hạn: Essentials ($0) 2.50%, Start ($4.99/tháng) 2.75%, Build ($9.99/tháng, miễn phí nếu bạn có thẻ World Elite® Mastercard® của Neo™) 3.00%, Grow ($14.99/tháng) 3.25%.",
     keyBenefitsVi: [
       "Không monthly fee, không yêu cầu số dư tối thiểu",
       "Giao dịch và Interac e-Transfer® không giới hạn",
@@ -640,10 +640,10 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     url: "https://www.neofinancial.com/accounts",
     affiliateUrl:
       "https://www.finlywealth.com/r/pYQhcEuX?url=%2Frebates%2Fbank-accounts%2Fneo-savings-account&utm_source=ghe-1a",
-    // Job gỡ dòng này 19/11 (Finly API báo pause) nhưng không tự thêm lại được
-    // khi offer quay về — thêm tay 21/11/2026: trang Finly ghi $80 khuyến mãi
-    // ("Promotional Finly rebate expires on December 15, 2026", mức thường
-    // $50); hết đợt thì job tự hạ số theo API.
+    // Không có `rebate:`: job gỡ ngày 15/12/2026 khi đợt $80 của Finly hết
+    // (API báo pause), như lần 19/11. Câu điều kiện rebate trong `promoNoteVi`
+    // gỡ cùng lúc (16/12). Job không tự thêm lại khi offer quay về — thêm tay
+    // cả hai chỗ.
   },
 
   // ----------------------------------------------------------- Tangerine
@@ -655,13 +655,15 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     tags: [],
     monthlyFee: 0,
     interestRate: 4.5,
-    regularRate: 0.3,
+    // Lãi thường 0.40% từ 16/12/2026 (trang sản phẩm "since December 16,
+    // 2026", đọc 16/12 bằng browser; trước đó 0.30%).
+    regularRate: 0.4,
     // Tangerine® gia hạn offer: Client Number tạo 28/07/2026 – 31/03/2027
     // (trang sản phẩm + điều khoản, rà 02/12/2026). Hạn cũ 30/11/2026 làm
     // trang tự về 0.30% từ 01/12 dù offer vẫn chạy.
     ratePromoEndsOn: "2027-03-31",
     promoNoteVi:
-      "4.50% là lãi khuyến mãi 153 ngày (khoảng 5 tháng) kể từ ngày bạn làm xong các điều kiện, chỉ tính trên phần số dư tới $1,000,000, cộng gộp mọi Eligible Savings Account cùng loại tiền tệ. Dành cho khách hàng mới mở tài khoản tiết kiệm đủ điều kiện trong vòng 60 ngày kể từ khi có Client Number; offer chạy 28/07/2026 – 31/03/2027. Hết kỳ khuyến mãi thì về mức thường 0.30%.",
+      "4.50% là lãi khuyến mãi 153 ngày (khoảng 5 tháng) kể từ ngày bạn làm xong các điều kiện, chỉ tính trên phần số dư tới $1,000,000, cộng gộp mọi Eligible Savings Account cùng loại tiền tệ. Dành cho khách hàng mới mở tài khoản tiết kiệm đủ điều kiện trong vòng 60 ngày kể từ khi có Client Number; offer chạy 28/07/2026 – 31/03/2027. Hết kỳ khuyến mãi thì về mức thường 0.40%.",
     keyBenefitsVi: [
       "Không monthly fee, không yêu cầu số dư tối thiểu",
       "Giao dịch và Interac e-Transfer® không giới hạn",
@@ -772,10 +774,12 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     regularRate: 0.3,
     ratePromoEndsOn: "2027-01-31",
     promoNoteVi:
-      "5.00% là lãi khuyến mãi 153 ngày (khoảng 5 tháng) kể từ ngày mở tài khoản, chỉ tính trên phần số dư tới $100,000. Phải là khách hàng mới hoàn toàn của Simplii Financial™ và mở HISA đầu tiên (đứng tên chính) trong vòng 60 ngày kể từ khi có Client Number; offer chạy 01/11/2026 – 31/01/2027. Hết kỳ khuyến mãi thì về biểu lãi thường theo bậc số dư: 0.30% dưới $50,000, 0.50% từ $50,000, 0.60% từ $100,000, 0.70% từ $500,000 và 1.00% từ $1,000,000.",
-    // Biểu bậc đọc từ API lãi công khai của Simplii™ ngày 25/10/2026.
+      "5.00% là lãi khuyến mãi 153 ngày (khoảng 5 tháng) kể từ ngày mở tài khoản, chỉ tính trên phần số dư tới $100,000. Phải là khách hàng mới hoàn toàn của Simplii Financial™ và mở HISA đầu tiên (đứng tên chính) trong vòng 60 ngày kể từ khi có Client Number; offer chạy 01/11/2026 – 31/01/2027. Hết kỳ khuyến mãi thì về biểu lãi thường theo bậc số dư: 0.30% cho số dư tới $50,000, 0.50% trên $50,000, 0.75% trên $100,000, 2.50% trên $500,000 và 2.75% trên $1,000,000.",
+    // Biểu bậc đọc từ API lãi công khai của Simplii™ ngày 25/10/2026; ba bậc
+    // trên đổi theo trang sản phẩm + /en/rates/high-interest-savings-account-rates.html
+    // (đọc 16/12/2026 bằng browser): 0.75% / 2.50% / 2.75%.
     regularNoteVi:
-      "0.30% là lãi thường cho số dư dưới $50,000. Lãi tăng theo bậc số dư: 0.50% từ $50,000, 0.60% từ $100,000, 0.70% từ $500,000 và 1.00% từ $1,000,000.",
+      "0.30% là lãi thường cho số dư tới $50,000. Lãi tăng theo bậc số dư: 0.50% trên $50,000, 0.75% trên $100,000, 2.50% trên $500,000 và 2.75% trên $1,000,000.",
     keyBenefitsVi: [
       "Không monthly fee, không yêu cầu số dư tối thiểu",
       "Giao dịch và Interac e-Transfer® không giới hạn",
@@ -1128,7 +1132,7 @@ export function bankAccountBySlug(slug: string): BankAccount | undefined {
  * JSON-LD vẫn khai 4.6 (Codex, kiểm toàn diện 10/10/2026). Hết hạn thì mức
  * thường lên làm số chính và câu khuyến mãi biến mất — nó nói về một offer
  * không còn đăng ký được. Chỗ của nó nhường cho `regularNoteVi`: bỏ trống thì
- * lãi theo bậc của Simplii™ chỉ còn "0.30%", mất luôn các bậc tới 1.00% mà câu
+ * lãi theo bậc của Simplii™ chỉ còn "0.30%", mất luôn các bậc tới 2.75% mà câu
  * khuyến mãi từng kể (Codex, kiểm toàn diện 25/10/2026).
  *
  * Gọi ở chỗ ĐỌC (trang riêng, bảng so sánh, bộ lọc), lúc render, không phải lúc
