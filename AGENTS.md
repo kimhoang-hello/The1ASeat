@@ -4303,6 +4303,16 @@ Node bỏ qua) + GHSA-g987-ghpm-49w8 (NO_PROXY không khớp dạng host IDN/IPv
 hPanel đi trước. `axios` chỉ đến qua `contentful` (range `^1.15.0`), nên `npm update axios` (chỉ lockfile, commit
 4e9f39f). Dính rất ít: site không cấu hình proxy cho axios, chỉ gọi API Contentful. hPanel quét lại 25/11 08:00 sạch.
 
+## Vá `next` 16.4.6 → 16.5.2 + `semver` + `sharp` 0.35.6 (16/12/2026)
+
+hPanel quét 15/12 20:41 báo 10 (5 high, 5 moderate): 8 advisory của `next` (vá ở 16.5.2; dòng 16.4.x KHÔNG có bản vá,
+nên nâng minor) + `semver` ReDoS CVE-2026-137201 (6.3.2/7.8.6). `npm audit` chỉ thấy `semver`, không thấy `next` — lần
+thứ ba hPanel đi trước. Dính thật: DoS Image Optimization (site dùng `next/image` với ảnh Contentful) và Server Action
+(`/credit-cards/goi-y`); không có middleware/`distDir` tuỳ biến. `semver` chỉ chạy lúc build/lint → `npm update`.
+Bất ngờ (Codex bắt): next 16.5.2 đòi `sharp ^0.35.6` nhưng override cũ ghim 0.35.5 nên `npm ci` vẫn cài bản cũ, không
+báo lỗi → nâng override (d8ee861). Bài học: nâng `next` thì đối chiếu `optionalDependencies.sharp` với override.
+Commit a1e4411 + d8ee861; hPanel quét lại 16/12 08:00 sạch.
+
 ## Kiểm toàn diện định kỳ 24/10/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, 6 test suite (`test:reco` 494 + 23 skip MySQL), `audit:links` production (239
