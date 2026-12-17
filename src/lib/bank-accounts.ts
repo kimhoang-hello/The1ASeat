@@ -246,7 +246,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     // nằm trong file này chứ không phải Contentful, nên job check-rebates theo
     // lịch (chỉ đọc creditCardOffer) không thấy và không sửa hộ — phải tự đối
     // chiếu <title> của trang đích mỗi lần đụng vào danh sách này.
-    rebate: "$150",
+    rebate: "$125",
   },
   {
     slug: "scotiabank-ultimate-package",
@@ -273,7 +273,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     url: "https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts/ultimate-package.html",
     affiliateUrl:
       "https://www.finlywealth.com/r/pYQhcEuX?url=%2Frebates%2Fbank-accounts%2Fscotiabank-ultimate-package-chequing&utm_source=ghe-1a",
-    rebate: "$175",
+    rebate: "$150",
   },
   {
     slug: "scotiabank-basic-plus",
@@ -454,7 +454,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     url: "https://www.bmo.com/en-ca/main/personal/bank-accounts/chequing-accounts/performance/",
     affiliateUrl:
       "https://www.finlywealth.com/r/pYQhcEuX?url=%2Frebates%2Fbank-accounts%2Fbmo-performance-chequing-account&utm_source=ghe-1a",
-    rebate: "$100",
+    rebate: "$50",
   },
   {
     slug: "bmo-student-chequing",
