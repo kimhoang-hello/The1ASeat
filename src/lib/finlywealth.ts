@@ -184,7 +184,14 @@ export function offerPageRebate(html: string, text = htmlToText(html)): string |
   // Trang thật 31/10/2026: câu đó ở ký tự 141, mục welcome bonus ở 897.
   const welcome = text.search(/How to earn the welcome bonus/i);
   const hero = welcome === -1 ? text : text.slice(0, welcome);
-  if (/rebate paused on this offer/i.test(hero)) return undefined;
+  // Từ 12/2026 Finly ghi rebate đã tắt bằng câu khác: "This Finly rebate has
+  // ended / There's no Finly rebate on this offer right now" (National Bank®
+  // World Elite® 18/12/2026, `<title>` không còn số). Không nhận câu này thì
+  // `expire-offers` ném "no rebate in title" và kẹt thẻ ở hạn cũ — hoặc, nếu
+  // `<title>` còn số cũ như ca pause, gắn lại badge mà tác giả vừa gỡ.
+  if (/rebate paused on this offer|Finly rebate has ended|no Finly rebate on this (?:offer|product)/i.test(hero)) {
+    return undefined;
+  }
   return rebateFromTitle(html);
 }
 

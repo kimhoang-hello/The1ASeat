@@ -90,3 +90,28 @@ test("trang ghi rebate đang pause thì không có rebate, dù <title> còn in s
     "$50",
   );
 });
+
+test("trang ghi rebate đã kết thúc thì không có rebate, có hay không có số trong <title>", () => {
+  // Dạng thật của trang National Bank® World Elite® Mastercard® ngày 18/12/2026:
+  // `<title>` không còn số, nên bản cũ ném "no rebate in title".
+  const ended =
+    "<p>This Finly rebate has ended</p><p>There’s no Finly rebate on this offer right now. " +
+    "National Bank's own offer still stands, and you can apply with the button below.</p>" +
+    "<h2>How to earn the welcome bonus</h2><p>From November 5, 2026 to March 31, 2027</p>";
+  assert.equal(offerPageRebate(`<title>National Bank World Elite® Mastercard® | Finly Wealth</title>${ended}`), undefined);
+  // `<title>` còn số cũ (như ca pause) cũng không được gắn lại rebate.
+  const staleTitle = "<title>$100 National Bank World Elite Rebate from Finly Wealth</title>";
+  assert.equal(offerPageRebate(`${staleTitle}${ended}`), undefined);
+  // Mỗi câu một mình cũng đủ — trang có thể chỉ giữ một trong hai.
+  assert.equal(offerPageRebate(`${staleTitle}<p>This Finly rebate has ended</p>`), undefined);
+  assert.equal(offerPageRebate(`${staleTitle}<p>There’s no Finly rebate on this offer right now.</p>`), undefined);
+  assert.equal(offerPageRebate(`${staleTitle}<p>There's no Finly rebate on this product right now.</p>`), undefined);
+  // Câu đó nằm trong khối thẻ khác dưới mục welcome bonus thì không xoá rebate của thẻ này.
+  assert.equal(
+    offerPageRebate(
+      "<title>$100 National Bank World Elite Rebate from Finly Wealth</title><h2>How to earn the welcome bonus</h2>" +
+        "<aside><p>This Finly rebate has ended</p></aside>",
+    ),
+    "$100",
+  );
+});

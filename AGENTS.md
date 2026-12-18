@@ -6272,3 +6272,48 @@ vòng (code ưu tiên + next 16.5.2 + mô phỏng 17/12 → 11/01; bác bản v�
 
 **Chờ tác giả:** như mục 13–14/12 (Wealthsimple® dở dang; CIBC® Privilege* "before December 31"; 01/01 boost rebate hết + Dell +
 Chase® Aeroplan® 3x; 03/01 Gold Amex®/Passport™; 11/01 Hilton; 12/01 ba thẻ CIBC® Aeroplan®).
+
+## Kiểm toàn diện 18/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 12 audit, `npm test` (754: 731 pass, 23 skip MySQL), `test:reco` (532: 509 pass, 23 skip), `npm audit` = 0,
+`audit:links` production (248 trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12),
+smoke test + `www` 308 + 5 header bảo mật. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). Job GitHub 16–18/12
+xanh trừ MỘT lượt `check-rebates` thẻ (17/12 23:43Z) — đỏ có chủ ý, xem dưới. Codex 2 vòng (soát bản vá + code ưu tiên + mô phỏng
+19/12 → 15/01; bác bản vá).
+
+**Đã sửa — National Bank® World Elite® Mastercard® mất rebate $100.** Finly Affiliate API trả `rebate: null`, `rebatePageUrl: null`;
+trang `/rebates/credit-cards/national-bank-world-elite-mastercard` vẫn 200 nhưng ghi "This Finly rebate has ended … National Bank's own
+offer still stands" và vẫn có nút apply — nên GIỮ link apply. Gỡ `rebateVi` và câu cuối "HOT TIP: … $100 rebate." trong `editorsTakeVi`
+trên Contentful (publish 18/12/2026 14:32Z, entry sạch trước khi ghi: v12/pub11). Seed `offers.ts` theo luật temporal (tiền lệ
+`9948ebf`): đóng bản 35,000 điểm có `rebate: 100` ở `recordedTo 2026-12-17`, thêm bản mới từ 18/12 không rebate, cùng
+startDate/endDate/components. Fingerprint của `engine.snapshot.json` KHÔNG đổi — đúng, vì `DATA` dựng ở `ASOF` 08/09 (Codex xác nhận
+fingerprint tại 18/12 có đổi). `check-rebates` lượt sau (chạy với seed đã push): nhánh `paused` + không còn badge + không còn câu hứa tiền → `unchanged`.
+
+**Đã sửa kèm — `offerPageRebate` (`lib/finlywealth.ts`) nhận câu "rebate đã kết thúc" mới của Finly** (Codex vòng bác bản vá bắt).
+Trang ghi "This Finly rebate has ended / There's no Finly rebate on this offer right now" chứ không phải "rebate paused on this offer",
+và `<title>` không còn số. Bản cũ chỉ nhận câu "paused" rồi đọc `<title>`, nên tới 01/04/2027 (`expiresAt` 31/03) `expire-offers` sẽ ném
+"no rebate in title" và kẹt thẻ ở hạn cũ (nếu `<title>` giữ số cũ như ca pause 31/10 thì parser đọc ra $100; chốt snapshot ở mục
+09/11 vẫn chặn ghi copy, Codex vòng chốt). Nay nhận cả ba câu, vẫn chỉ soi phần đầu trang trước "How to earn the welcome bonus". Thử trên HTML thật 18/12: trước bản vá ném, sau
+bản vá trả `undefined`. Test mới trong `finlywealth.test.ts` (title có/không số, câu nằm dưới mục welcome bonus thì không tính).
+Giới hạn đã biết: câu đó nằm trong một khối gợi ý/banner ĐỨNG TRƯỚC mục welcome bonus thì cũng xoá rebate của thẻ đang đọc — chưa
+trang thật nào như vậy (Codex đối chiếu BMO® VIPorter®, Scotiabank® Passport™). Ngày 01/04/2027 `expire-offers` vẫn đỏ với thẻ này
+(snapshot tắt cờ còn mang copy 35,000 điểm trùng bản elevated) — viết lại copy tay như mọi thẻ elevated hết hạn khác.
+
+**Codex báo, mình KHÔNG vá hôm nay — việc của 12/01/2027:** `best-cards.ts` trang `/credit-cards/tot-nhat/aeroplan` ghi phí Amex®
+Aeroplan® Reserve "$599" hai lần (đúng tới hết 11/01). Từ 12/01 phí lên $799, và `audit:best-cards` / `bestCardsProseDrift` SẼ KHÔNG
+BẮT câu cũ: `keyBenefitsVi` của thẻ có "Companion Pass … tối đa $599", nên số $599 vẫn tìm thấy trong entry. `audit:reco-data` sẽ đỏ
+vì `annualFeeVi` còn mở đầu $599 — khi sửa tay `annualFeeVi` ngày đó, sửa LUÔN hai câu ở `best-cards.ts` (khối `amex-aeroplan-reserve`).
+Phí Aeroplan® $120 → $150 cùng ngày: kiểm luôn `best-cards.ts` có câu "$120" nào nói về phí thẻ đó. (Codex: không có). `editorsTakeVi` của
+Aeroplan® Reserve VÀ Business Reserve cũng ghi phí $599 — sửa cùng lúc.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026"; National Bank® newcomer "promotion ended"; TD® First
+Class "up to 160,000"; EQ Bank™ 3.00% với direct deposit; KOHO Core 2% / Extra 2.5% / Everything 3.5%; Neo™ Savings "up to 3.25%";
+Scotiabank® Money Master 0.01% / 0.50% (bảng hiệu lực 13/02/2026); Wealthsimple® Chequing Core 0.75% / Premium + Generation 1.25%,
+Savings Core 2.75% / 3%. Offer Savings "5% lãi 35 ngày" trên wealthsimple.com/savings vẫn THEO LỜI MỜI (help centre cập nhật 13/12,
+điều khoản vẫn ghi lời mời 29/09–19/10/2026) — không đưa lên site; FAQ trong bài đó còn ghi lãi chuẩn 2.5%/2.75% (số cũ), trang sản
+phẩm mới là nguồn. Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027); không tài khoản nào có
+`bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới (gần nhất Simplii™ 31/01/2027).
+
+**Chờ tác giả:** như mục 13–14/12 và 16/12 (Wealthsimple® dở dang; CIBC® Privilege* "before December 31"; 30/12 rebate Finly bốn thẻ
+Amex® hết; 01/01 boost rebate hết + Dell + Chase® Aeroplan® 3x; 03/01 Gold Amex®/Passport™; 11/01 Hilton; 12/01 ba thẻ CIBC® Aeroplan®
+và phí ba thẻ Amex® Aeroplan® kèm `best-cards.ts` như trên).

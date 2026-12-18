@@ -1311,6 +1311,25 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "Đến 35,000 điểm À la carte™",
     headline: 35000,
     currency: "a-la-carte",
+    // FinlyWealth tắt rebate $100: lượt `check-rebates` 17/12/2026 23:43Z thấy
+    // Affiliate API trả `rebate: null`, trang rebate ghi "This Finly rebate has
+    // ended". Gỡ `rebateVi` và câu HOT TIP trên Contentful 18/12/2026. Offer
+    // của National Bank® giữ nguyên như bản dưới.
+    startDate: "2026-11-05",
+    endDate: "2027-03-31",
+    recordedFrom: "2026-12-18",
+    verifiedAt: "2026-12-18",
+    recordedAt: "2026-12-18",
+    components: [
+      { type: "spend_threshold", points: 5000, spend: 5000, windowDays: 90 },
+      { type: "spend_threshold", points: 10000, spend: 20000, windowDays: 365 },
+    ],
+  },
+  {
+    slug: "national-bank-world-elite-mastercard",
+    name: "Đến 35,000 điểm À la carte™",
+    headline: 35000,
+    currency: "a-la-carte",
     // Promotion mới trên nbc.ca (đọc 09/11/2026 bằng browser): "Length of the
     // welcome promotion: From November 5, 2026, to March 31, 2027". Mình biết
     // từ 09/11 (`recordedFrom`), nên truy vấn trước ngày đó vẫn thấy bản "không
@@ -1324,6 +1343,7 @@ const OFFER_SEEDS: OfferSeed[] = [
     startDate: "2026-11-05",
     endDate: "2027-03-31",
     recordedFrom: "2026-11-09",
+    recordedTo: "2026-12-17",
     verifiedAt: "2026-11-09",
     recordedAt: "2026-11-09",
     rebate: 100,
