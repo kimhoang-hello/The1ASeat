@@ -6317,3 +6317,30 @@ phẩm mới là nguồn. Không thẻ Canada nào có `expiresAt` trong 7 ngày
 **Chờ tác giả:** như mục 13–14/12 và 16/12 (Wealthsimple® dở dang; CIBC® Privilege* "before December 31"; 30/12 rebate Finly bốn thẻ
 Amex® hết; 01/01 boost rebate hết + Dell + Chase® Aeroplan® 3x; 03/01 Gold Amex®/Passport™; 11/01 Hilton; 12/01 ba thẻ CIBC® Aeroplan®
 và phí ba thẻ Amex® Aeroplan® kèm `best-cards.ts` như trên).
+
+## Kiểm toàn diện định kỳ 19/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 12 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12; "1 mô tả dưới 70 ký tự" — đã
+biết), smoke test 8 URL + `www` 308 + 5 header bảo mật. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). Codex 1
+vòng (bác bản vá + code ưu tiên từ 16/12 + mô phỏng 20/12 → 15/01): bản vá ĐÚNG cả 6 thay đổi, không thấy lỗi mới.
+
+**Job GitHub đỏ:**
+- *Sync videos 19/12 06:20Z*: 5 lượt `curl` không kết nối được ghe1a.com:443 (HTTP 000, ~134 giây mỗi lượt) — Hostinger không
+  trả lời từ runner lúc đó; lượt 13:17Z xanh. Lỗi thoáng qua, không sửa.
+- *Canh welcome offer thẻ Mỹ 18/12 15:44Z*: lỗi THẬT, đã sửa dưới.
+
+**Đã sửa — World of Hyatt® Credit Card hết offer 4 Free Night Awards.** Trang Chase® đọc bằng browser 19/12: "Earn up to 60,000
+Bonus Points" — 30,000 sau khi chi $3,000 USD trong 3 tháng, cộng tới 30,000 từ 2 điểm/$1 ở nhóm chi thường được 1 điểm trong 6 tháng
+đầu (trên tối đa $15,000 USD); không còn nhãn "OFFER ENDING SOON"/limited-time. `us-credit-cards.ts`: `elevatedBonus: false`, bỏ
+`offerEndUnannounced`, welcome bonus/mốc chi/editor's take về offer điểm (giống bản trước 09/11, `3d371e8`), `verifiedOn`
+`HYATT_CHECKED_1219`. `$5,000 USD` còn lại trong `keyBenefits` là mốc 2 tier qualifying nights, không phải offer. Câu đầu tiên mình
+viết "mỗi $1" thiếu USD làm test `mọi số tiền trên thẻ Mỹ đều ghi USD` đỏ — test đó đúng.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026"; National Bank® newcomer "promotion ended"; EQ Bank™
+Base Rate 1.50% / 3.00%; Scotiabank® Money Master bảng 13/02/2026; Tangerine® 0.40% + 4.50% 5 tháng; Simplii™ HISA 0.30/0.50/0.75/
+2.50/2.75%; TD® First Class "up to 160,000". Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™
+03/01/2027, link `/rebates/`; Hilton 11/01 link không qua `/rebates/` — viết tay như mục 13–14/12); không tài khoản nào có
+`bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết (Wealthsimple® 10/12 dở dang, National Bank® 03/11, RBC® 08/12).
+
+**Chờ tác giả:** như mục 18/12.

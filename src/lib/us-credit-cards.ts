@@ -401,6 +401,11 @@ const REVERIFIED_11 = "2026-11-05";
  * `audit:us-offers`. Không thẻ nào đổi.
  */
 const REVERIFIED_1217 = "2026-12-17";
+// 18/12/2026, job "Canh welcome offer thẻ Mỹ" đỏ: World of Hyatt® hết offer "OFFER ENDING SOON" 4 Free
+// Night Awards (chi $5,000 USD). Trang Chase® đọc bằng browser 19/12: "Earn up to 60,000 Bonus Points"
+// — 30,000 sau khi chi $3,000 USD trong 3 tháng, cộng tới 30,000 từ 2 điểm/$1 ở nhóm chi 1x trong 6
+// tháng đầu trên tối đa $15,000 USD; không nhãn limited-time → tắt elevated, bỏ `offerEndUnannounced`.
+const HYATT_CHECKED_1219 = "2026-12-19";
 
 const AMEX_FTF_27: CanadianAnswer = {
   short: "Có — 2.7%",
@@ -992,18 +997,17 @@ const US_CARD_DATA: UsCardData[] = [
     issuerId: "chase",
     category: "hotel",
     business: false,
-    elevatedBonus: true,
-    offerEndUnannounced: true,
+    elevatedBonus: false,
     cardImage: "/images/us-cards/world-of-hyatt.png",
-    welcomeBonus: "4 Free Night Awards (khách sạn hạng 1–4)",
-    minimumSpendUsd: 5_000,
+    welcomeBonus: "30,000 điểm World of Hyatt® (tổng tới 60,000)",
+    minimumSpendUsd: 3_000,
     offerPeriod: "3 tháng đầu",
     annualFeeUsd: 95,
     rewardsCurrency: "World of Hyatt®",
     headline:
       "Thẻ khách sạn World of Hyatt® của Chase®: một đêm miễn phí mỗi năm và 5 tier qualifying nights.",
     editorsTake:
-      "Chase® đang chạy offer giới hạn thời gian, không công bố ngày kết thúc: 4 Free Night Awards ở khách sạn Hyatt® hạng 1–4 sau khi chi $5,000 USD trong 3 tháng đầu, thay cho offer điểm trước đó. Mỗi đêm dùng trong 12 tháng kể từ khi nhận, không dùng được ở Miraval®, Hyatt Zilara® hay Hyatt Ziva®. Điểm World of Hyatt® thường đổi ra giá trị cao nhất trong các chương trình khách sạn lớn.",
+      "30,000 điểm sau khi chi $3,000 USD trong 3 tháng, cộng tối đa 30,000 điểm nữa từ chi tiêu 6 tháng đầu (2 điểm mỗi $1 USD ở nhóm chi thường chỉ được 1 điểm, trên tối đa $15,000 USD). Điểm World of Hyatt® thường đổi ra giá trị cao nhất trong các chương trình khách sạn lớn.",
     keyBenefits: [
       "Một đêm miễn phí (hạng 1–4) mỗi năm gia hạn thẻ",
       "5 tier qualifying nights mỗi năm, cộng 2 nights cho mỗi $5,000 USD chi tiêu",
@@ -1023,8 +1027,8 @@ const US_CARD_DATA: UsCardData[] = [
       watchOut: "Thẻ này chịu luật 5/24 của Chase®; Hyatt® có ít khách sạn ở Canada hơn Marriott Bonvoy®.",
     },
     applyUrl: "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-    lastUpdated: "2026-11-09",
-    verifiedOn: REVERIFIED_1217,
+    lastUpdated: "2026-12-19",
+    verifiedOn: HYATT_CHECKED_1219,
     needsVerification: false,
   },
   {
