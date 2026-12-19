@@ -409,7 +409,7 @@
     "howStep3Title": "Kiểm tra chỗ trống trước, transfer sau",
     "howStep3Body": "Giá tốt trên chart không có nghĩa là có ghế. Tìm được chỗ award đúng ngày rồi mới chuyển điểm sang.",
     "howStep4Title": "Chọn hub nào cũng làm đổi giá",
-    "howStep4Body": "Aeroplan® và Asia Miles® tính theo tổng quãng đường thực bay, nên nối chuyến vòng xa có thể đẩy bạn lên band cao hơn. Công cụ liệt kê mọi hub bay được và xếp rẻ nhất lên trước; khi nhiều lựa chọn cùng giá thì không cái nào được đánh dấu. Lưu ý Asiana® rời Star Alliance™ ngày 16/12/2026, nên đường vòng qua Seoul của Aeroplan sẽ không còn đặt được sau đó.",
+    "howStep4Body": "Aeroplan® và Asia Miles® tính theo tổng quãng đường thực bay, nên nối chuyến vòng xa có thể đẩy bạn lên band cao hơn. Công cụ liệt kê mọi hub bay được và xếp rẻ nhất lên trước; khi nhiều lựa chọn cùng giá thì không cái nào được đánh dấu. Asiana® đã rời Star Alliance™ ngày 16/12/2026, nên đường qua Seoul của Aeroplan® không còn đặt được và công cụ không liệt kê nữa.",
     "routingMiles": "{miles} miles",
     "confidenceUnquotable": "Không tra trước được",
     "noPublicChart": "Không tra trước được",

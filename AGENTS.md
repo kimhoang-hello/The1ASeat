@@ -53,7 +53,7 @@ trước khi kết luận" và "Đâu là chỗ đáng soi nhất". Mục mới 
   Select Partners" (United, Emirates, Flydubai, Etihad, Canadian North, Calm
   Air, Bearskin, PAL) mới là cột dynamic có sàn `startingAt`. `bandRate` chỉ đọc
   sàn khi MỌI hãng trên hành trình nằm trong `pricing.startingAtCarriers`. EVA,
-  ANA, Air China, Asiana không nằm trong đó, nên Premium Economy của họ là "—"
+  ANA, Air China không nằm trong đó, nên Premium Economy của họ là "—"
   chứ không phải "từ 60,000" — đừng "sửa" cái dấu gạch đó thành số.
 - **Override trong `award-charts.ts` phải mang `rates` nếu `tone: "highlight"`.**
   Note khẳng định bảng công bố sai, nên thiếu `rates` là note nói một đằng giá
@@ -6342,5 +6342,39 @@ Base Rate 1.50% / 3.00%; Scotiabank® Money Master bảng 13/02/2026; Tangerine�
 2.50/2.75%; TD® First Class "up to 160,000". Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™
 03/01/2027, link `/rebates/`; Hilton 11/01 link không qua `/rebates/` — viết tay như mục 13–14/12); không tài khoản nào có
 `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết (Wealthsimple® 10/12 dở dang, National Bank® 03/11, RBC® 08/12).
+
+**Chờ tác giả:** như mục 18/12.
+
+## Kiểm toàn diện 19/12/2026 (lượt tay chiều, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 12 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248 trang,
+không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 17 URL + `www` 308 + 5 header
+bảo mật. `audit:health` không có mục "Nhắc". Job GitHub sau lượt định kỳ sáng (8a71fad) xanh hết. Contentful không đổi gì từ 18/12;
+thẻ elevated không có `expiresAt` chỉ còn TD® First Class (lượt sáng đã đọc "up to 160,000"). Codex 2 vòng bác bản vá.
+
+**Cách bắt được lỗi dưới đây — quét ngày đã qua trong HTML build:** bóc chữ từ `.next/server/app/**/*.html` (bỏ `<script>`), tìm
+mọi ngày dạng `dd/mm/2026` và `Month D, 2026` nằm trong ~3 tuần trước hôm nay, rồi đọc ngữ cảnh. Phần lớn là hợp lệ (ngày đăng bài,
+lịch sử rebate, "Hết hạn" của offer đã tự ẩn, banner "ưu đãi đã kết thúc"), nhưng nó lôi ra được câu tương lai đã thành quá khứ mà
+không audit nào canh.
+
+**Đã sửa — Asiana Airlines® rời Star Alliance™ cuối ngày 16/12/2026** (sáp nhập Korean Air®, SkyTeam). Award Flight Finder và 12 trang
+`/bay-ve-viet-nam` vẫn liệt kê đường Aeroplan® qua Seoul với Asiana nối tiếp (96 hành trình), trong khi chính ghi chú `howStep4Body`
+nói đường đó sẽ đóng sau 16/12. Gỡ carrier `OZ` và hub `ICN` khỏi `STAR_ROUTES`. Seoul (ICN) là ĐIỂM ĐẾN vẫn hợp lệ (Air Canada®,
+Air China®, EVA Air® vẫn bay tới) — đừng gỡ nó khỏi `DESTINATIONS`. Hệ quả đo bằng `quoteRoute` trước/sau: số hành trình Aeroplan®
+SGN/HAN 6 → 5, DAD 2 → 1 (chỉ còn EVA qua Đài Bắc); giá rẻ nhất của Aeroplan® chỉ đổi ở YUL → PVG và YEG → DAD (50,000 → 65,000
+phổ thông, 85,000 → 102,500 thương gia) vì hai lựa chọn rẻ nhất cũ đều nối Asiana. Prose `award-routes.ts` sửa theo số mới.
+Không thêm Korean Air® vào nhóm SkyTeam của công cụ — là mở rộng tính năng, chưa có dữ liệu mạng bay; hỏi tác giả trước.
+
+**Sửa kèm (Codex vòng 1 bắt, câu có từ trước, sai rõ):** YYZ → SGN "bốn hub và bốn liên minh" (thực ra hai liên minh); YVR → SGN
+"đường qua Tokyo ... không có ở Toronto hay Montréal" (có, qua chặng nối tới Vancouver); YUL → SGN Qatar là "đường ngắn nhất ... một
+hãng" (Air France® YUL – CDG – SGN ngắn hơn; câu mới: đường một hãng duy nhất tra trước được giá); `PREMIUM_GAP` "cột giá động không
+áp cho partner" (cột đó có Select Partners; câu mới nói đúng EVA Air® không nằm trong nhóm). Codex vòng 2: cả bốn ĐÚNG.
+
+**Codex báo, mình KHÔNG sửa (sắc thái có từ trước, không đổi quyết định người đọc):** YUL → SGN/HAN quy việc lên bậc cho chặng nội
+địa, trong khi ba đường qua PEK/PVG/TPE đã ở bậc trên ngay từ Toronto; YYC → SGN "mở lại cả bốn chương trình" (từ Vancouver hai chương
+trình Avios® vẫn để trống); YVR → SGN/HAN câu mốc chia bậc nhắc chung Aeroplan® và Asia Miles® cạnh đường Hong Kong; `howStep4Body`
+"cùng giá thì không đánh dấu" chỉ đúng khi đồng hạng RẺ NHẤT. `award-strategies.ts` còn nhắc Asiana trong `note` Đông Á và một chú thích
+— `note` không hiện trên trang Gợi ý thẻ (`present.ts` chỉ dùng tên chương trình + khoảng điểm), và sửa `DATA` là đổi fingerprint
+snapshot engine, nên để nguyên.
 
 **Chờ tác giả:** như mục 18/12.

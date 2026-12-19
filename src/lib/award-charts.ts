@@ -171,14 +171,10 @@ const CARRIERS: Record<string, Carrier> = {
     gateways: ["YYZ", "YVR"],
     network: ["TPE", "SGN", "HAN", "DAD", "BKK", "SIN", "KUL", "MNL", "HKG", "ICN", "NRT", "HND", "PEK", "PVG"],
   },
-  OZ: {
-    code: "OZ",
-    name: "Asiana Airlines®",
-    logo: "/images/logos/partners/asiana.svg",
-    // Asiana pulled out of Canada; it can only ever be the onward carrier now.
-    gateways: [],
-    network: ["ICN", "SGN", "HAN", "DAD", "BKK", "SIN", "MNL", "HKG", "TPE", "NRT", "HND", "PEK", "PVG"],
-  },
+  // Asiana Airlines (OZ) đã gỡ 19/12/2026: hãng rời Star Alliance cuối ngày
+  // 16/12/2026 (giờ Hàn Quốc) để sáp nhập vào Korean Air (SkyTeam). Aeroplan
+  // không còn đặt được chặng nào của Asiana, nên đường Toronto/Vancouver –
+  // Seoul – Việt Nam không còn tồn tại. Đừng thêm lại.
   NH: {
     code: "NH",
     name: "ANA®",
@@ -247,12 +243,12 @@ const FEEDER = CARRIERS.AC;
  *  is offered. */
 type HubRoute = { hub: string; inbound: string; onward: string };
 
-/** Star Alliance, for Aeroplan. EVA flies Taipei end to end; Asiana no longer
- *  serves Canada so Seoul needs Air Canada inbound; ANA covers Tokyo from
- *  Vancouver; Air China covers Beijing, and Air Canada reaches Shanghai. */
+/** Star Alliance, for Aeroplan. EVA flies Taipei end to end; ANA covers Tokyo
+ *  from Vancouver; Air China covers Beijing, and Air Canada reaches Shanghai.
+ *  Không còn hub Seoul: chặng nối Seoul – Việt Nam là của Asiana, hãng đã rời
+ *  Star Alliance ngày 16/12/2026 (xem ghi chú ở CARRIERS). */
 const STAR_ROUTES: HubRoute[] = [
   { hub: "TPE", inbound: "BR", onward: "BR" },
-  { hub: "ICN", inbound: "AC", onward: "OZ" },
   { hub: "NRT", inbound: "NH", onward: "NH" },
   { hub: "HND", inbound: "NH", onward: "NH" },
   { hub: "PEK", inbound: "CA", onward: "CA" },
@@ -401,12 +397,12 @@ export const PROGRAMS: Program[] = [
       // Aeroplan bands on the CUMULATIVE distance of the segments flown, not
       // the direct origin→destination distance, capped by a routing rule of no
       // more than double the nonstop distance. Routing therefore moves the
-      // price: YVR→SGN via Seoul totals ~7,300 miles and lands a band below
-      // the same trip via Tokyo at ~7,600.
+      // price: YYZ→Tokyo via Vancouver on ANA lands a band below the same
+      // trip via Beijing or Taipei.
       kind: "distance-total",
       hubs: STAR_ROUTES,
       // Cột "Air Canada and/or Select Partners" — danh sách lấy từ chính chú
-      // thích đầu file. EVA, ANA, Air China, Asiana... KHÔNG nằm trong đây, nên
+      // thích đầu file. EVA, ANA, Air China... KHÔNG nằm trong đây, nên
       // họ chỉ được đọc cột cố định.
       startingAtCarriers: ["AC", "UA", "EK", "FZ", "EY", "5T", "MO", "JV", "PB"],
       // `rates` is the official "All other partners" column: fixed, guaranteed,
@@ -466,8 +462,8 @@ export const PROGRAMS: Program[] = [
       // mắt người đọc. `premium` để trống có chủ ý: note không nêu con số nào
       // cho hạng đó, và EVA không nằm trong cột "Select Partners" (xem dưới).
       // `hub` bắt buộc: lý do giảm giá là đặc thù EVA bay thẳng, nên không có
-      // nó thì 50,000 đắp luôn sang chặng nối qua Seoul (Asiana) và qua
-      // Thượng Hải / Bắc Kinh (Air China) — ba con số bịa cho ba hành trình
+      // nó thì 50,000 đắp luôn sang chặng nối qua Thượng Hải / Bắc Kinh
+      // (Air China) — những con số bịa cho những hành trình
       // chẳng liên quan gì tới lý do được ghi ngay bên trên.
       {
         origins: ["YYZ"],
@@ -747,7 +743,7 @@ const legsOf = (stops: Airport[]) => stops.slice(1).map((to, i) => greatCircleMi
  *  A routing only exists when both halves are real: the inbound carrier must
  *  reach the hub from Canada, and the onward carrier must serve both the hub
  *  and the destination. That single check is what keeps Qatar out of Da Nang
- *  and Asiana out of Toronto. */
+ *  and Air France out of Hanoi. */
 function routingOptions(origin: Airport, destination: Airport, p: Policy): RoutingOption[] {
   const options: RoutingOption[] = [];
 
