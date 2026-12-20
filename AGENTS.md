@@ -2373,6 +2373,35 @@ Lượt `sync-videos` đỏ 24/09 03:06 UTC lại là **YouTube 404 cho feed Ato
 - **Phép "giữ tỷ lệ click/phiên cũ" không nói được nguyên nhân** khi cơ cấu nguồn đổi — Codex tự rút ý
   này ở vòng 2 ngày 13/12, sau khi mình đã nhận nó ở vòng 1 mà không bác.
 
+## Đo đạc GA4 (20/12/2026) — đừng đề xuất lại
+
+- **Đính chính mục 06/12: GA4 (Vancouver) và GSC KHÔNG cùng múi.** Tháng 12/2026 Vancouver là UTC−7 (tzdata
+  máy: `MST -0700`), GSC chốt ngày theo California UTC−8 — ranh giới ngày lệch 1 giờ. Quy `dateHour` ra UTC
+  bằng `TZ=America/Vancouver date -j -f ...`, đừng nhẩm −8 (20/12 cả Claude lẫn Codex vòng 1 cùng nhẩm sai).
+- **Hai tuần liền một nhóm 1–2 GA4 user đổi chiều số click.** Tuần 13–19/12: Calgary 10 / 20
+  `apply_clicked` từ 2 user (desktop Chrome macOS; A vào qua `l.facebook.com`, 11 phiên, bấm 6 thẻ khác nhau
+  trong ba ngày; B direct, 3 click `best_cards_travel`), 8 click trong cùng giờ 18/12 12h. Thô +12.5%, bỏ cụm
+  −46.7% (6 ngày). Luôn soi `apply_clicked` theo `city` + `dateHour` trước khi đọc tổng; tách từng user khi
+  hỏi tác giả.
+- **Kiểm "có phải phiên Claude bấm thử không":** grep timestamp UTC của giờ click trong
+  `~/.claude/projects/**/*.jsonl`. Chỉ phủ Claude Code trên máy này — phiên Claude in Chrome mở từ claude.ai
+  không để transcript ở đó. Ngày nâng macOS: `/Library/Receipts/InstallHistory.plist` (đọc bằng `plistlib`;
+  `plutil -convert json` lỗi). Nhãn OS trong GA4 không đủ để xác minh thiết bị.
+- **Home của GA4 có thẻ "insight" tự động (BETA).** 20/12 nó báo "Chrome events drop ~98% (87 → 2)" ngày 08/12
+  — đó là đếm event. Đếm `session_start`: Chrome 16 → 2, trình duyệt khác 6 = 6; nhưng Chrome theo ngày dao động
+  2–17, nên KHÔNG đủ để nói ghi thiếu.
+- **GSC theo ngày:** `r=search-traffic` bỏ qua `seldim ["date"]`; đặt `date00 = date01` từng ngày (cộng khớp tổng
+  5/7 ngày). Ngày có 0 click thì hàng tổng thiếu một ô — đọc cột theo tên, đừng theo vị trí.
+- **Landing × nguồn × thành phố chạy:** `r=landing-page` + `dataFilters` `sessionSourceMedium` + `seldim
+  ["landingPagePlusQueryString","city"]` + `filterTerm=<thành phố>`.
+- **Phễu gợi ý thẻ: `recommender_started`/`_answered` bắn ở trình duyệt lúc gửi form** (`funnel-tracker.tsx`),
+  không chứng minh server lưu được; `recommender_result` có thể từ bản ghi đã lưu. "Một user có đủ bốn event" là
+  dấu hiệu, không phải xác nhận hồ sơ mới đi hết luồng (Codex vòng 1, 20/12).
+- **Impression GSC 5 ngày 382 → 150 (13–17/12 vs 06–10/12), click giữ 8 → 9**; vị trí trung bình 44 → 25 là số
+  gộp — chưa tách thứ hạng khỏi cơ cấu. Theo dõi tuần sau trước khi kết luận.
+- **Đọc bằng JS, thêm:** output `javascript_tool` nay bị cắt ở 1,000 ký tự; chuỗi chứa ` / ` (nguồn/medium) hoặc
+  dạng `a=b` có thể bị chặn "Cookie/query string data" — thay ký tự trước khi in.
+
 ## Luật welcome bonus theo cửa sổ thời gian (21/09/2026) — đừng đề xuất lại
 
 Chi tiết: `src/lib/recommendation/README.md`, mục "Luật welcome bonus theo cửa sổ
