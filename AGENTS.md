@@ -6378,3 +6378,48 @@ trình Avios® vẫn để trống); YVR → SGN/HAN câu mốc chia bậc nhắ
 snapshot engine, nên để nguyên.
 
 **Chờ tác giả:** như mục 18/12.
+
+## Kiểm toàn diện 20/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 11 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248 trang,
+không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 13 URL + `www` 308 + 5 header
+bảo mật + CSP. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). Production đã phục vụ `075e8c9` (ghi chú Asiana®
+trên Award Flight Finder và trang chặng). Job GitHub: chỉ `sync-videos` 19/12 22:13Z đỏ 5 lượt HTTP 000 (lần thứ hai trong ngày, cùng kiểu
+mục 19/12; lượt 20/12 06:27Z xanh). Task hPanel 20/12 chạy thật, sạch. **Không sửa code hay nội dung.** Codex 2 vòng (bác kết luận
+"sạch" + mô phỏng 21/12 → 15/01; bác phán quyết của mình).
+
+**IndexNow:** mặc định 4 URL (200), rồi `--all` 248 URL (200) vì `075e8c9` đổi 13 trang không có `lastmod` (Award Flight Finder + 12
+trang chặng) — đúng ca dùng `--all` ở mục 10/10; lượt chiều 19/12 chưa gửi chúng.
+
+**Quét ngày đã qua trong HTML build (cách của mục 19/12):** không ra câu tương lai nào đã thành quá khứ ngoài những ca đã biết (bài
+`capital-one-venture-review` tác giả chốt giữ 09/12; Wealthsimple® "từ 11/12/2026" dở dang; RBC® Day to Day điều kiện hạn 08/12 nằm
+trong phần thu gọn có nhãn "Hết hạn"; CIBC® Privilege* "đến hết 31/12/2026").
+
+**Codex báo, mình KHÔNG vá (vòng 2: đồng ý 1, đúng một phần 3, giữ 1):**
+- *`revalidate`: CMA thiếu `sys.version` → gửi thân bài nháp; thiếu `publishedCounter` → mất bản tin*: đòi CMA vi phạm hợp đồng của
+  chính nó. Vòng 2: phán quyết ĐÚNG. Đường thật nó nêu thêm (publish lần hai trước khi webhook đầu đọc CMA) chính là
+  `missedFirstPublish`, đã có log.
+- *`expire-offers`: snapshot trả rỗng → copy elevated bị coi là đã viết lại*: entry đang publish luôn có snapshot của chính lần publish
+  đó, mang cờ elevated. Vòng 2 chuyển sang ca copy cashback "tối đa $139" lọt khi trang Finly có phí $139 — cùng lớp "kiểm tập số,
+  không kiểm cặp" (mục 13–14/12) và luật bỏ qua số dưới $1,000 của cửa 1 trong `standingCopyProblems`.
+- *`rebateProsePatch` ghi đè câu dựng "Ngân hàng hoàn $139 rebate phí năm đầu"*: không thẻ nào có câu kiểu đó; regex hẹp có chủ ý
+  (comment `REBATE_FIGURE`). Viết copy hoàn phí thì đừng đặt chữ "rebate" ngay sau con số.
+- *`sync-videos` tạo hai bài cho một video*: route chỉ đọc MỘT feed (feed đầu không 404), feed không lặp videoId; hai lượt chồng nhau
+  cùng tiêu đề đã bị `holdsThisVideo` chặn (13/11). Còn đúng ca hai lượt chồng nhau VÀ tác giả đổi tiêu đề YouTube giữa hai lần đọc
+  (cửa sổ vài giây) — ghi nhận, không vá.
+- *Gợi ý thẻ in nhãn Contentful (Gold Amex® 65,000 ngày 04/01, Hilton 70,000 + đêm miễn phí ngày 12/01) khi engine đã hết offer* —
+  vòng 2 Codex vẫn coi là lỗi. Mình giữ không vá: trong cùng khoảng đó trang thẻ (`OfferStats`, headline) in đúng nhãn ấy, nên ẩn riêng
+  ở Gợi ý thẻ là trang nói hai giọng (cùng lý do mục 16/12); và khi seed engine chậm hơn Contentful (offer gia hạn, offer mới) thì ẩn theo
+  engine là giấu một bonus còn sống. Engine không chấm điểm bonus đã hết, nên thứ hạng không bị thổi phồng. Chữa ở gốc: viết lại copy
+  Contentful đúng ngày (mục "Chờ tác giả").
+
+**Mốc Codex tìm thêm, đã có job/task canh:** Chase® → Virgin Atlantic® +40% tự ẩn sau 30/12; Capital One® → Copa +30% tự ẩn sau 31/12
+(thiếu dòng tỷ lệ vì bảng Mỹ chưa có Copa — mục 06/11); Bilt → Hyatt® tự đổi 1,000 : 750 từ 01/01; `check-us-offers` đỏ từ 08/01 nếu
+`verifiedOn` thẻ Mỹ không được làm mới (task T2 + T5 làm mới); bốn offer Hilton Mỹ hết 13/01 → `check-us-offers` đỏ có chủ ý từ 14/01.
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026", chưa có offer mới; TD® First Class "up to 160,000"
+(elevated không ngày duy nhất). Không tài khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết
+(Wealthsimple® 10/12 dở dang, National Bank® 03/11, RBC® 08/12); không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® +
+Passport™ 03/01/2027).
+
+**Chờ tác giả:** như mục 18/12, cộng bốn offer Hilton Mỹ 13/01.
