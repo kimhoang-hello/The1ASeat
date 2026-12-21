@@ -110,7 +110,7 @@ function positions(text: string, forms: string[]): number[] {
 
 /**
  * Các con số trong `welcomeBonus` đáng đi tìm: từ 100 trở lên. "3 Free Night
- * Awards" không cho con số nào đủ đặc trưng — thẻ đó chỉ kiểm mức chi và phí.
+ * Awards" không cho con số nào đủ đặc trưng — thẻ đó đi qua `nightsBonus`.
  */
 function bonusNumbers(card: UsCreditCardOffer): { value: number; dollar: boolean }[] {
   const numbers: { value: number; dollar: boolean }[] = [];
@@ -119,6 +119,57 @@ function bonusNumbers(card: UsCreditCardOffer): { value: number; dollar: boolean
     if (value >= 100) numbers.push({ value, dollar: match[1] === "$" });
   }
   return numbers;
+}
+
+/**
+ * Bonus CHỈ là số đêm ("3 Free Night Awards"): số đêm chính là offer, dù nhỏ
+ * hơn 100. Chase® đổi 3 ↔ 5 đêm mà giữ nguyên mức chi thì phép kiểm mức chi
+ * vẫn xanh, nên phải đi tìm đúng "3 Free Night". Chỉ áp khi bonus không có con
+ * số ≥100 nào — "70,000 điểm + 1 Free Night Reward" đã có con số chính để bám.
+ */
+function nightsBonus(card: UsCreditCardOffer): number | undefined {
+  if (bonusNumbers(card).length > 0) return undefined;
+  const match = (card.welcomeBonus ?? "").match(/(\d+)\s+Free Night/i);
+  return match ? Number(match[1]) : undefined;
+}
+
+/**
+ * "N Free Night" phải đi tới câu "spend $Y" ĐẦU TIÊN sau nó với đúng Y của thẻ,
+ * và giữa hai chỗ không được chen một số đêm khác. Chỉ dò xuôi như con số chính
+ * thì "3 Free Night … (thẻ khác) … 5 Free Night after spending $3,000" ghép
+ * nhầm 3 đêm với mức chi của câu sau — trang Chase® quảng cáo chéo. Cho phép
+ * một chữ chen giữa ("3 complimentary Free Night Awards"). Số cuối của một dải
+ * hạng khách sạn ("Category 1 through 4 Free Night Award", "1-4") KHÔNG phải số
+ * đêm.
+ *
+ * "up to N Free Night Awards" là tổng của nhiều nấc — Boundless tháng 3/2026:
+ * "Earn up to 4 … Earn 3 Free Night Awards after spending $3,000. Earn 1
+ * additional Free Night Award after spending $4,000 total." Khi đó nhận mọi câu
+ * "spend $Y" trong cửa sổ, vì các nấc chen số đêm khác và mức chi ở giữa.
+ */
+function nightsMismatch(text: string, nights: number, spend: number | undefined): string | undefined {
+  const label = `${nights} Free Night`;
+  const counts = [...text.matchAll(/(?<![\d,.$])(?<!\d\s+through\s+)(?<!\d\s*[-–]\s*)(\d+)\s+(?:[a-z]+\s+)?Free Night/gi)];
+  const own = counts.filter((match) => Number(match[1]) === nights);
+  if (own.length === 0) return `bonus ${label}`;
+  if (spend === undefined) return undefined;
+  // Dò câu spend trên CẢ chuỗi rồi lọc theo vị trí bắt đầu, không cắt cửa sổ
+  // trước: trang Chase® chèn ® và chú thích, cắt ở ký tự 300 có lúc rơi giữa
+  // "$4,000" và còn lại "$4,00" (Codex vòng 4, offer chia nấc tháng 3/2026).
+  const spends = [...text.matchAll(/spend(?:ing)?\s+\$\s?[\d,]+K?/gi)];
+  for (const match of own) {
+    const phrases = spends.filter((phrase) => phrase.index >= match.index && phrase.index - match.index <= NEAR);
+    if (/up to\s+$/i.test(text.slice(Math.max(0, match.index - 10), match.index))) {
+      if (phrases.some((phrase) => spendAfter(phrase[0], 0) === spend)) return undefined;
+      continue;
+    }
+    const phrase = phrases[0];
+    if (!phrase || spendAfter(phrase[0], 0) !== spend) continue;
+    const end = phrase.index;
+    const other = counts.some((count) => count.index > match.index && count.index < end && Number(count[1]) !== nights);
+    if (!other) return undefined;
+  }
+  return `bonus ${label} (có trên trang nhưng không đi cùng mức chi $${spend.toLocaleString("en-US")})`;
 }
 
 function feeFound(text: string, fee: number): boolean {
@@ -169,6 +220,12 @@ function mismatches(card: UsCreditCardOffer, page: string): string[] {
           : `bonus ${label} (có trên trang nhưng không đi cùng mức chi)`,
       );
     }
+  }
+
+  const nights = nightsBonus(card);
+  if (nights !== undefined) {
+    const problem = nightsMismatch(text, nights, spend);
+    if (problem) missing.push(problem);
   }
 
   if (!feeFound(text, card.us.annualFeeUsd)) {

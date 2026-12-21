@@ -6460,3 +6460,51 @@ trong phần thu gọn có nhãn "Hết hạn"; CIBC® Privilege* "đến hết 
 Passport™ 03/01/2027).
 
 **Chờ tác giả:** như mục 18/12, cộng bốn offer Hilton Mỹ 13/01.
+
+## Kiểm toàn diện 21/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build (263 trang), 10 audit, `npm test` (755: 732 pass, 23 skip MySQL), `test:reco` (532: 509 pass, 23 skip),
+`npm audit` = 0, `audit:links` production (248 trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả
+chốt 09/12), smoke test 15 URL + `www` 308 + 5 header bảo mật + CSP. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus,
+83 bài). Contentful không đổi từ 18/12. Task "Canh offer thẻ Mỹ" chạy cùng lúc (09:33–09:41, `0871f44`) nên lượt này làm trong worktree
+`wt/audit-2112` rồi chạy lại gate trên nền commit đó.
+
+**Job GitHub đỏ — vẫn là HTTP 000** (runner không kết nối được ghe1a.com:443, ~134 giây mỗi lượt): `expire-offers` 20/12 13:55Z và
+`sync-videos` 21/12 07:19Z, lượt kế tiếp của cả hai đều xanh. Cùng kiểu từ 08/09, nhưng nay dày hơn: bốn lượt trong 49 giờ (19/12
+06:20Z, 19/12 22:13Z, 20/12 13:55Z, 21/12 07:19Z). Không phải lỗi code; đã báo tác giả để canh.
+
+**Đã sửa — `audit:us-offers` không kiểm số đêm của bonus chỉ gồm Free Night Award.** `bonusNumbers` bỏ mọi số dưới 100, nên Marriott
+Bonvoy Boundless® ("3 Free Night Awards", chi $3,000 USD) chỉ được kiểm mức chi và phí — Chase® đổi 3 ↔ 5 đêm mà giữ mức chi thì job
+xanh. Task browser T2 + T5 cũng không đỡ: nó chỉ mở thẻ Chase® có `offerEndUnannounced` và để các thẻ Chase® khác cho script (commit
+`0871f44` ghi đúng vậy). Tiền lệ cùng loại offer: World of Hyatt® "4 Free Night Awards" (`3d371e8` → `8a71fad`). Thêm `nightsBonus` +
+`nightsMismatch`: chỉ áp khi bonus không có số ≥100 ("70,000 điểm + 1 Free Night Reward" của Hilton vẫn bám số chính). Luật:
+"N Free Night" phải đi tới câu "spend $Y" ĐẦU TIÊN sau nó với đúng Y của thẻ, không có số đêm khác chen giữa; cho phép một chữ chen
+("3 complimentary Free Night"); số cuối của dải hạng ("Category 1 through 4", "1-4") không phải số đêm; cụm sau "up to" là tổng nhiều
+nấc nên nhận mọi câu spend trong 300 ký tự; câu spend dò trên CẢ chuỗi rồi lọc theo vị trí bắt đầu, không cắt cửa sổ trước (trang
+Chase® chèn ® và chú thích, cắt ở ký tự 300 từng biến "$4,000" thành "$4,00"). Codex năm vòng bác bản vá, bốn vòng đầu đều chặn và đều
+đúng (dò xuôi ghép nhầm số đêm của offer khác; báo oan khi có chữ chen; dải hạng Hyatt; offer chia nấc Boundless 3/2026; cửa sổ cắt
+giữa số). Bảng 18 ca hai chiều chạy bằng harness tạm, không thành test vì script không export hàm. `spendAfter` dùng chung cho con số
+chính vẫn cắt cửa sổ kiểu cũ — có từ trước, ngoài phạm vi lượt này. **Giới hạn đã biết:** trang viết mức chi TRƯỚC số đêm ("After spending $3,000, earn 3 Free Night
+Awards") thì báo oan — Chase® không viết kiểu đó, và job chỉ báo.
+
+**Codex báo, mình KHÔNG vá:**
+- *Giao thừa: `liveBonusViews` (`transfer-bonus-view.ts`) chốt ngày một lần rồi đọc đồng hồ lần nữa lúc lọc.* Khoảng cách là thời gian
+  chờ CDA (không phải vài mili giây như mình viết lúc đầu — Codex vòng 2 sửa), nên một lượt render bắt đầu trước 00:00 01/01 có thể ẩn
+  Capital One® → Copa sớm. Bonus đó hết hạn ngay lúc ấy, và Copa không có dòng tỷ lệ nên không con số nào sai.
+- *`lib/content`: lượt đọc CDA chậm ghi đè cache mới bằng bản cũ.* Có thật (Codex mô phỏng Next 16.5.2 trong bộ nhớ: bản cũ còn được trả
+  ở tuổi ~122 giây nhờ stale-while-revalidate), nhưng tự lành sau ~2 phút và chỉ mở khi có lượt đọc đang bay đúng lúc webhook publish.
+  Ghi nhận, không dựng khoá.
+- *`welcomeBonusPeak` (`offer-history.ts`) chỉ so con số đầu của nhãn*: nhãn mới "15% (tối đa $100)" sẽ được coi là bằng đỉnh "15% (tối
+  đa $300)" và trang nói mức hiện tại là cao nhất. Chưa từng có dữ liệu như vậy (Momentum® đang "10% (tối đa $200)", đỉnh 15%/$300 hiện
+  đúng). Ngày Scotiabank® đăng offer cùng % mà khác trần thì so thêm trần khi % bằng nhau (Codex: cùng % và cùng điều kiện chi thì trần
+  cao hơn thắng).
+
+**Đã kiểm, KHÔNG phải lỗi:** axios 1.22.0 (Codex so mã hai bản: biến môi trường proxy vẫn đọc qua helper nội bộ; retry 429, phân trang
+cursor, redirect cùng origin của SDK `contentful` 11.12.9 vẫn chạy; CMA đi bằng `fetch` thô, không qua axios). Năm mới: không tiêu đề hay
+metadata nào cứng "2026". Rà tay: TD® First Class "up to 160,000" (elevated không ngày duy nhất); Simplii™ chequing $350; EQ Bank™
+3.00% với direct deposit; KOHO 10% cashback mã FW10C26 và Neo™ Chequing $100 khi chi $1,000 (trang FinlyWealth, đích của link); Wealthsimple®
+$25. Quét ngày trong HTML build (cách mục 19/12): chỉ ra ca đã biết, cộng câu lãi 5.10% Savings Amplifier BMO® mở online tới 03/01/2027
+(việc 04/01 đã ghi ở mục 04/12). Không thẻ Canada nào có `expiresAt` trong 7 ngày (gần nhất Gold Amex® + Passport™ 03/01/2027); không tài
+khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết.
+
+**Chờ tác giả:** như mục 18/12 và 20/12.
