@@ -400,12 +400,24 @@ const REVERIFIED_11 = "2026-11-05";
  * Reserve® for Business, 150,000 gạch → 200,000) còn; các thẻ Chase® khác khớp qua
  * `audit:us-offers`. Không thẻ nào đổi.
  */
-const REVERIFIED_1217 = "2026-12-17";
+// Đợt 17/12 ở trên (từng là hằng `REVERIFIED_1217`) nay đã được `REVERIFIED_1221` thay.
+/**
+ * Rà lại 21/12/2026 bằng browser, cùng cách làm: 13 thẻ American Express® (Hilton® ×4 còn "Offer
+ * ends 1/13/2027"), 2 Capital One® (Venture X và Venture 75,000 / $4,000 USD, không nhãn
+ * limited-time), Citi Strata Premier® (response offerPricingPositioning: 60,000 / $4,000 USD / 3
+ * tháng / $95 USD), Bilt Palladium (50,000 + Gold + $300 USD Bilt Cash / $4,000 USD / 90 ngày),
+ * Atmos™ ×3 trang Alaska® (80,000 + Global Companion Award 25,000 / $4,000 USD; 70,000 + Companion
+ * Fare / $2,500 USD; 90,000 / $6,000 USD), nhãn "LIMITED-TIME OFFER" (Aeroplan®) còn; Sapphire
+ * Reserve® for Business đổi nhãn "OUR BEST OFFER RETURNS" → "OFFER ENDING SOON" (vẫn 150,000 gạch →
+ * 200,000 / $30,000 USD / 6 tháng, không ngày) nên chỉ sửa câu trong `editorsTake`; các thẻ Chase®
+ * khác (gồm World of Hyatt®) khớp qua `audit:us-offers`. Không con số nào đổi.
+ */
+const REVERIFIED_1221 = "2026-12-21";
 // 18/12/2026, job "Canh welcome offer thẻ Mỹ" đỏ: World of Hyatt® hết offer "OFFER ENDING SOON" 4 Free
 // Night Awards (chi $5,000 USD). Trang Chase® đọc bằng browser 19/12: "Earn up to 60,000 Bonus Points"
 // — 30,000 sau khi chi $3,000 USD trong 3 tháng, cộng tới 30,000 từ 2 điểm/$1 ở nhóm chi 1x trong 6
 // tháng đầu trên tối đa $15,000 USD; không nhãn limited-time → tắt elevated, bỏ `offerEndUnannounced`.
-const HYATT_CHECKED_1219 = "2026-12-19";
+// (Mốc đó từng là hằng `HYATT_CHECKED_1219`; nay đã được `REVERIFIED_1221` thay.)
 
 const AMEX_FTF_27: CanadianAnswer = {
   short: "Có — 2.7%",
@@ -532,7 +544,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_PERSONAL_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
     lastUpdated: VERIFIED,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -570,7 +582,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
     lastUpdated: VERIFIED,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -612,7 +624,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CAPITAL_ONE_REFERRAL,
     sourceUrl: "https://www.capitalone.com/credit-cards/venture-x/",
     lastUpdated: VERIFIED,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -653,7 +665,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
     lastUpdated: VERIFIED,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -695,7 +707,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.bilt.com/card",
     lastUpdated: "2026-10-16",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -736,7 +748,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
     lastUpdated: VERIFIED,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -777,7 +789,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_BUSINESS_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
     lastUpdated: VERIFIED,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -821,7 +833,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_PERSONAL_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
     lastUpdated: VERIFIED_2,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -859,7 +871,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.americanexpress.com/us/credit-cards/card/platinum/",
     lastUpdated: VERIFIED_2,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -903,7 +915,7 @@ const US_CARD_DATA: UsCardData[] = [
     sourceUrl: "https://www.capitalone.com/credit-cards/venture/",
     reviewSlug: "capital-one-venture-review",
     lastUpdated: "2026-12-08",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -944,7 +956,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
     lastUpdated: "2026-10-31",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -988,7 +1000,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
     lastUpdated: "2026-11-13",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1028,7 +1040,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
     lastUpdated: "2026-12-19",
-    verifiedOn: HYATT_CHECKED_1219,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1067,7 +1079,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
     lastUpdated: VERIFIED_2,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1107,7 +1119,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_BUSINESS_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/business-credit-cards/ink/unlimited",
     lastUpdated: VERIFIED_2,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1148,7 +1160,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_BUSINESS_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/business-credit-cards/ink/cash",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1168,7 +1180,7 @@ const US_CARD_DATA: UsCardData[] = [
     headline:
       "Bản doanh nghiệp của Sapphire Reserve®: 200,000 điểm Ultimate Rewards® khi mở thẻ, đổi lại mức chi tiêu lớn nhất trong các thẻ Chase® ở đây.",
     editorsTake:
-      "200,000 điểm là con số rất lớn, nhưng phải chi $30,000 USD trong 6 tháng. Chỉ hợp lý nếu doanh nghiệp bạn có các khoản chi ở Mỹ. Chase® ghi \"Our best offer returns\" và gạch mức thường 150,000 điểm, nhưng không công bố ngày kết thúc.",
+      "200,000 điểm là con số rất lớn, nhưng phải chi $30,000 USD trong 6 tháng. Chỉ hợp lý nếu doanh nghiệp bạn có các khoản chi ở Mỹ. Chase® ghi \"Offer ending soon\" và gạch mức thường 150,000 điểm, nhưng không công bố ngày kết thúc.",
     keyBenefits: [
       "8x điểm khi đặt qua Chase® Travel",
       "Credit du lịch và credit dịch vụ doanh nghiệp hằng năm",
@@ -1187,8 +1199,8 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: CHASE_BUSINESS_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
-    lastUpdated: VERIFIED_4,
-    verifiedOn: REVERIFIED_1217,
+    lastUpdated: REVERIFIED_1221,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1229,7 +1241,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_BUSINESS_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/business-credit-cards/ink/premier",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1389,7 +1401,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1427,7 +1439,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1467,7 +1479,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
     lastUpdated: "2026-11-15",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1508,7 +1520,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_IHG_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select",
     lastUpdated: "2026-11-19",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1548,7 +1560,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_IHG_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
     lastUpdated: "2026-11-19",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1587,7 +1599,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_IHG_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
     lastUpdated: "2026-11-19",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1627,7 +1639,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl: CHASE_IHG_REFERRAL,
     sourceUrl: "https://creditcards.chase.com/business-credit-cards/IHG/business",
     lastUpdated: "2026-11-19",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1666,7 +1678,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl:
       "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1703,7 +1715,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl:
       "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1740,7 +1752,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl:
       "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-green-card-amex/",
     lastUpdated: "2026-11-15",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1777,7 +1789,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl:
       "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
     lastUpdated: "2026-10-16",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1816,7 +1828,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
     lastUpdated: VERIFIED_4,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1855,7 +1867,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
     lastUpdated: VERIFIED_4,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1894,7 +1906,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl:
       "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/",
     lastUpdated: REVERIFIED_11,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1933,7 +1945,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -1972,7 +1984,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
     lastUpdated: VERIFIED_3,
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -2011,7 +2023,7 @@ const US_CARD_DATA: UsCardData[] = [
     applyUrl:
       "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
     lastUpdated: "2026-11-15",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -2049,7 +2061,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-summit",
     lastUpdated: "2026-11-19",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -2088,7 +2100,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-ascent",
     lastUpdated: "2026-11-19",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
   {
@@ -2127,7 +2139,7 @@ const US_CARD_DATA: UsCardData[] = [
     },
     applyUrl: "https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-small-business",
     lastUpdated: "2026-11-19",
-    verifiedOn: REVERIFIED_1217,
+    verifiedOn: REVERIFIED_1221,
     needsVerification: false,
   },
 ];
