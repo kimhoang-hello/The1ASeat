@@ -1,7 +1,13 @@
 {
   "source": "https://www.dailydrop.com/transfer-partners-cheat-sheet#current-offers",
-  "checkedOn": "2026-12-15",
+  "checkedOn": "2026-12-21",
   "bonuses": [
+    {
+      "from": "American Express Membership Rewards",
+      "to": "Hilton Honors",
+      "bonusPercent": 30,
+      "expiresOn": "2026-12-31"
+    },
     {
       "from": "Rove Miles",
       "to": "Copa Airlines ConnectMiles",
@@ -19,24 +25,6 @@
       "to": "Virgin Atlantic Flying Club",
       "bonusPercent": 40,
       "expiresOn": "2026-12-30"
-    },
-    {
-      "from": "American Express Membership Rewards",
-      "to": "Avianca lifemiles",
-      "bonusPercent": 10,
-      "expiresOn": "2026-12-16"
-    },
-    {
-      "from": "Capital One miles",
-      "to": "Qatar Privilege Club",
-      "bonusPercent": 15,
-      "expiresOn": "2026-12-14"
-    },
-    {
-      "from": "American Express Membership Rewards",
-      "to": "Marriott Bonvoy",
-      "bonusPercent": 35,
-      "expiresOn": "2026-12-10"
     }
   ]
 }
