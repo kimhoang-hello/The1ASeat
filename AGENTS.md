@@ -5936,6 +5936,14 @@ vài chục KB chiếm CPU nhiều giây. `npm audit` báo 0 (lần thứ bảy 
 `@tailwindcss/typography`; 7.1.8 bỏ dependency `cssesc`. Phơi nhiễm thật: không — chỉ chạy lúc build trên CSS của repo.
 Commit `bebe838`. Codex sạch: CSS sinh ra giống hệt từng byte so với bản trước.
 
+## Vá `axios` 1.21.1 → 1.22.0 (21/12/2026)
+
+hPanel (quét 20/12 23:00) báo CVE-2026-144332 / GHSA-7fv8-vcrp-2rqm (Low, CWE-436): `allowAbsoluteUrls: false` bị vượt trong
+trình duyệt khi `baseURL` chỉ gồm dấu `/` và url mở đầu bằng `\` hoặc tab. `npm audit` báo 0 (lần thứ sáu hPanel thấy trước).
+Bắc cầu `contentful` → `axios` (range `^1.15.0`) nên chỉ cần `npm update axios`; bản mới bỏ luôn dependency `proxy-from-env`.
+Phơi nhiễm thật: không — axios chỉ chạy phía server trong SDK Contentful, baseURL là origin đầy đủ, không đặt
+`allowAbsoluteUrls`. Commit `4ed1c8a`.
+
 ## Kiểm toàn diện định kỳ 05/12/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, `npm test` (744: 721 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (247
