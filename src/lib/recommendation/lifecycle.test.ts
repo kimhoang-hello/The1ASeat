@@ -44,6 +44,30 @@ function close<T extends { effectiveTo: string | null }>(row: T, on: string): T 
   return { ...row, effectiveTo: row.effectiveTo !== null && row.effectiveTo < on ? row.effectiveTo : on };
 }
 
+type OfferRows = Pick<RecommendationDataset, "offers" | "offerComponents">;
+
+/**
+ * Seed như thể thẻ này không có offer nào mở SAU ngày `on`. Seed sống theo
+ * offer thật nên thẻ đầu tiên có thể mang offer mở sau ngày cố định của test
+ * (Amex® Green 15,000 mở 22/12/2026), và với một thẻ ngừng nhận đơn ngày `on`
+ * thì offer đó chưa từng có.
+ */
+function offersOpenedBy(productId: string, on: string): OfferRows {
+  const never = new Set<string>(
+    BASE.offers.filter((o) => o.productId === productId && o.effectiveFrom > on).map((o) => o.id),
+  );
+  return {
+    offers: BASE.offers.filter((o) => !never.has(o.id)),
+    offerComponents: BASE.offerComponents.filter((c) => !never.has(c.offerId)),
+  };
+}
+
+/** Thẻ ngừng nhận đơn ngày `on`: offer đang chạy đóng theo đúng ngày đó. */
+function offersWhenClosed(productId: string, on: string): OfferRows {
+  const rows = offersOpenedBy(productId, on);
+  return { ...rows, offers: rows.offers.map((o) => (o.productId === productId ? close(o, on) : o)) };
+}
+
 test("bộ dữ liệu nền không lỗi", () => {
   assert.deepEqual(errorsIn(BASE), []);
 });
@@ -240,7 +264,7 @@ test("7. thẻ ngừng phát hành: offer phải đóng, nhưng tỷ lệ và qu
 
   const properly = {
     ...offersStillOpen,
-    offers: BASE.offers.map((o) => (o.productId === victim.id ? close(o, "2026-12-31") : o)),
+    ...offersWhenClosed(victim.id, "2026-12-31"),
   };
   assert.deepEqual(errorsIn(properly, LATER), []);
 
@@ -315,7 +339,7 @@ test("8b. thẻ có bản kế nhiệm: chuỗi lần được, vòng lặp bị
       ...BASE.productFees,
       { ...BASE.productFees[0], id: "fee_successor" as ProductFee["id"], productId: successor.id },
     ],
-    offers: BASE.offers.map((o) => (o.productId === old.id ? close(o, "2026-12-31") : o)),
+    ...offersWhenClosed(old.id, "2026-12-31"),
   };
   assert.deepEqual(errorsIn(next, LATER), []);
 
@@ -404,6 +428,7 @@ test("10. dựng lại toàn bộ thế giới như nó ở một ngày trong qu
     (p) => p.id !== feeRow.productId && p.id !== offerRow.productId,
   )!;
 
+  const withoutVictim = offersWhenClosed(victim.id, "2026-12-31");
   const next: RecommendationDataset = {
     ...BASE,
     productAvailability: BASE.productAvailability.map((a) =>
@@ -419,14 +444,9 @@ test("10. dựng lại toàn bộ thế giới như nó ở một ngày trong qu
         verifiedAt: "2027-01-01",
       },
     ],
+    offerComponents: withoutVictim.offerComponents,
     offers: [
-      ...BASE.offers.map((o) =>
-        o.id === offerRow.id
-          ? close(o, "2026-12-31")
-          : o.productId === victim.id
-            ? close(o, "2026-12-31")
-            : o,
-      ),
+      ...withoutVictim.offers.map((o) => (o.id === offerRow.id ? close(o, "2026-12-31") : o)),
       {
         ...offerRow,
         id: `${offerRow.id}_v2` as Offer["id"],
@@ -1187,9 +1207,7 @@ test("thẻ NGỪNG RỒI MỞ LẠI: hai quãng, cả hai còn nguyên", () => 
       ...BASE.productAvailability.filter((a) => a.id !== first.id),
     ],
     // Ngừng nhận đơn thì offer phải đóng theo — nhưng chỉ trong quãng đóng.
-    offers: BASE.offers.map((o) =>
-      o.productId === product.id ? close(o, "2026-11-30") : o,
-    ),
+    ...offersWhenClosed(product.id, "2026-11-30"),
   };
   assert.deepEqual(errorsIn(relaunched, "2026-12-15"), [], "trong quãng đóng phải hợp lệ");
 
@@ -1219,6 +1237,9 @@ test("offer không được kéo dài xuyên qua quãng thẻ ngừng nhận đ�
   const window = BASE.productAvailability.find((a) => a.productId === product.id)!;
   const gapped = {
     ...BASE,
+    // Bỏ offer mở TRONG quãng đóng: nó cũng làm validator đỏ, nên che mất ca
+    // đang kiểm là offer mở trước rồi chạy xuyên qua (Codex 22/12/2026).
+    ...offersOpenedBy(product.id, "2026-11-30"),
     productAvailability: [
       { ...window, effectiveTo: "2026-11-30" },
       {
@@ -1238,9 +1259,7 @@ test("offer không được kéo dài xuyên qua quãng thẻ ngừng nhận đ�
   // Đóng offer đúng lúc thẻ đóng thì hợp lệ.
   const fixed = {
     ...gapped,
-    offers: BASE.offers.map((o) =>
-      o.productId === product.id ? close(o, "2026-11-30") : o,
-    ),
+    ...offersWhenClosed(product.id, "2026-11-30"),
   };
   assert.deepEqual(errorsIn(fixed, "2027-06-01"), []);
 });

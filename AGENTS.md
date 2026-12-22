@@ -6508,3 +6508,45 @@ $25. Quét ngày trong HTML build (cách mục 19/12): chỉ ra ca đã biết, 
 khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết.
 
 **Chờ tác giả:** như mục 18/12 và 20/12.
+
+## Kiểm toàn diện 22/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A, đặc biệt là các offers của cả Canada và Mỹ") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 12 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248 trang). Job
+GitHub: chỉ `sync-videos` 21/12 đỏ (HTTP 000, loại đã biết), các lượt sau xanh. Offer đọc trên trang ngân hàng: 38 thẻ Canada, 38 thẻ
+Mỹ (20 bằng browser, 18 Chase® qua `audit:us-offers`), 29 tài khoản. 20 thẻ Mỹ rà ở MỘT phiên (browser pane), Atmos™ bằng Chrome thật.
+
+**Đã sửa:**
+- **Amex® Green Canada elevated lần bốn: 15,000/$1,250** ("SPECIAL OFFER"; hai phiên độc lập, trang công khai lẫn đường Apply, đọc lại
+  ngay trước khi ghi). Contentful lấy lại nguyên văn 5 trường offer từ snapshot 09/11; seed mở bản 22/12, đóng bản 11/11 ngày 21/12.
+- **CIBC® Aeroplan® Visa Infinite Privilege*:** gói năm đầu $3,200 → $3,300 (`editorsTakeVi` + `En`), theo trang CIBC®.
+- **Amex® Business Platinum:** credit Dell $200 và Indeed $300 hết 31/12/2026 (chú thích 4 và 6 trên trang benefits) mà copy không ghi
+  hạn — thêm hạn vào quyền lợi và editor's take. Headline vẫn "tới $620 business credit" vì trang Amex® còn quảng cáo số đó.
+- **Phòng chờ hai thẻ Platinum Canada từ 01/01/2027:** Plaza Premium và Priority Pass™ mỗi loại 6 lượt/năm dương lịch, không giới hạn
+  khi thẻ chi đủ $20,000 trong năm đó hoặc năm trước; phòng chờ khác vẫn không giới hạn. `keyBenefitsVi` hai thẻ + dòng hẹn ngày
+  `platinumLounge` trong `product-benefits.ts`. `engine.snapshot.json`: chỉ mã băm đổi.
+- **Marriott Bonvoy Boundless® (Mỹ):** "Credit hãng bay tới $100 USD tới 30/06/2027" thiếu điều kiện — hai đợt $50 USD, mỗi đợt chi $250
+  USD, và thẻ mới phải nộp đơn chậm nhất 31/12/2026. `verifiedOn` 38 thẻ Mỹ → 22/12.
+- `lifecycle.test.ts`: test "thẻ ngừng nhận đơn" đóng offer của thẻ đầu tiên ở ngày cố định, gãy khi thẻ đó có offer mở SAU ngày ấy
+  (Green 22/12). Nay `offersOpenedBy`/`offersWhenClosed` bỏ offer chưa từng có trong giả định. Test xuyên quãng cũng phải bỏ offer mở
+  TRONG quãng đóng, nếu không nó che ca đang kiểm (Codex chứng minh bằng mutation).
+
+**Offer Amex® Canada chia theo phiên (hoà → giữ site, luật ở mục 11/11):** pane thấy nhóm nâng — Gold 90,000, Business Platinum 150,000,
+Aeroplan® Business Reserve 120,000, Business Gold 90,000; Chrome thật thấy đúng số site (60,000 / 120,000 / 90,000 / 70,000). Đường Apply
+của bốn thẻ này CHƯA kiểm. Marriott Bonvoy® cá nhân 100,000 ở cả hai phiên; giữ 70,000 vì nút Apply là link giới thiệu (tác giả chốt 09/10).
+
+**Codex báo, mình KHÔNG vá:** ba thẻ IHG® ghi mức tích điểm của 2027 trong khi Chase® còn trả mức cũ tới 31/12 (thẻ mở hôm nay gần như
+không dùng tới, và câu hiện tại không hứa dư) · rebate Scotiabank® Preferred/Ultimate về $75/$100 sau 22/12 và 25/12 (`check-bank-rebates`
+tự sửa hai lượt mỗi ngày) · Boundless thiếu ngày bắt đầu 04/06/2026 (đã qua) · `dataset.test.ts` còn hai test cắt ở 31/12/2026, sẽ đỏ khi
+Green có offer mở từ 2027 — sửa theo cách của `offersOpenedBy` lúc đó.
+
+**Việc của 01/01/2027 (thêm vào danh sách cũ):** Business Platinum — xem Amex® có gia hạn Dell/Indeed không; không thì bỏ $620 ở
+`headlineVi`, `editorsTakeVi`, `keyBenefitsVi`. Boundless — bỏ credit hãng bay nếu Chase® không gia hạn hạn nộp đơn.
+
+**Việc của 12/01/2027 (thêm vào mục 18/12):** Amex® Aeroplan® Reserve cá nhân còn đổi phòng chờ (trang
+`/en-ca/campaigns/credit-cards/aeroplan-reserve/product-changes/`): Maple Leaf Lounge® toàn cầu; Priority Pass™ 2 lượt miễn phí/năm, chi
+$25,000 trong năm dương lịch thêm 4 lượt năm đó và 4 lượt năm sau; Aspire Amex 8 lượt/năm; thẻ phụ $199 → $249; bản No Fee đổi tên
+Companion Card, $0 → $25. "Thông tin nhanh" đang ghi "Bắc Mỹ" và "Priority Pass™ (mỗi lượt vào trả phí)". Business Reserve có trang
+riêng (`aeroplan-business-reserve-card/product-changes/`), chưa đọc.
+
+**Chờ tác giả:** như mục 18/12, 20/12 và 21/12. Trang trợ giúp Wealthsimple® (cập nhật 17/12) nói chi ngoại tệ vẫn được đủ 5% trong 35
+ngày boost, còn copy trên site nói từ 11/12 chi ngoại tệ không có cashback.

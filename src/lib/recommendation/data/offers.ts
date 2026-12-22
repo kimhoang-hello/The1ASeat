@@ -150,6 +150,22 @@ function statementPeriods(n: number): { windowDays: number; windowText: string }
 const OFFER_SEEDS: OfferSeed[] = [
   {
     slug: "amex-green",
+    name: "15,000 điểm Membership Rewards®",
+    headline: 15000,
+    currency: "amex-mr",
+    // Offer nâng quay lại lần bốn: thấy 22/12/2026 ở HAI phiên độc lập (browser
+    // pane + Chrome thật), trang công khai amex.ca lẫn đúng đường Apply của site
+    // (Finly → CJ → amex.ca ?CPID=), đều "SPECIAL OFFER" 15,000/$1,250. Ngày
+    // mình thấy — Amex® không ghi ngày bắt đầu lẫn kết thúc. Bản đang mở đứng
+    // TRƯỚC các bản đã đóng: test vòng đời lấy offer đầu tiên làm "offer hiện
+    // hành" của thẻ đầu tiên.
+    startDate: "2026-12-22",
+    verifiedAt: "2026-12-22",
+    recordedAt: "2026-12-22",
+    components: [{ type: "spend_threshold", points: 15000, spend: 1250, windowDays: 90 }],
+  },
+  {
+    slug: "amex-green",
     name: "10,000 điểm Membership Rewards®",
     headline: 10000,
     currency: "amex-mr",
@@ -157,11 +173,12 @@ const OFFER_SEEDS: OfferSeed[] = [
     // khai amex.ca ở bốn phiên trình duyệt độc lập và đúng đường Apply của site
     // (Finly → CJ → amex.ca ?CPID=) ở hai trình duyệt đều 10,000/$1,000; sáng
     // cùng ngày một phiên còn thấy 15,000. Ngày mình thấy — Amex® không ghi ngày
-    // bắt đầu. Bản đang mở đứng TRƯỚC các bản đã đóng: test vòng đời lấy offer
-    // đầu tiên làm "offer hiện hành" của thẻ đầu tiên.
+    // bắt đầu.
     startDate: "2026-11-11",
     verifiedAt: "2026-11-11",
     recordedAt: "2026-11-11",
+    // 22/12/2026 offer nâng 15,000 quay lại (xem bản trên); Amex® không công bố ngày.
+    recordedTo: "2026-12-21",
     components: [{ type: "spend_threshold", points: 10000, spend: 1000, windowDays: 90 }],
   },
   {

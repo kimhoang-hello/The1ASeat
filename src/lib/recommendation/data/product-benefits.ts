@@ -108,6 +108,23 @@ const bonvoyChange = (
 });
 
 /**
+ * Amex® báo trên amex.ca (đọc 22/12/2026): từ 01/01/2027 chủ thẻ Platinum và
+ * Business Platinum có 6 lượt Plaza Premium và 6 lượt Priority Pass™ mỗi năm
+ * dương lịch, không giới hạn khi thẻ chi đủ $20,000 trong năm đó hoặc năm trước;
+ * các phòng chờ khác của Global Lounge Collection™ vẫn không giới hạn.
+ */
+const PLATINUM_LOUNGE_CHANGE = "2027-01-01";
+const BEFORE_PLATINUM_LOUNGE_CHANGE = "2026-12-31";
+const PLATINUM_LOUNGE_CHANGE_KNOWN = "2026-12-22";
+const platinumLounge = (url: string): SeedOpts => ({
+  text: "Global Lounge Collection™, hơn 1,400 phòng chờ; Plaza Premium và Priority Pass™ mỗi loại 6 lượt/năm, không giới hạn khi chi $20,000/năm",
+  source: url,
+  from: PLATINUM_LOUNGE_CHANGE,
+  verifiedAt: PLATINUM_LOUNGE_CHANGE_KNOWN,
+  recordedAt: PLATINUM_LOUNGE_CHANGE_KNOWN,
+});
+
+/**
  * Wealthsimple® đổi luật miễn phí thẻ từ 28/04/2026 (trang trợ giúp, đọc
  * 04/12/2026): hạng Premium/Generation của HỘ GIA ĐÌNH không còn tự miễn phí;
  * phải CÁ NHÂN có từ $100,000 tài sản ở Wealthsimple®, hoặc nhận từ $4,000
@@ -572,7 +589,8 @@ const BY_PRODUCT: Record<string, BenefitSeed[]> = {
   ],
 
   "amex-platinum": [
-    ["airport-lounge-passes", null, { text: "Global Lounge Collection™, hơn 1,400 phòng chờ" }],
+    ["airport-lounge-passes", null, { text: "Global Lounge Collection™, hơn 1,400 phòng chờ", to: BEFORE_PLATINUM_LOUNGE_CHANGE }],
+    ["airport-lounge-passes", null, platinumLounge(SRC.amexPlatinum)],
     ["travel-credit", 200],
     ["nexus-credit", 100, { text: "Mỗi 4 năm" }],
     ["hotel-status", null, { text: "Hilton Honors™ Gold và Marriott Bonvoy™ Gold" }],
@@ -583,7 +601,8 @@ const BY_PRODUCT: Record<string, BenefitSeed[]> = {
   ],
 
   "amex-business-platinum": [
-    ["airport-lounge-passes", null, { text: "Global Lounge Collection™, hơn 1,400 phòng chờ" }],
+    ["airport-lounge-passes", null, { text: "Global Lounge Collection™, hơn 1,400 phòng chờ", to: BEFORE_PLATINUM_LOUNGE_CHANGE }],
+    ["airport-lounge-passes", null, platinumLounge(SRC.amexBizPlatinum)],
     ["travel-credit", 200],
     ["nexus-credit", 100, { text: "Mỗi 4 năm" }],
     ["hotel-status", null, { text: "Marriott Bonvoy® Gold Elite khi chi $30,000 hoặc ở 10 đêm", provider: "Marriott Bonvoy®", minimumAnnualSpend: 30000 }],
