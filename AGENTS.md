@@ -6548,5 +6548,9 @@ $25,000 trong năm dương lịch thêm 4 lượt năm đó và 4 lượt năm s
 Companion Card, $0 → $25. Business Reserve (trang `aeroplan-business-reserve-card/product-changes/`) đổi y như vậy về phí và phòng chờ,
 chỉ khác tên thẻ phụ $25 là Expense Card. "Thông tin nhanh" của cả hai đang ghi "Bắc Mỹ" và "Priority Pass™ (mỗi lượt vào trả phí)".
 
-**Chờ tác giả:** như mục 18/12, 20/12 và 21/12. Trang trợ giúp Wealthsimple® (cập nhật 17/12) nói chi ngoại tệ vẫn được đủ 5% trong 35
-ngày boost, còn copy trên site nói từ 11/12 chi ngoại tệ không có cashback.
+**Tác giả chốt 22/12:** Marriott Bonvoy® cá nhân GIỮ 70,000 (đừng hỏi lại khi trang công khai vẫn 100,000). Hai thẻ Wealthsimple® sửa
+theo trang trợ giúp "555 Cash Back Welcome Offer" (cập nhật 17/12): trong 35 ngày boost, chi ngoại tệ vẫn được đủ 5% trên $10,000 đầu;
+mức 2% thường thì từ 11/12 (Québec 25/01/2027) không còn cho ngoại tệ. Sửa `editorsTakeVi` + 2 dòng `keyBenefitsVi` mỗi thẻ. Engine
+và `best-cards.ts` giữ nguyên: hai nơi đó nói về tỷ lệ thường, còn offer 5% chỉ theo lời mời.
+
+**Chờ tác giả:** như mục 18/12, 20/12 và 21/12.
