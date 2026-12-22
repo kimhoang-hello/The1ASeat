@@ -6511,7 +6511,7 @@ khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài 
 
 ## Kiểm toàn diện 22/12/2026 (lượt tay, tác giả: "Kiểm tra toàn diện Ghế 1A, đặc biệt là các offers của cả Canada và Mỹ") — đừng đề xuất lại
 
-Gate: lint, tsc, build, 12 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248 trang). Job
+Gate: lint, tsc, build, 10 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248 trang). Job
 GitHub: chỉ `sync-videos` 21/12 đỏ (HTTP 000, loại đã biết), các lượt sau xanh. Offer đọc trên trang ngân hàng: 38 thẻ Canada, 38 thẻ
 Mỹ (20 bằng browser, 18 Chase® qua `audit:us-offers`), 29 tài khoản. 20 thẻ Mỹ rà ở MỘT phiên (browser pane), Atmos™ bằng Chrome thật.
 
@@ -6545,8 +6545,8 @@ Green có offer mở từ 2027 — sửa theo cách của `offersOpenedBy` lúc 
 **Việc của 12/01/2027 (thêm vào mục 18/12):** Amex® Aeroplan® Reserve cá nhân còn đổi phòng chờ (trang
 `/en-ca/campaigns/credit-cards/aeroplan-reserve/product-changes/`): Maple Leaf Lounge® toàn cầu; Priority Pass™ 2 lượt miễn phí/năm, chi
 $25,000 trong năm dương lịch thêm 4 lượt năm đó và 4 lượt năm sau; Aspire Amex 8 lượt/năm; thẻ phụ $199 → $249; bản No Fee đổi tên
-Companion Card, $0 → $25. "Thông tin nhanh" đang ghi "Bắc Mỹ" và "Priority Pass™ (mỗi lượt vào trả phí)". Business Reserve có trang
-riêng (`aeroplan-business-reserve-card/product-changes/`), chưa đọc.
+Companion Card, $0 → $25. Business Reserve (trang `aeroplan-business-reserve-card/product-changes/`) đổi y như vậy về phí và phòng chờ,
+chỉ khác tên thẻ phụ $25 là Expense Card. "Thông tin nhanh" của cả hai đang ghi "Bắc Mỹ" và "Priority Pass™ (mỗi lượt vào trả phí)".
 
 **Chờ tác giả:** như mục 18/12, 20/12 và 21/12. Trang trợ giúp Wealthsimple® (cập nhật 17/12) nói chi ngoại tệ vẫn được đủ 5% trong 35
 ngày boost, còn copy trên site nói từ 11/12 chi ngoại tệ không có cashback.
