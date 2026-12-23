@@ -246,7 +246,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     // nằm trong file này chứ không phải Contentful, nên job check-rebates theo
     // lịch (chỉ đọc creditCardOffer) không thấy và không sửa hộ — phải tự đối
     // chiếu <title> của trang đích mỗi lần đụng vào danh sách này.
-    rebate: "$125",
+    rebate: "$75",
   },
   {
     slug: "scotiabank-ultimate-package",
