@@ -6554,3 +6554,9 @@ mức 2% thường thì từ 11/12 (Québec 25/01/2027) không còn cho ngoại 
 và `best-cards.ts` giữ nguyên: hai nơi đó nói về tỷ lệ thường, còn offer 5% chỉ theo lời mời.
 
 **Chờ tác giả:** như mục 18/12, 20/12 và 21/12.
+
+## Rebate Scotiabank® Gold Amex® $150 → $200 (23/12/2026)
+
+FinlyWealth nâng rebate tới hết 31/12/2026 (Affiliate API `amount 200`; trang /rebates/ ghi "Promotional Finly rebate expires on December 31,
+2026"). `job:check-rebates` chạy tay đã ghi `rebateVi` + HOT TIP trên Contentful; seed `offers.ts` đóng bản $150 ngày 22/12, mở bản $200 từ
+23/12. **Việc của 01/01/2027:** boost hết thì job tự hạ Contentful, seed phải mở bản mới theo số API lúc đó như mục 01/12.

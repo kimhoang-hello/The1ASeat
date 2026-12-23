@@ -622,12 +622,33 @@ const OFFER_SEEDS: OfferSeed[] = [
     name: "Đến 65,000 điểm Scene+™",
     headline: 65000,
     currency: "scene-plus",
+    // Rebate FinlyWealth nâng $150 → $200 tới 31/12/2026 (Affiliate API
+    // `amount 200`; trang /rebates/ ghi "Promotional Finly rebate expires on
+    // December 31, 2026", đọc 23/12/2026). Bản ghi mới như bản dưới, offer giữ
+    // nguyên.
+    startDate: "2026-11-02",
+    recordedFrom: "2026-12-23",
+    recordedAt: "2026-12-23",
+    verifiedAt: "2026-12-23",
+    endDate: "2027-01-03",
+    rebate: 200,
+    components: [
+      { type: "spend_threshold", points: 40000, spend: 2000, windowDays: 90, windowText: "trong 3 tháng đầu" },
+      { type: "spend_threshold", points: 25000, spend: 7500, windowDays: 365 },
+    ],
+  },
+  {
+    slug: "scotiabank-gold-amex",
+    name: "Đến 65,000 điểm Scene+™",
+    headline: 65000,
+    currency: "scene-plus",
     // Rebate FinlyWealth hạ $200 → $150 khi boost hết 30/11 (job check-rebates
     // ghi Contentful 01/12/2026 04:28 giờ Toronto; Affiliate API xác nhận cùng
     // sáng: `amount 150`, không còn boost). Bản ghi mới như bản dưới, offer giữ
     // nguyên.
     startDate: "2026-11-02",
     recordedFrom: "2026-12-01",
+    recordedTo: "2026-12-22",
     recordedAt: "2026-12-01",
     verifiedAt: "2026-12-01",
     endDate: "2027-01-03",
