@@ -6564,3 +6564,25 @@ FinlyWealth nâng rebate tới hết 31/12/2026 (Affiliate API `amount 200`; tra
 **Cùng ngày, ba tài khoản ngân hàng** (tác giả: "Sửa hết luôn đi"): Scotiabank® Preferred Package $75 → $150, Ultimate Package $150 → $175
 (theo Affiliate API). BMO® Performance Chequing gỡ rebate $50 vì Finly đã kết thúc ("This Finly rebate has ended … BMO's own offer still
 stands") và API không còn liệt kê, khiến `check-bank-rebates` đỏ 23/12 00:45Z; giữ link apply, thêm vào `KEPT_UNLISTED_LINKS`.
+
+## Kiểm toàn diện định kỳ 23/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 11 audit, `npm test` (755: 732 pass, 23 skip MySQL), `test:reco` (532: 509 pass), `npm audit` = 0,
+`audit:links` production (248 trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12),
+smoke test 10 URL + `www` 308 + 5 header bảo mật + CSP. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). Job
+GitHub: chỉ `check-bank-rebates` 23/12 00:45Z đỏ (BMO® Performance Chequing rời Affiliate API), đã chữa ở `962c578`. Quét ngày đã qua
+trong HTML build (cách mục 19/12): chỉ ra ca đã biết. **Không sửa code hay nội dung.** Codex 2 vòng.
+
+**Codex báo, mình KHÔNG vá:**
+- *`sync-videos` 409 khi `sys.id` `post-<slug>` bị entry đã đổi slug chiếm*: đã ghi ở mục 20/10. CDA 23/12: 17 entry `post-*` có id
+  lệch slug, nên ca này cần một video mới trùng đúng slug GỐC của một trong 17 bài đó. Codex vòng 2 nói thêm: job đỏ cho tới khi video
+  rời feed 15 mục rồi xanh lại mà video chưa có bài. Vẫn để người xử lý khi thấy job đỏ kèm "create entry failed … VersionMismatch".
+- *Phòng chờ Platinum từ 01/01: "không giới hạn khi chi $20,000/năm" thiếu vế "hoặc năm trước"*: câu rút gọn nằm GIỐNG NHAU ở seed
+  `platinumLounge` và `keyBenefitsVi` hai thẻ trên Contentful. Mình vá seed rồi hoàn lại (Codex vòng 2: BẢN VÁ HỎNG, hai khối trên cùng
+  trang nói khác nhau). Câu hiện tại nói thiếu chứ không hứa dư; muốn sửa thì sửa CẢ BA chỗ cùng lúc (chờ tác giả).
+
+**Đã kiểm, KHÔNG phải lỗi:** RBC® Day to Day vẫn "Offer Ends December 8, 2026"; National Bank® newcomer "promotion ended"; Scotiabank®
+Preferred offer tới 04/03/2027, bảng lãi HISA "Effective December 16, 2026"; EQ Bank™ 3.00% với direct deposit. Không tài khoản nào có
+`bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết; không thẻ Canada nào có `expiresAt` trong 7 ngày.
+
+**Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.
