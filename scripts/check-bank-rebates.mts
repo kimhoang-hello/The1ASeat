@@ -134,7 +134,7 @@ if (errors.length) {
 if (kept.length) {
   console.log(
     `Nhắc (không phải lỗi): ${kept.length} tài khoản giữ link mà FinlyWealth API không liệt kê,` +
-      ` theo lựa chọn của tác giả (29/10/2026): ${kept.join(", ")}\n`,
+      ` theo lựa chọn của tác giả: ${kept.join(", ")}\n`,
   );
 }
 

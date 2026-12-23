@@ -299,6 +299,9 @@ export type PageLookup =
 const KEPT_UNLISTED_LINKS: ReadonlyMap<string, string> = new Map([
   ["scotiabank-scene-plus-visa-students", "/rebates/credit-cards/scotia-scene-plus-visa-students"],
   ["scotiabank-momentumplus-savings", "/banking/savings-accounts/scotiabank-momentum-plus-savings-account"],
+  // Tác giả chốt 23/12/2026: gỡ rebate $50, giữ link. Trang Finly ghi "This Finly
+  // rebate has ended … BMO's own offer still stands".
+  ["bmo-performance-chequing", "/rebates/bank-accounts/bmo-performance-chequing-account"],
   // `koho-essential` từng nằm ở đây; gỡ 14/12/2026 khi tài khoản đổi sang KOHO
   // Core, link `/rebates/bank-accounts/koho-core-plan` mà API có liệt kê.
 ]);

@@ -6560,3 +6560,7 @@ và `best-cards.ts` giữ nguyên: hai nơi đó nói về tỷ lệ thường, 
 FinlyWealth nâng rebate tới hết 31/12/2026 (Affiliate API `amount 200`; trang /rebates/ ghi "Promotional Finly rebate expires on December 31,
 2026"). `job:check-rebates` chạy tay đã ghi `rebateVi` + HOT TIP trên Contentful; seed `offers.ts` đóng bản $150 ngày 22/12, mở bản $200 từ
 23/12. **Việc của 01/01/2027:** boost hết thì job tự hạ Contentful, seed phải mở bản mới theo số API lúc đó như mục 01/12.
+
+**Cùng ngày, ba tài khoản ngân hàng** (tác giả: "Sửa hết luôn đi"): Scotiabank® Preferred Package $75 → $150, Ultimate Package $150 → $175
+(theo Affiliate API). BMO® Performance Chequing gỡ rebate $50 vì Finly đã kết thúc ("This Finly rebate has ended … BMO's own offer still
+stands") và API không còn liệt kê, khiến `check-bank-rebates` đỏ 23/12 00:45Z; giữ link apply, thêm vào `KEPT_UNLISTED_LINKS`.
