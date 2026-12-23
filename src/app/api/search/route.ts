@@ -157,8 +157,10 @@ const PAGES: SearchItem[] = [
     title: nav("refundableHotelTrick"),
     href: RHT_PATH,
     kind: "page",
+    // Phải có "american express": `ALIASES` trong `lib/search.ts` đổi chữ "amex"
+    // người đọc gõ thành hai từ này trước khi so, nên riêng "amex" không khớp gì.
     keywords:
-      "rht cash out đổi điểm ra tiền travel credit hoàn huỷ khách sạn aventura scene+ td rewards amex product switch pending posted",
+      "rht cash out đổi điểm ra tiền travel credit hoàn huỷ khách sạn aventura scene+ td rewards amex american express product switch pending posted",
   },
   {
     // Công cụ thứ năm của site. Bốn cái kia đều nằm trong ô tìm kiếm, nên

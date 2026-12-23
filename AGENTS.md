@@ -6586,3 +6586,36 @@ Preferred offer tới 04/03/2027, bảng lãi HISA "Effective December 16, 2026"
 `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết; không thẻ Canada nào có `expiresAt` trong 7 ngày.
 
 **Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.
+
+## Kiểm toàn diện 23/12/2026 (lượt tay chiều, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 11 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` trên bản build cục bộ (248
+trang, không trang mồ côi), smoke test 12 URL + `www` 308 + 5 header bảo mật + CSP. Job GitHub sau lượt sáng xanh hết. 60 trang mẫu ×
+390/1280px bằng trình duyệt headless trên bản cục bộ: không lỗi console, không tràn ngang, không ảnh hỏng. Codex 3 vòng.
+
+**Đã sửa (cả hai Codex bắt, đã tái hiện):**
+- *Gõ "rht amex", "cash out amex" không ra trang Refundable Hotel Trick*: `ALIASES` (`lib/search.ts`) đổi "amex" trong câu tìm thành
+  "american" + "express", nên chữ "amex" trần trong `keywords` không bao giờ khớp. Thêm "american express", GIỮ cả "amex" (tìm theo chuỗi
+  con). Đây là mục duy nhất trong 245 mục của chỉ mục có "amex" trần. Viết `keywords` mới thì ghi "american express".
+- *Tải chỉ mục tìm kiếm hỏng: màn hình báo lỗi, screen reader vẫn nghe "Đang tải"*: `summary` nay đọc `error` khi `failed`. `toggle()`
+  xoá `failed` để mở lại ô là báo "Đang tải" chứ không báo lỗi cũ (trước đây màn hình cũng báo lỗi cũ).
+
+**Codex báo, mình KHÔNG vá:**
+- *Đóng rồi mở lại ô trong 400 ms, vùng `aria-live` còn chữ cũ*: là độ trễ có chủ ý của `announced`, có từ trước với cả "N kết quả".
+- *`parseNumber("15000 điểm 2500 điểm")` ghép hai số*: đã chốt giữ ở mục 07/10.
+- *Gửi lại form bản tin bằng email cũ → thêm một thư chào mừng*: trần theo email 2 lần/giờ đã giới hạn; muốn phân biệt người cũ phải dựa
+  vào phản hồi Kit v3 mà chưa ai kiểm được dạng dữ liệu nếu không POST thật.
+- *Form Liên hệ quá 5,000 ký tự chỉ báo lỗi chung*: chữ người gõ còn nguyên và câu lỗi đã chỉ sang info@ghe1a.com. Đừng dùng
+  `maxLength`: nó cắt cụt đoạn dán trong im lặng.
+
+**Offer đọc tại trang ngân hàng chiều 23/12, khớp site:** 5 thẻ CIBC®, 5 thẻ TD®, Capital One® Quicksilver® WE, RBC® Avion® VI, United® Neo™,
+Scotiabank® Gold; Amex® Canada ở hai phiên (pane + Chrome thật): Green 15,000/$1,250 "SPECIAL OFFER" ở cả hai, Business Platinum 120,000,
+Aeroplan® Business Reserve 90,000. Gold vẫn chia phiên (pane 90,000, Chrome 60,000) → hoà, giữ 60,000. Đường Apply chưa kiểm lại. Tài
+khoản: Tangerine® 0.40% + 4.50%, Simplii™ 5.00% + $350 tới 31/01/2027, EQ Bank™ 3.00%, KOHO 2 / 2.5 / 3.5%, Neo™ 2.50–3.25%, Wealthsimple® 2.75 / 3%.
+Banner "New to Wealthsimple? Earn 5% interest for 5 weeks" trên trang Savings vẫn THEO LỜI MỜI (điều khoản: lời mời 29/09–19/10/2026).
+Chưa mở lại trong lượt này: 20 thẻ Mỹ chỉ đọc được bằng browser (rà 22/12, task T5 chạy 24/12).
+
+**`reco:walk` ngày 23/12:** 300 hồ sơ, mọi bất biến xanh; Amex® Green thắng 129/300, bằng lượt 11/11 khi Green cũng đang nâng (60 hồ sơ
+trước/sau offer 22/12: 19 → 27). Lượt 300 hồ sơ mất 7 phút 30; đo nhanh thì chạy song song vài lượt `--n 60 --as-of <ngày>`.
+
+**Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.

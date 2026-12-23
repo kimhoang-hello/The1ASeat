@@ -114,7 +114,7 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
    */
   const [announced, setAnnounced] = useState("");
   const summary = !items
-    ? tSearch("loading")
+    ? tSearch(failed ? "error" : "loading")
     : !query.trim()
       ? ""
       : tSearch("resultCount", { count: String(results.length) });
@@ -170,6 +170,9 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
   }, [open, hasResults]);
 
   function toggle() {
+    // Mở lại ô là một lượt tải MỚI: giữ `failed` của lượt trước thì trong lúc
+    // chờ, cả màn hình lẫn screen reader vẫn báo lỗi cũ.
+    setFailed(false);
     setOpen((wasOpen) => {
       if (!wasOpen) onOpen?.();
       return !wasOpen;
