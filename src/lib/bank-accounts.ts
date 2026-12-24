@@ -409,7 +409,6 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     url: "https://www.bmo.com/en-ca/main/personal/bank-accounts/newcomers-banking/",
     affiliateUrl:
       "https://www.finlywealth.com/r/pYQhcEuX?url=%2Frebates%2Fbank-accounts%2Fbmo-newstart-performance&utm_source=ghe-1a",
-    rebate: "$50",
   },
   {
     slug: "bmo-premium-chequing",
@@ -489,7 +488,6 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     url: "https://www.bmo.com/main/personal/bank-accounts/student-banking/",
     affiliateUrl:
       "https://www.finlywealth.com/r/pYQhcEuX?url=%2Frebates%2Fbank-accounts%2Fbmo-student-chequing-account&utm_source=ghe-1a",
-    rebate: "$50",
   },
 
   // ------------------------------------------------------- Wealthsimple
