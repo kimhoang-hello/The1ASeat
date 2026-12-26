@@ -6619,3 +6619,10 @@ Chưa mở lại trong lượt này: 20 thẻ Mỹ chỉ đọc được bằng 
 trước/sau offer 22/12: 19 → 27). Lượt 300 hồ sơ mất 7 phút 30; đo nhanh thì chạy song song vài lượt `--n 60 --as-of <ngày>`.
 
 **Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.
+
+## CIBC® Aeroplan® Visa Infinite Privilege*: khách Maple Leaf Lounge® tới hết 30/12/2026 (26/12/2026)
+
+Tác giả chốt ("Đổi luôn đi"): `keyBenefitsVi` + `editorsTakeVi` (và hai trường `En` ẩn) đổi "đến hết 31/12/2026" → "đến hết 30/12/2026".
+cibc.com đọc lại 26/12 vẫn ghi "bring 1 guest with you **before** December 31, 2026", tức không gồm ngày 31; nay khớp mốc trong
+`product-benefits.ts`. Mục này ĐÓNG việc "CIBC® Privilege* before December 31" trong các danh sách "Chờ tác giả" từ 06/12. Còn lại: từ 31/12
+hai câu đó nói về một khuyến mãi đã qua (khách phải trả phí), và 12/01/2027 viết lại theo điều khoản mới (mỗi chủ thẻ kèm 1 khách miễn phí).
