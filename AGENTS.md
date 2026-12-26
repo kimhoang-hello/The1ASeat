@@ -6626,3 +6626,37 @@ Tác giả chốt ("Đổi luôn đi"): `keyBenefitsVi` + `editorsTakeVi` (và h
 cibc.com đọc lại 26/12 vẫn ghi "bring 1 guest with you **before** December 31, 2026", tức không gồm ngày 31; nay khớp mốc trong
 `product-benefits.ts`. Mục này ĐÓNG việc "CIBC® Privilege* before December 31" trong các danh sách "Chờ tác giả" từ 06/12. Còn lại: từ 31/12
 hai câu đó nói về một khuyến mãi đã qua (khách phải trả phí), và 12/01/2027 viết lại theo điều khoản mới (mỗi chủ thẻ kèm 1 khách miễn phí).
+
+## Kiểm toàn diện định kỳ 26/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build (263 trang), 11 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248
+trang, không trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 12 URL + `www` 308 + 5
+header bảo mật + CSP. `audit:health` không có mục "Nhắc" (38 thẻ, 0 transfer bonus, 83 bài). Codex 3 vòng.
+
+**Job GitHub đỏ — cả ba là `sync-videos`, cả ba thoáng qua:** 24/12 07:28Z YouTube feed 503; 24/12 19:32Z HTTP 000 (loại đã biết); 26/12
+07:19Z HTTP 403 "Checking your browser" của Hostinger (loại mục 10/10). Các lượt sau xanh.
+
+**Đã sửa:**
+- *`api/revalidate`: CMA về sát hạn 25 giây thì Kit nhận timeout 0 ms.* `fetch` abort trước khi request rời máy → `"notify_failed"` (giữ
+  chỗ, 200) → lượt giao lại `already_broadcast` → bài Deals mất bản tin dù Kit chưa nhận gì. Nay trước `claimBroadcast`: đã có chỗ thì
+  `already_broadcast`; còn dưới `KIT_MIN_MS` (2 giây) thì `"budget_exhausted"`, đi nhánh 502 (`retrySafe`) như `"fetch_failed"`.
+  Codex vòng 2 bắt bản đầu kiểm ngân sách TRƯỚC khi kiểm chỗ (đã thêm `hasBroadcastClaim`). Codex vòng 3 vẫn chấm BẢN VÁ HỎNG vì một
+  đường gửi trùng: hai lượt CÙNG một lần publish đầu chạy chồng nhau, lượt chậm 502 khi lượt nhanh chưa giành chỗ, rồi tiến trình restart
+  trước lượt retry. **Mình giữ bản vá, có lý do:** Contentful chỉ giao lại SAU khi nhận phản hồi 5xx, nên một lần publish không sinh hai
+  lượt chồng nhau (trừ khi có hai webhook cùng trỏ vào route, hoặc ai bấm redeliver tay đúng lúc đó); và `"fetch_failed"` đã chấp nhận
+  đúng lớp rủi ro này từ trước. Đổi lại là chữa một ca mất bản tin có thật. Còn lại: tiến trình khựng SAU khi giành chỗ thì `budgeted`
+  vẫn có thể về 0 — ca không chắc chắn, giữ chỗ như cũ.
+- *`scripts/check-rebates.mts`: lượt trước đã publish thẻ, lượt cuối ném (CMA 503, hay 401) → log mất danh sách đã ghi.* Nay
+  `logEarlierWrites()` in các thẻ đã ghi trước khi ném. Codex: ĐÚNG. Giới hạn đã biết: `runCheckRebates` ném SAU khi publish ngay trong
+  lượt đang chạy thì thay đổi của lượt đó chưa tới `remember()`.
+
+**Mô phỏng 27/12 → 15/01 (Codex):** không lỗi mới do ngày hay múi giờ. Gold Amex® + Passport™ vào nhánh hết hạn từ 00:00 04/01 Toronto,
+Hilton Canada từ 00:00 12/01, phí Reserve trong engine $599 → $799 đúng 12/01. Ba commit 23–24/12 không hồi quy.
+
+**Rà tay, khớp site:** RBC® Day to Day vẫn "Offer Ends December 8, 2026"; National Bank® newcomer "promotion ended"; bảng lãi Scotiabank®
+"Effective December 16, 2026", Money Master "Effective February 13, 2026"; EQ Bank™ 1.50% / 3.00% với direct deposit; TD® First Class "up to
+160,000". Amex® Green chia phiên: pane 10,000/$1,000, Chrome thật 15,000/$1,250 "SPECIAL OFFER" → hoà, giữ 15,000 (luật 11/11). Không tài
+khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết; thẻ Canada gần hết hạn nhất là Gold Amex® +
+Passport™ 03/01/2027 (link `/rebates/`, job tự viết lại được); Hilton 11/01 link không qua `/rebates/` — còn 16 ngày.
+
+**Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.

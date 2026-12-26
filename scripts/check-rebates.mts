@@ -107,6 +107,14 @@ function remember(changes: Change[]): void {
   }
 }
 
+function logEarlierWrites(): void {
+  if (!writes.size) return;
+  console.error(`\nTrước khi hỏng, các lượt trước ĐÃ GHI ${writes.size} thẻ vào Contentful:`);
+  for (const change of writes.values()) {
+    console.error(`  ·  ${change.slug}: ${change.from ?? "(trống)"} → ${change.to}`);
+  }
+}
+
 for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
   if (attempt > 1) {
     console.log(`\nLượt ${attempt}/${ATTEMPTS} sau ${DELAY_MS / 1000}s...`);
@@ -122,12 +130,19 @@ for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
   } catch (err) {
     // Lượt cuối thì để lỗi thoát ra: đỏ kèm nguyên stack đọc ra được nhiều hơn
     // là một câu tóm tắt tự chế.
-    if (attempt === ATTEMPTS) throw err;
+    //
+    // Nhưng in những gì lượt TRƯỚC đã ghi rồi mới ném: lượt 1 publish xong thẻ
+    // A, lượt 2–3 CMA 503 thì log chỉ còn stack lỗi đọc, và lần ghi thật vào
+    // Contentful không dòng nào nói ra (Codex 26/12/2026). Cùng lý do với
+    // `writes` bên dưới.
+    if (attempt === ATTEMPTS || !isTransient(err)) {
+      logEarlierWrites();
+      throw err;
+    }
 
     // Cùng phép phân loại với lỗi theo từng thẻ. Chỗ này hay ném nhất là
     // `listEntries` trả 401 vì token management sai hoặc chưa Authorize cho
     // org — gọi thêm mười lượt cũng vậy, và đỏ NGAY mới là tín hiệu đúng.
-    if (!isTransient(err)) throw err;
 
     console.error(`Lượt ${attempt} hỏng giữa chừng: ${err instanceof Error ? err.message : err}`);
     continue;

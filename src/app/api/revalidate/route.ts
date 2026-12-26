@@ -45,6 +45,12 @@ const WEBHOOK_BUDGET_MS = 25_000;
 const PURGE_ATTEMPT_MS = 4_000;
 const CMA_MS = 5_000;
 const KIT_MS = 8_000;
+/**
+ * Phần ngân sách tối thiểu còn lại để đáng gọi Kit. Ít hơn thì lượt gọi gần như
+ * chắc bị cắt trước khi tới Kit — xem `"budget_exhausted"` trong
+ * `maybeNotifyNewPost`.
+ */
+const KIT_MIN_MS = 2_000;
 
 /**
  * Trần byte của body webhook. Đo 26/09/2026: entry lớn nhất đang phục vụ (một
@@ -233,6 +239,7 @@ export async function POST(request: NextRequest) {
     newPostNotified === "payload_timeout" ||
     newPostNotified === "payload_too_large" ||
     newPostNotified === "fetch_failed" ||
+    newPostNotified === "budget_exhausted" ||
     newPostNotified === "not-configured";
   const status = retrySafe ? 502 : 200;
   return NextResponse.json({ revalidated: true, hostingerCachePurged, newPostNotified }, { status });
@@ -524,6 +531,20 @@ async function maybeNotifyNewPost(payload: unknown, deadline: number): Promise<b
     ctaHref: hasBody ? `${SITE_URL}/blog` : `${SITE_URL}/blog/${encodeURIComponent(slug)}`,
     ctaLabel: hasBody ? "Đọc các bài viết khác tại Ghế 1A →" : "Đọc bài trên Ghế 1A →",
   });
+
+  // Ngân sách gần cạn thì DỪNG trước khi giành chỗ. Lượt đọc CMA về sát hạn
+  // làm `budgeted` trao cho Kit 0 ms: `fetch` abort trước khi request rời máy,
+  // rơi vào `"notify_failed"` (giữ chỗ, 200), lượt giao lại chỉ thấy
+  // `already_broadcast` — bài mất bản tin dù Kit chưa nhận gì (Codex
+  // 26/12/2026). Tới đây chưa giành chỗ, chưa gọi Kit, nên xin gọi lại (502)
+  // an toàn y như `"fetch_failed"`.
+  //
+  // Kiểm chỗ đã giành TRƯỚC: một lượt khác (chồng nhau, hoặc lượt trước) đã gửi
+  // mà nhánh này vẫn xin gọi lại thì một lần restart giữa hai lượt xoá
+  // `broadcastClaims`, `publishedCounter` vẫn là 1, và bản tin đi lần hai
+  // (Codex vòng bác bản vá 26/12/2026).
+  if (hasBroadcastClaim(entryId)) return "already_broadcast";
+  if (deadline - Date.now() < KIT_MIN_MS) return "budget_exhausted";
 
   // Giành chỗ ngay trước lời gọi, sau khi mọi kiểm tra đã qua — giành sớm hơn
   // thì một payload bị loại vì lý do khác cũng chiếm mất chỗ của bài thật.
