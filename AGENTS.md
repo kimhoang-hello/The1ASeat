@@ -2332,7 +2332,7 @@ Lượt `sync-videos` đỏ 24/09 03:06 UTC lại là **YouTube 404 cho feed Ato
   RBC® VI 08–21/11 chỉ 15 / 23 từ phiên Facebook).
 - **Property GA4 báo cáo theo giờ VANCOUVER (GMT−7/−8)** — Admin → Property details, kiểm 06/12.
   Mọi `date`/`dateHour` GA4 và cửa sổ tuần là ngày Pacific (cùng múi GSC). Log job trong file này
-  ghi giờ Toronto → trừ 3 giờ trước khi so với `dateHour`. Mục 27/09 nói "múi giờ property" mà không
+  ghi giờ Toronto → quy bằng `TZ=America/Vancouver date` (mùa hè chênh 3 giờ, từ tháng 11/2026 chênh **2 giờ** vì BC giữ UTC−7 — đính chính 27/12) trước khi so với `dateHour`. Mục 27/09 nói "múi giờ property" mà không
   ghi giá trị; vòng 1 ngày 06/12 mình đã chốt sai một phép đếm vì chưa biết múi giờ.
 - **Mốc đổi rebate/offer: dùng giờ trong log job ở `AGENTS.md`, không dùng ngày snapshot của
   `offer-history.json`** (snapshot trễ ~1 ngày); click ở ngày chuyển mức thì đọc `dateHour`. Đó là
@@ -2401,6 +2401,28 @@ Lượt `sync-videos` đỏ 24/09 03:06 UTC lại là **YouTube 404 cho feed Ato
   gộp — chưa tách thứ hạng khỏi cơ cấu. Theo dõi tuần sau trước khi kết luận.
 - **Đọc bằng JS, thêm:** output `javascript_tool` nay bị cắt ở 1,000 ký tự; chuỗi chứa ` / ` (nguồn/medium) hoặc
   dạng `a=b` có thể bị chặn "Cookie/query string data" — thay ký tự trước khi in.
+
+## Đo đạc GA4 (27/12/2026) — đừng đề xuất lại
+
+- **Toronto → Vancouver từ tháng 11/2026 chênh 2 giờ, không 3** (Toronto EST UTC−5, Vancouver giữ UTC−7). 27/12 mình
+  quy commit `52b7518` (03:47 Toronto) thành 00:47 thay vì 01:47 Vancouver; Codex bắt. Mục 06/12 đã sửa tại chỗ.
+- **Click một thẻ tăng ngay sau khi rebate lên KHÔNG chứng minh rebate kéo click.** Scotiabank® Gold: hai đợt $200
+  (22–30/11, từ 23/12) trùng click nhảy (2.44 và 3.25/ngày, so 0.41–0.64), nhưng $200 suốt 06/09–31/10 (bonus 50,000)
+  chỉ 0.44/ngày, và 02–07/11 (bonus 65,000 vừa lên, rebate $150) cũng 1.67. Mỗi đợt dồn vào một ngày (23/11 9 / 22;
+  23/12 9 / 13). Trước khi nối click với một thay đổi offer, đọc TOÀN BỘ lịch sử `data/offer-history.json` của thẻ
+  (snapshot trễ ~1 ngày; giờ ghi lấy ở log job trong file này) và click thẻ đó ở mọi giai đoạn cùng mức.
+  Sau vòng 1, mình còn tự thêm kết luận "click nhảy khi offer ĐỔI, không khi ở MỨC $200" — cũng quá tay (bonus hai
+  giai đoạn khác nhau); Codex vòng 2 bác.
+- **Kỳ nền trước 13/09 có điểm gãy đo đạc:** `Product` từ 06/09, đếm đôi `CardSpotlight` trước 13/09 (phình tổng
+  `apply_clicked`, không phình tử số theo thẻ), `75663fa` 04/10 đổi cách trang chủ chọn thẻ. Đừng so tỷ trọng thẻ
+  qua mốc này như một chuỗi liền.
+- **Payload `apply_clicked` không mang mức rebate**, `/` có `revalidate = 60` và `OffersSection` xáo thẻ elevated phía
+  server — "click sau giờ ghi" chỉ là quan hệ thời gian; không biết người bấm thấy số nào hay Gold hiện bao nhiêu lần.
+- **Lượt task GA4 có mở `/` thì lượt đọc tuần SAU phải nhắc** (20/12 07:20 Vancouver nằm trong cửa sổ 20–26/12).
+- **Đọc GA4 bằng URL, thêm (đều chạy):** `r=top-events` + `dataFilters` `eventName=apply_clicked` + `Slot01=<slug>`
+  không `seldim` → một dòng tổng click / user của thẻ cho một khoảng bất kỳ (nhanh để dựng chuỗi theo giai đoạn).
+  `r=top-events` + `dataFilters` `session_start` + `sessionSourceMedium=google / organic` + `seldim ["eventName","city"]`
+  → Google theo thành phố cùng cửa sổ.
 
 ## Luật welcome bonus theo cửa sổ thời gian (21/09/2026) — đừng đề xuất lại
 
