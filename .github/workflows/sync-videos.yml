@@ -1,8 +1,10 @@
 name: Sync new YouTube videos to Contentful
 
-# Calls the deployed site's /api/sync-videos endpoint, which checks
-# @HoangLeCA's YouTube RSS feed for videos not yet posted as a blogPost
+# Checks @HoangLeCA's YouTube RSS feed for videos not yet posted as a blogPost
 # entry and creates + publishes one automatically for each new video.
+#
+# Chạy thẳng trong runner từ 26/12/2026, không gọi ghe1a.com nữa — lý do ở đầu
+# scripts/run-job.mts.
 on:
   schedule:
     # Bốn lượt/ngày như cũ, nhưng lệch khỏi 00:00 UTC. Lượt "0 0" (GitHub
@@ -16,7 +18,7 @@ on:
     # thì chẳng mấy chốc không ai còn đọc nó nữa. Phút 17 để khỏi rơi vào đỉnh
     # đầu giờ của hàng đợi cron. Xem AGENTS.md, mục 25/09/2026.
     # KẾT QUẢ 26/09/2026: lượt 01:17 (nổ 06:10 UTC) vẫn 404 — giả thuyết
-    # khung giờ sai. Route nay thử feed playlist Uploads khi feed kênh 404;
+    # khung giờ sai. Job nay thử feed playlist Uploads khi feed kênh 404;
     # đọc `feedSource` trong log để biết đường nào đã phục vụ.
     - cron: "17 1,7,13,19 * * *"
   workflow_dispatch: {}
@@ -29,15 +31,23 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # Token Contentful là secret của environment `contentful-write` (chỉ cho
+    # branch `main`) — cùng chỗ và cùng lý do với check-rebates.yml.
+    environment: contentful-write
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - name: Gọi sync-videos
-        # Toàn bộ phần curl, thử lại và ghi log nằm trong action dùng
-        # chung — ba workflow này trước đây chép lại cùng một khối, và
-        # khối đó còn mang nguyên cùng một comment nói về FinlyWealth kể
-        # cả ở job không đụng gì tới FinlyWealth.
-        uses: ./.github/actions/call-site-endpoint
+      - uses: actions/setup-node@v4
         with:
-          path: /api/sync-videos
-          secret: ${{ secrets.SYNC_VIDEOS_SECRET }}
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Đăng video mới lên Contentful
+        env:
+          CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+          CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
+          CONTENTFUL_MANAGEMENT_TOKEN: ${{ secrets.CONTENTFUL_MANAGEMENT_TOKEN }}
+        run: npm run job:sync-videos

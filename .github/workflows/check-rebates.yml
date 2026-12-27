@@ -10,10 +10,8 @@ name: Check FinlyWealth rebate amounts
 # nào), trong khi site vẫn trả 200 trong 0.4 giây khi gọi từ máy nhà. Hai ngày
 # liền mỗi ngày mất một trong hai lượt.
 #
-# `offer-history` cũng chạy trong runner từ 09/11/2026. Hai job còn lại
-# (`expire-offers`, `sync-videos`) vẫn đi qua ghe1a.com và vẫn dính đúng rủi ro
-# đó — chưa chuyển vì chúng cần những thứ khác nữa từ server, không chỉ token
-# Contentful.
+# `offer-history` cũng chạy trong runner từ 09/11/2026, `expire-offers` và
+# `sync-videos` từ 26/12/2026: không job nào còn gọi vào ghe1a.com.
 on:
   schedule:
     # Hai lượt mỗi ngày, cách nhau 12 tiếng. Một lượt là không đủ: 04/09/2026

@@ -26,6 +26,8 @@
     "reco:debug": "tsx scripts/reco-debug.mts",
     "reco:walk": "tsx scripts/reco-walk.mts",
     "job:check-rebates": "tsx scripts/check-rebates.mts",
+    "job:expire-offers": "tsx scripts/expire-offers.mts",
+    "job:sync-videos": "tsx scripts/sync-videos.mts",
     "captions": "bash scripts/burned-captions.sh",
     "captions:all": "bash scripts/collect-captions.sh"
   },

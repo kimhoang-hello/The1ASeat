@@ -1,8 +1,10 @@
 name: Unpublish expired credit card offers & transfer bonuses
 
-# Calls the deployed site's /api/expire-offers endpoint, which unpublishes
-# (never deletes) creditCardOffer/transferBonus entries whose expiresAt date
-# has passed, so they can just be republished later if the offer comes back.
+# Hạ thẻ đã hết elevated offer về copy offer thường, và unpublish (không xoá)
+# transfer bonus đã hết hạn. Chi tiết ở đầu src/lib/expire-offers.ts.
+#
+# Chạy thẳng trong runner từ 26/12/2026, không gọi ghe1a.com nữa — lý do ở đầu
+# scripts/run-job.mts.
 on:
   schedule:
     # Hai lượt mỗi ngày, cùng nhịp với check-rebates. Một lượt là không đủ:
@@ -31,15 +33,23 @@ permissions:
 jobs:
   expire:
     runs-on: ubuntu-latest
+    # Token Contentful là secret của environment `contentful-write` (chỉ cho
+    # branch `main`) — cùng chỗ và cùng lý do với check-rebates.yml.
+    environment: contentful-write
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - name: Gọi expire-offers
-        # Toàn bộ phần curl, thử lại và ghi log nằm trong action dùng
-        # chung — ba workflow này trước đây chép lại cùng một khối, và
-        # khối đó còn mang nguyên cùng một comment nói về FinlyWealth kể
-        # cả ở job không đụng gì tới FinlyWealth.
-        uses: ./.github/actions/call-site-endpoint
+      - uses: actions/setup-node@v4
         with:
-          path: /api/expire-offers
-          secret: ${{ secrets.EXPIRE_OFFERS_SECRET }}
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Hạ offer và transfer bonus đã hết hạn
+        env:
+          CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+          CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
+          CONTENTFUL_MANAGEMENT_TOKEN: ${{ secrets.CONTENTFUL_MANAGEMENT_TOKEN }}
+        run: npm run job:expire-offers
