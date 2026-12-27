@@ -241,16 +241,26 @@ const FEEDER = CARRIERS.AC;
 /** A connection: who flies Canada→hub, and who flies hub→destination. Both
  *  halves are checked against the carriers' real networks before the option
  *  is offered. */
-type HubRoute = { hub: string; inbound: string; onward: string };
+type HubRoute = {
+  hub: string;
+  inbound: string;
+  onward: string;
+  /** Điểm đến mà hãng có bay, nhưng không bay TỪ hub này. */
+  except?: string[];
+};
 
 /** Star Alliance, for Aeroplan. EVA flies Taipei end to end; ANA covers Tokyo
  *  from Vancouver; Air China covers Beijing, and Air Canada reaches Shanghai.
+ *  Tokyo là hai sân bay, đừng gộp. Lịch 25/10/2026–27/03/2027 trên ana.co.jp (đọc
+ *  26/12/2026): ANA từ Vancouver chỉ tới Haneda (Narita chỉ bay 05/06–31/08/2026),
+ *  còn Hà Nội thì ANA chỉ bay từ Narita, Bắc Kinh thì chỉ từ Haneda. Tới Narita quanh năm là Air Canada.
+ *  EVA bay Haneda từ sân bay Tùng Sơn, không phải Đào Viên (evaair.com, 26/12/2026).
  *  Không còn hub Seoul: chặng nối Seoul – Việt Nam là của Asiana, hãng đã rời
  *  Star Alliance ngày 16/12/2026 (xem ghi chú ở CARRIERS). */
 const STAR_ROUTES: HubRoute[] = [
-  { hub: "TPE", inbound: "BR", onward: "BR" },
-  { hub: "NRT", inbound: "NH", onward: "NH" },
-  { hub: "HND", inbound: "NH", onward: "NH" },
+  { hub: "TPE", inbound: "BR", onward: "BR", except: ["HND"] },
+  { hub: "NRT", inbound: "AC", onward: "NH", except: ["PEK"] },
+  { hub: "HND", inbound: "NH", onward: "NH", except: ["HAN"] },
   { hub: "PEK", inbound: "CA", onward: "CA" },
   { hub: "PVG", inbound: "AC", onward: "CA" },
 ];
@@ -283,6 +293,14 @@ function greatCircleMiles(a: Airport, b: Airport): number {
     Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
   return Math.round(2 * R * Math.asin(Math.min(1, Math.sqrt(h))));
 }
+
+/** Ngắn hơn mức này là đổi sân bay trong cùng thành phố, không phải chuyến bay.
+ *  Haneda – Narita là 38 dặm. Đừng nâng lên 100: Ottawa – Montréal, chặng nối
+ *  thật của Air Canada, chỉ hơn 90 dặm. */
+export const MIN_FLIGHT_MILES = 60;
+
+/** Độ dài một chặng theo mã sân bay, để `audit:awards` kiểm từng chặng. */
+export const legMiles = (from: string, to: string) => greatCircleMiles(AIRPORTS[from], AIRPORTS[to]);
 
 type Rates = Partial<Record<Cabin, number>>;
 type DistanceBand = {
@@ -785,6 +803,11 @@ function routingOptions(origin: Airport, destination: Airport, p: Policy): Routi
     const nonstopToHub = hub.code === destination.code;
     if (!nonstopToHub && !onward.network.includes(hub.code)) continue;
     if (!nonstopToHub && !onward.network.includes(destination.code)) continue;
+    if (route.except?.includes(destination.code)) continue;
+    // `network` chỉ nói hãng CÓ bay tới sân bay đó, không nói hai sân bay nối
+    // với nhau. Haneda và Narita đều nằm trong mạng ANA, nên trước 26/12/2026
+    // trang in "YVR → HND → NRT" kèm giá, trong khi không hãng nào bay chặng ấy.
+    if (!nonstopToHub && greatCircleMiles(hub, destination) < MIN_FLIGHT_MILES) continue;
 
     const head = reachCarrier(origin, inbound, hub);
     if (!head) continue;

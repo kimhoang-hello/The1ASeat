@@ -73,7 +73,7 @@ const PAGES: SearchItem[] = [
     title: nav("creditCards"),
     href: "/credit-cards",
     kind: "page",
-    keywords: "credit card mở thẻ apply thẻ",
+    keywords: "credit card mở thẻ apply thẻ canada",
   },
   // Trang tổng VÀ cả bốn mục, không phải chỉ trang tổng. Cùng lỗ hổng đã vá
   // cho tài khoản ngân hàng và các trang chặng: gõ đúng tên một mục ("thẻ
@@ -85,7 +85,7 @@ const PAGES: SearchItem[] = [
           title: nav("cardRecommender"),
           href: RECOMMENDER_PATH,
           kind: "page" as const,
-          keywords: "gợi ý nên mở thẻ nào thẻ nào hợp tư vấn chọn thẻ recommend",
+          keywords: "gợi ý nên mở thẻ tín dụng nào thẻ nào hợp tư vấn chọn thẻ recommend",
         },
       ]
     : []),
@@ -93,7 +93,7 @@ const PAGES: SearchItem[] = [
     title: nav("bestCards"),
     href: BEST_CARDS_BASE,
     kind: "page",
-    keywords: "tốt nhất nên chọn thẻ nào gợi ý đề xuất best card",
+    keywords: "tốt nhất nên chọn thẻ tín dụng nào gợi ý đề xuất best card",
   },
   ...BEST_CARDS_CATEGORIES.map((category) => ({
     title: category.titleVi,
@@ -108,13 +108,13 @@ const PAGES: SearchItem[] = [
           title: nav("bankAccounts"),
           href: "/bank-accounts",
           kind: "page" as const,
-          keywords: "tài khoản chequing savings tiết kiệm chi tiêu bank account",
+          keywords: "tài khoản ngân hàng nào tốt nhất chequing savings tiết kiệm chi tiêu bank account",
         },
         {
           title: bankCompare("navLabel"),
           href: BANK_COMPARE_PATH,
           kind: "page" as const,
-          keywords: "so sánh đối chiếu cạnh nhau compare tài khoản nào tốt hơn",
+          keywords: "so sánh đối chiếu cạnh nhau compare tài khoản ngân hàng nào tốt hơn",
         },
       ]
     : []),
@@ -123,7 +123,7 @@ const PAGES: SearchItem[] = [
     title: nav("awardCharts"),
     href: "/award-flight-finder",
     kind: "page",
-    keywords: "tìm chuyến bay đổi điểm vé thưởng bao nhiêu miles award chart",
+    keywords: "tìm chuyến bay đặt vé bằng điểm đổi điểm vé thưởng bao nhiêu miles award chart",
   },
   ...(VIETNAM_ROUTES_PUBLISHED
     ? [
@@ -168,7 +168,7 @@ const PAGES: SearchItem[] = [
     title: offers("compare"),
     href: COMPARE_PATH,
     kind: "page",
-    keywords: "so sánh đối chiếu cạnh nhau compare vs thẻ nào tốt hơn",
+    keywords: "so sánh đối chiếu cạnh nhau compare vs thẻ tín dụng nào tốt hơn",
   },
   { title: nav("about"), href: "/about", kind: "page", keywords: "về chúng tôi tác giả" },
   {
@@ -249,7 +249,7 @@ const US_CARD_ITEMS: SearchItem[] = US_CARDS_PUBLISHED
         title: nav("usCards"),
         href: US_CARDS_BASE,
         kind: "page" as const,
-        keywords: "thẻ mỹ us credit card itin credit history hoa kỳ",
+        keywords: "thẻ tín dụng mỹ us credit card itin credit history hoa kỳ",
       },
       ...getUsCreditCards().map((card) => ({
         title: card.name,

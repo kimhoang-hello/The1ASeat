@@ -6660,3 +6660,43 @@ khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài 
 Passport™ 03/01/2027 (link `/rebates/`, job tự viết lại được); Hilton 11/01 link không qua `/rebates/` — còn 16 ngày.
 
 **Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.
+
+## Kiểm toàn diện 26/12/2026 (lượt tay tối, tác giả: "Kiểm tra toàn diện Ghế 1A") — đừng đề xuất lại
+
+Gate: lint, tsc, build, 11 audit, `npm test` (755: 732 pass, 23 skip MySQL), `test:reco` (532: 509 pass), `npm audit` = 0, `audit:links` trên
+bản build cục bộ (248 trang), smoke test 13 URL + `www` 308 + 5 header bảo mật. hPanel: production chạy đúng `86645ea`. Codex 4 vòng, rà góc khác
+lượt sáng (form, trang công cụ, tìm kiếm, đổi năm).
+
+**Đã sửa — Award Flight Finder gộp hai sân bay Tokyo làm một:**
+- *Chặng Haneda ↔ Narita bị tính như chuyến bay* (120 dòng, vd. `YVR → HND → NRT` trên ANA®). Nay bỏ mọi chặng nối dưới `MIN_FLIGHT_MILES` (60 dặm;
+  Ottawa – Montréal thật là 94), và `audit:awards` kiểm từng chặng chứ không chỉ tổng dặm.
+- *ANA® từ Vancouver chỉ tới Haneda.* Lịch 25/10/2026–27/03/2027 trên ana.co.jp: NH115/116 hằng ngày; Vancouver – Narita (NH135/136) chỉ bay
+  05/06–31/08/2026. Hà Nội thì ANA® chỉ bay từ Narita (NH897/898), Bắc Kinh thì chỉ từ Haneda (NH961/963). Nên `STAR_ROUTES` nay là Air Canada® → Narita → ANA® (AC3/4 bay cả mùa đông)
+  trừ Bắc Kinh, và ANA® → Haneda → ANA® trừ Hà Nội (`except` trong `HubRoute`). EVA Air® bay Haneda từ Tùng Sơn, không từ Đào Viên (evaair.com), nên bỏ
+  Đài Bắc → Haneda. Giá Aeroplan® tới NRT vì thế đổi: từ Vancouver 32,500 → 50,000 phổ thông, 55,000 → 85,000 thương gia;
+  tới HND giữ nguyên. Không tổ hợp nào mất hết lựa chọn. Câu chữ hai trang Vancouver – Hà Nội và Calgary – Hà Nội sửa theo.
+- `network` chỉ nói hãng CÓ tới sân bay đó, không nói tới TỪ hub nào: hub hay điểm đến ở thành phố có hai sân bay thì kiểm từng cặp. **Chưa kiểm:** các cặp
+  của Air China®, Cathay®, Qatar Airways®, JAL® tới HND/NRT. Air Canada® Toronto – Narita: Codex đọc trang Pearson thấy AC9 ngày 26/12, mình chưa tự đọc.
+- Codex vòng 4 còn bắt: câu "đường qua Tokyo" ở trang Vancouver – Sài Gòn chỉ đúng khi bay ANA® cả hai chặng (đã sửa câu). "thẻ tín dụng ngân hàng nào" ra trang
+  Ngân hàng: chấp nhận, trước đó là 0 kết quả.
+
+**Đã sửa — ô tìm kiếm trả 0 kết quả cho mọi câu có "thẻ tín dụng" + chữ khác** ("thẻ tín dụng TD", "so sánh thẻ tín dụng", "thẻ tín dụng tốt nhất"…), vì mọi
+chữ đều phải khớp. Trang tổng và công cụ có thêm từ khoá; còn lại `searchItems` thử lại sau khi bỏ cụm "thẻ tín dụng"/"thẻ", CHỈ khi câu nguyên văn ra 0
+và không tính tài khoản ngân hàng. **Đừng thêm "thẻ tín dụng" vào keywords của từng thẻ:** đã thử, "bản tin" ra tám thẻ rác ("bank" + "tin-dung") và "mở thẻ
+tín dụng" đẩy trang tổng từ #1 xuống #7. Chấp nhận: "tài khoản ngân hàng" nay có trang so sánh đứng trước trang tổng.
+
+**Codex báo, mình KHÔNG vá:**
+- *Form Liên hệ/Bản tin gửi trước khi hydrate thì native GET làm mất chữ*: có thật, nhưng phải điền xong và bấm gửi trước khi JS chạy. Thêm `name` thì email
+  lên URL; khoá nút thì JS hỏng là nút chết hẳn.
+- *RESEND_API_KEY dính xuống dòng ở giữa sẽ lộ ra log*: key đang chạy tốt, log chỉ chủ site đọc. Đổi key thì dán cẩn thận.
+- *Dải offer trong tab mở qua nửa đêm còn xoay tới offer vừa hết*: mọi trang đang mở đều cũ như nhau; bấm vào là ra trang mới.
+
+**Job GitHub:** `sync-videos` 26/12 18:08Z đỏ 5 lượt HTTP 000, lượt 22:49Z xanh. Lần này có bằng chứng site KHÔNG sập: access log hPanel vẫn trả 200 cho người
+đọc lúc 13:18 và 13:22 Toronto, đúng trong khoảng runner không kết nối được (13:09–13:22). Tức là đường từ runner bị chặn, không phải site chết. Tần suất tăng:
+sáu lượt từ 19/12 tới 26/12, so với một lượt trong 18 ngày đầu tháng.
+
+**Offer đọc tại trang ngân hàng tối 26/12, khớp site:** Scotiabank® Gold 65,000, Passport™ 45,000, Momentum® 10%/$200; TD® First Class 160,000, Aeroplan® VI
+50,000, VIP 100,000, Platinum 20,000; RBC® Avion® VI 55,000 (24/02/2027), WestJet® 55,000; National Bank® WE (31/03/2027); CIBC® Aeroplan® VI 50,000, Aventura®
+VI 35,000; Capital One® Quicksilver® WE. 18 thẻ Chase® khớp qua `audit:us-offers`.
+
+**Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.

@@ -421,7 +421,7 @@ export const BEST_CARDS_CATEGORIES: BestCardsCategory[] = [
       "Sau vài tháng, khi hiểu mình thường chi tiêu ở đâu và muốn dùng points để làm gì, việc chọn thẻ thứ hai sẽ dễ hơn rất nhiều.",
       "Miles & Points không khó vì có quá nhiều thẻ. Nó khó khi bạn mở thẻ trước rồi mới bắt đầu nghĩ xem số points đó dùng để làm gì.",
     ],
-    keywordsVi: "người mới newcomer sinh viên student thẻ đầu tiên mới sang canada build credit",
+    keywordsVi: "người mới newcomer sinh viên du học sinh student thẻ đầu tiên mới sang canada build credit",
   },
 ];
 

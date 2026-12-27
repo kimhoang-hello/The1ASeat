@@ -50,6 +50,15 @@ const ALIASES: Record<string, string[]> = {
 };
 
 /**
+ * "thẻ tín dụng TD" phải ra đúng những gì "TD" ra. Tên thẻ toàn tiếng Anh nên ba
+ * chữ đầu không khớp thẻ nào, mà mọi chữ đều phải khớp. Chỉ dùng khi câu tìm
+ * nguyên văn không ra gì, nên không đổi thứ hạng của câu nào đang có kết quả.
+ * Đừng chữa bằng cách thêm "thẻ tín dụng" vào keywords của từng thẻ: "bản tin"
+ * khi đó khớp "bank" + "tin-dung" và ra tám thẻ rác (đã thử 26/12/2026).
+ */
+const CARD_PREFIX = /(^|-)(the-tin-dung|tin-dung|the)(?=-|$)/;
+
+/**
  * Every word of the query has to turn up somewhere in the entry, in any order,
  * so "aeroplan amex" still finds "American Express® Aeroplan®* Reserve Card".
  * Entries whose title opens with the first word come first, then the ones that
@@ -57,7 +66,17 @@ const ALIASES: Record<string, string[]> = {
  * or their Vietnamese keywords — so a keyword match never outranks a title.
  */
 export function searchItems(items: SearchItem[], query: string, limit = 8): SearchItem[] {
-  const terms = normalize(query)
+  const text = normalize(query);
+  const found = matchItems(items, text, limit);
+  if (found.length > 0 || !CARD_PREFIX.test(text)) return found;
+  // Người gõ "thẻ …" không tìm tài khoản ngân hàng: thiếu bước lọc này thì "thẻ
+  // tín dụng sinh viên" có thể ra toàn chequing account.
+  const notAccounts = items.filter((item) => item.kind !== "account");
+  return matchItems(notAccounts, text.replace(CARD_PREFIX, ""), limit);
+}
+
+function matchItems(items: SearchItem[], text: string, limit: number): SearchItem[] {
+  const terms = text
     .split("-")
     .filter(Boolean)
     .flatMap((term) => ALIASES[term] ?? [term]);

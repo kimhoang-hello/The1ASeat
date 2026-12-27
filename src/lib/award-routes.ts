@@ -163,13 +163,13 @@ export const VIETNAM_ROUTES: VietnamRoute[] = [
   route("YVR", "SGN", [
     "Vancouver là điểm xuất phát rẻ nhất Canada để về Việt Nam bằng điểm nhờ quãng đường bay, không phải khuyến mãi. Vancouver – Hong Kong – Tân Sơn Nhất vừa đủ nằm dưới mốc chia bậc mà cả bảng của Aeroplan® lẫn bảng của Asia Miles® dùng; cùng những chuyến bay ấy khởi hành từ Toronto thì vượt mốc và nhảy lên bậc trên. Cột quãng đường trong phần \"Đường bay hiện có\" bên dưới cho thấy chênh lệch.",
     "Asia Miles® của Cathay Pacific® vì thế cho con số thấp nhất ở hạng phổ thông trong cả mười hai trang này. Cathay bay cả hai chặng bằng máy bay của chính mình qua Hong Kong, nên đây là bảng giá dành cho chuyến bay do Cathay khai thác. Bảng partner đắt hơn.",
-    "Vancouver cũng là cửa ngõ duy nhất của ANA® ở Canada, nên đường qua Tokyo bay thẳng từ đây, còn từ Toronto hay Montréal phải nối thêm một chặng tới Vancouver. Cộng thêm EVA Air® qua Đài Bắc và Air China® qua Bắc Kinh, Aeroplan® có năm hành trình khác nhau cho chặng này. Tất cả cùng một giá, vì bảng của Aeroplan® tính theo quãng đường chứ không theo hãng.",
+    "Vancouver cũng là cửa ngõ duy nhất của ANA® ở Canada, nên muốn bay ANA® cả hai chặng qua Tokyo thì đi thẳng từ đây, còn từ Toronto hay Montréal phải nối thêm một chặng tới Vancouver. Cộng thêm EVA Air® qua Đài Bắc và Air China® qua Bắc Kinh, Aeroplan® có năm hành trình khác nhau cho chặng này. Tất cả cùng một giá, vì bảng của Aeroplan® tính theo quãng đường chứ không theo hãng.",
     "Ngược lại, Qatar Airways® không bay từ Vancouver. Muốn đi qua Doha thì phải bay ngược về Montréal trước, và quãng đường đó đẩy hành trình lên mức dài nhất trong bảng. Vẫn tính được giá, nhưng không còn là lựa chọn hợp lý.",
   ]),
 
   route("YVR", "HAN", [
     "Cũng như chặng Vancouver – Sài Gòn, chặng này nằm dưới mốc chia bậc mà Aeroplan® và Asia Miles® dùng, nên được tính ở bậc rẻ, trong khi cùng hành trình ấy xuất phát từ Toronto thì không. Đây là lợi thế lớn nhất của người đọc ở Vancouver và áp dụng cho mọi hạng ghế.",
-    "Cathay Pacific® bay Hong Kong – Nội Bài, nên Asia Miles® báo giá được. ANA® nối Tokyo – Hà Nội và Vancouver là cửa ngõ duy nhất của ANA® ở Canada. EVA Air® đi qua Đài Bắc và Air China® qua Bắc Kinh.",
+    "Cathay Pacific® bay Hong Kong – Nội Bài, nên Asia Miles® báo giá được. ANA® nối Hà Nội từ sân bay Narita, nên đường qua Tokyo là bay Air Canada® tới Narita rồi đi tiếp bằng ANA®. EVA Air® đi qua Đài Bắc và Air China® qua Bắc Kinh.",
     "American Airlines® AAdvantage® vẫn ra con số thấp nhất ở hạng thương gia vì nó tính theo vùng và không quan tâm bạn khởi hành từ đâu. Nhưng lợi thế quãng đường của Vancouver chỉ có tác dụng với hai chương trình tính theo dặm. Đường tới AAdvantage® từ Canada chỉ có một, qua RBC Avion® Elite, ở tỷ lệ ghi trong cột \"Chuyển từ\". Đó là chỗ đáng so kỹ trước khi chuyển điểm đi đâu.",
   ]),
 
@@ -214,7 +214,7 @@ export const VIETNAM_ROUTES: VietnamRoute[] = [
   route("YYC", "HAN", [
     "Từ Calgary, bay về Hà Nội rẻ hơn bay về Sài Gòn, không phải vì khuyến mãi. Hành trình Calgary – Vancouver – hub – Nội Bài vừa đủ nằm dưới mốc chia bậc mà bảng của Aeroplan® dùng, còn cùng hành trình ấy về Tân Sơn Nhất thì vượt mốc. Chênh lệch giữa hai bậc lớn hơn giá một chuyến bay nội địa Việt Nam rất nhiều.",
     "Cũng như các chặng khác khởi hành từ Calgary, mọi hành trình tra được giá đều mở đầu bằng một chặng Air Canada® tới Vancouver, và chỉ Aeroplan® tính chặng nội địa đó chung vào một vé award. Bốn chương trình còn lại để trống không phải vì thiếu chuyến bay mà vì các bảng giá đó ngừng áp dụng ngay khi có chặng nội địa trong vé.",
-    "Năm hành trình Aeroplan® cho chặng này đi qua Bắc Kinh, Thượng Hải, Tokyo Haneda, Tokyo Narita và Đài Bắc. Tất cả cùng một giá, vì bảng tính theo quãng đường chứ không theo hãng. Bạn nên chọn theo chỗ trống và hãng bạn muốn bay, thay vì giá.",
+    "Bốn hành trình Aeroplan® cho chặng này đi qua Bắc Kinh, Thượng Hải, Tokyo Narita và Đài Bắc. Tất cả cùng một giá, vì bảng tính theo quãng đường chứ không theo hãng. Bạn nên chọn theo chỗ trống và hãng bạn muốn bay, thay vì giá.",
   ]),
 
   route("YYC", "DAD", [

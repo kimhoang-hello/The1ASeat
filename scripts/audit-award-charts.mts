@@ -13,7 +13,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { PROGRAMS, ORIGINS, DESTINATIONS, CABINS, quoteRoute } from "../src/lib/award-charts.ts";
+import { PROGRAMS, ORIGINS, DESTINATIONS, CABINS, MIN_FLIGHT_MILES, legMiles, quoteRoute } from "../src/lib/award-charts.ts";
 import { TRANSFER_PARTNERS } from "../src/lib/transfer-partners.ts";
 import { VIETNAM_ROUTES, assertNoPointsInProse } from "../src/lib/award-routes.ts";
 
@@ -108,6 +108,11 @@ for (const o of ORIGINS) for (const d of DESTINATIONS) for (const c of CABINS) {
       if (opt.routing.at(-1) !== d.code) fails.push(`${q.program.id}: routing missing destination`);
       if (new Set(opt.routing).size !== opt.routing.length) fails.push(`${q.program.id}: repeated airport in ${opt.routing.join("-")}`);
       if (opt.miles < 100) fails.push(`${q.program.id}: implausible distance ${opt.miles}`);
+      // Tổng dặm che mất một chặng giả: YVR-HND-NRT dài hơn 4,700 dặm nhưng chặng cuối là 38.
+      for (let i = 1; i < opt.routing.length; i++) {
+        const leg = legMiles(opt.routing[i - 1], opt.routing[i]);
+        if (leg < MIN_FLIGHT_MILES) fails.push(`${q.program.id}: ${opt.routing.join("-")} has a ${leg}-mile leg, not a flight`);
+      }
       if (opt.needsFeeder && !q.program.pricesWithFeeder && opt.points !== null)
         fails.push(`${q.program.id}: priced a feeder itinerary`);
       if (opt.dynamicPrice && opt.points !== null)
