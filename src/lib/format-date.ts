@@ -49,7 +49,7 @@ export function todayInSiteZone(): string {
  * `today` cho phép một lượt chạy dài chốt MỘT ngày cho mọi phép so. Job nào
  * vừa chọn thẻ bằng `hasExpired` vừa kiểm copy bằng một `today` khác thì lượt
  * chạy vắt qua nửa đêm Toronto sẽ dùng hai ngày khác nhau (xem
- * `api/expire-offers`, AGENTS.md mục 03/12/2026).
+ * job `expire-offers`, AGENTS.md mục 03/12/2026).
  */
 export function hasExpired(dateStr: string, today: string = todayInSiteZone()): boolean {
   const match = ISO_DATE.exec(dateStr.trim());

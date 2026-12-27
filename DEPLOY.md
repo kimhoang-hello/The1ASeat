@@ -35,22 +35,21 @@ website trên hPanel → bấm **Redeploy**.
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` — tuỳ chọn, chỉ là thẻ xác minh Search
   Console.
 
-Phần lớn job chạy theo lịch (GitHub Actions) gọi ngược vào site, nên server
-cũng cần đúng các biến này. Kiểm 09/09/2026, phía GitHub giữ ĐÚNG những cái
-sau — không phải mọi biến ở trên:
+Mọi job chạy theo lịch chạy THẲNG TRONG RUNNER của GitHub Actions, không job nào
+gọi ngược vào site (từ 26/12/2026). Phía GitHub cần đúng những cái sau — không
+phải mọi biến ở trên:
 
 | Ở đâu trên GitHub | Biến | Job dùng |
 |---|---|---|
-| Repo secret | `EXPIRE_OFFERS_SECRET` | `expire-offers` |
-| Repo secret | `SYNC_VIDEOS_SECRET` | `sync-videos` |
-| Environment `contentful-write` (chỉ branch `main`) | `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ACCESS_TOKEN`, `CONTENTFUL_MANAGEMENT_TOKEN`, `FINLY_API_KEY` | `check-rebates`, `check-bank-rebates`, `offer-history` (chỉ hai biến đọc) |
+| Environment `contentful-write` (chỉ branch `main`) | `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ACCESS_TOKEN`, `CONTENTFUL_MANAGEMENT_TOKEN`, `FINLY_API_KEY` | `check-rebates`, `check-bank-rebates`, `expire-offers`, `sync-videos`, `offer-history` (chỉ hai biến đọc) |
 
 `KIT_V4_API_KEY` chỉ nằm trên server — không workflow nào đọc nó. Site không
-còn dùng `ANTHROPIC_API_KEY` từ 05/11/2026; xoá được khỏi hPanel.
+còn dùng `ANTHROPIC_API_KEY` từ 05/11/2026, và `EXPIRE_OFFERS_SECRET` /
+`SYNC_VIDEOS_SECRET` từ 26/12/2026; xoá được khỏi hPanel (hai cái sau xoá được
+cả ở repo secret trên GitHub).
 
-Vì sao `check-rebates` khác mọi job khác: từ 09/09/2026 nó chạy THẲNG TRONG
-RUNNER chứ không gọi site (edge Hostinger chặn IP runner — xem
-`scripts/check-rebates.mts`), nên nó cần token Contentful ở phía GitHub. Đặt
+Vì sao token Contentful nằm ở phía GitHub: edge Hostinger chặn IP runner (xem
+`scripts/check-rebates.mts`), nên job phải tự nói chuyện với Contentful. Đặt
 trong environment thay vì secret cấp repo để lượt `workflow_dispatch` từ branch
 lạ không đọc được. Xem chú thích từng biến trong [.env.example](.env.example).
 

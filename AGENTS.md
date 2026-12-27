@@ -67,10 +67,10 @@ trước khi kết luận" và "Đâu là chỗ đáng soi nhất". Mục mới 
   chữ người đọc nhìn thấy. Đừng đổi lại thành `[lte]=now`.
 
 - **Job chạy lại khi hỏng, nên trả 500 / đỏ một lần KHÔNG đủ để một lỗi hiện
-  ra.** `expire-offers` và `sync-videos` gọi route bằng `curl` qua
-  `call-site-endpoint` (5 lượt, theo HTTP status). `check-rebates` từ
-  09/09/2026 chạy trong runner và thử lại tối đa 3 lượt, nhưng CHỈ với lỗi
-  mang cờ `retryable` — xem `isTransient()` trong `lib/job-retry.ts`.
+  ra.** `expire-offers` và `sync-videos` chạy trong runner từ 26/12/2026 và thử
+  lại 3 lượt khi kết quả có `errors` hoặc lỗi ném ra là lỗi tạm thời; lỗi vĩnh viễn (401…) dừng ngay (`scripts/run-job.mts`). `check-rebates` cũng 3 lượt,
+  nhưng CHỈ với lỗi mang cờ `retryable` — xem `isTransient()` trong
+  `lib/job-retry.ts`.
   Lượt sau trả sạch thì job xanh và lỗi biến mất. Vì vậy mọi lỗi ghi dở phải còn *nhận ra
   được ở lượt chạy sau*, không chỉ đỏ đúng một lần. Đã cắn hai lần cùng kiểu:
   `updateEntry` ghi draft xong mới publish, nên publish hỏng để lại draft đã
@@ -269,9 +269,8 @@ chip lọc và tụt xuống cuối danh sách sắp theo bonus.
   trước; hai lần đổi cùng một ngày thì ghi đè dòng của ngày đó, vì mốc của lịch
   sử này là NGÀY và hai dòng trùng ngày làm mọi phép "đổi lần gần nhất" ra hai
   kết quả.
-- **Chiều dữ liệu đi NGƯỢC so với ba job kia.** Runner GitHub Actions không có
-  token Contentful (chỉ có `EXPIRE_OFFERS_SECRET`), nên nó gọi
-  `/api/offer-snapshot` để server đọc hộ rồi trả về. Lịch sử phải nằm trong
+- **Lịch sử ghi vào repo, không ghi trên server.** (Tới 09/11/2026 job gọi
+  `/api/offer-snapshot` để server đọc hộ; nay runner đọc thẳng CDA.) Lịch sử phải nằm trong
   repo: route chạy trên Hostinger không sửa được file nguồn, và ổ đĩa của nó
   dựng lại mỗi lần deploy. Đừng đề xuất "cho job tự ghi file".
 - **`/api/offer-snapshot` đọc qua CDA, không phải CMA**, và trả 500 khi danh
@@ -1604,8 +1603,8 @@ dùng duyệt mẫu 3 bài đầu (2 post + 1 video) để chốt giọng văn.
 Xếp theo hậu quả khi sai, không theo độ khó của code:
 
 1. `api/revalidate` — gửi newsletter tới subscriber thật, không thu hồi được.
-2. `api/expire-offers` — tự gỡ offer khỏi site.
-3. `api/check-rebates`, `api/sync-videos`, `lib/contentful-cma` — ghi vào
+2. `lib/expire-offers` — tự gỡ offer khỏi site.
+3. `lib/check-rebates`, `lib/sync-videos`, `lib/contentful-cma` — ghi vào
    Contentful, tức làm bẩn nguồn dữ liệu chứ không chỉ hỏng một trang.
 4. `lib/affiliate-links`, `lib/finlywealth` — đây là doanh thu; link hỏng không
    làm gãy build.
@@ -1794,7 +1793,8 @@ chúng tính bằng phút tới hàng giờ.)
 khác từ server chứ không chỉ token Contentful (`offer-history` gọi
 `/api/offer-snapshot`, và nó là job DUY NHẤT ghi lịch sử: một lượt trượt mà số
 kịp đổi hai lần thì mức ở giữa mất vĩnh viễn). Nếu chúng bắt đầu đỏ theo cùng
-kiểu thì đây là bản mẫu để chuyển.
+kiểu thì đây là bản mẫu để chuyển. **Cập nhật 26/12/2026: đã chuyển cả ba**
+(`offer-history` 09/11, hai job kia 26/12); không job nào còn gọi vào ghe1a.com.
 
 **Câu chữ đã sai sau lần này** — "runner của Actions không có token Contentful,
 chỉ server có" nằm rải trong `src/lib/best-cards.ts`, `CLAUDE.md`,
@@ -1826,7 +1826,7 @@ khoảng trắng, ký tự điều khiển chen giữa scheme và host).
 
 **Chưa vá — `sync-videos` có thể tự publish một video TRÙNG khi entry đã
 publish nhưng đang có draft đổi/xoá `videoUrl` chưa publish.**
-[`fetchVideoUrlsByState`](src/app/api/sync-videos/route.ts:283) đọc
+[`fetchVideoUrlsByState`](src/lib/sync-videos.ts) đọc
 `item.fields.videoUrl` từ CMA — LUÔN LÀ GIÁ TRỊ DRAFT — rồi ở dòng ~359 chỉ
 dùng `item.sys.publishedVersion` (có publish TỪNG LẦN NÀO chưa) để quyết định
 bỏ URL đó vào `published` hay `unpublished`. Nếu một entry ĐANG publish với
@@ -5004,7 +5004,8 @@ Chín commit `c547ec7^..991a281`, khoảng 9,000 dòng xoá. Mọi thứ đã g�
 - **Route `/api/check-rebates` và `/api/offer-snapshot`** (`ebe4969`): route đầu là cửa gọi tay thứ ba cho việc
   của `npm run job:check-rebates`; route sau tồn tại vì "runner không có token Contentful" — hết đúng từ 09/09.
   `record-offer-history.mts` nay đọc thẳng CDA trong runner (environment `contentful-write`, chỉ hai biến đọc).
-  `EXPIRE_OFFERS_SECRET` chỉ còn che `/api/expire-offers`. Còn đi vòng qua ghe1a.com: `expire-offers`, `sync-videos`.
+  `EXPIRE_OFFERS_SECRET` chỉ còn che `/api/expire-offers`. Hai job còn lại, `expire-offers` và `sync-videos`,
+  chuyển vào runner 26/12/2026.
 - **Chế độ nội dung mẫu** (`1cdda6a`): thiếu `CONTENTFUL_SPACE_ID`/`CONTENTFUL_ACCESS_TOKEN` thì tầng đọc
   Contentful NÉM (trước đó lặng lẽ phục vụ `content/sample/*.json` — thẻ và offer giả). Build thiếu biến nay đỏ, có
   chủ ý. `getAuthor` vẫn rơi về `src/lib/content/author-fallback.json` khi CDA trả 0 author (bio thật).
@@ -6675,8 +6676,16 @@ lượt sáng (form, trang công cụ, tìm kiếm, đổi năm).
   trừ Bắc Kinh, và ANA® → Haneda → ANA® trừ Hà Nội (`except` trong `HubRoute`). EVA Air® bay Haneda từ Tùng Sơn, không từ Đào Viên (evaair.com), nên bỏ
   Đài Bắc → Haneda. Giá Aeroplan® tới NRT vì thế đổi: từ Vancouver 32,500 → 50,000 phổ thông, 55,000 → 85,000 thương gia;
   tới HND giữ nguyên. Không tổ hợp nào mất hết lựa chọn. Câu chữ hai trang Vancouver – Hà Nội và Calgary – Hà Nội sửa theo.
-- `network` chỉ nói hãng CÓ tới sân bay đó, không nói tới TỪ hub nào: hub hay điểm đến ở thành phố có hai sân bay thì kiểm từng cặp. **Chưa kiểm:** các cặp
-  của Air China®, Cathay®, Qatar Airways®, JAL® tới HND/NRT. Air Canada® Toronto – Narita: Codex đọc trang Pearson thấy AC9 ngày 26/12, mình chưa tự đọc.
+- **Bỏ hẳn `gateways` × `network`, khai theo từng cặp** (lượt sau cùng ngày): `Carrier.nonstops` (cửa ngõ Canada → nơi bay thẳng) và `HubRoute.to`
+  (nơi hãng nối bay tới TỪ hub đó). Mọi cặp kiểm bằng hai nguồn: bảng trên Wikipedia và `flightconnections.com/flights-from-<a>-to-<b>`. Cặp từng hiện mà không
+  hãng nào bay, đã gỡ: Air China® Bắc Kinh – Narita (bỏ từ hè 2026) và Thượng Hải – Sài Gòn/Kuala Lumpur/Manila/Hong Kong/Seoul/Haneda; JAL® Narita – Bắc Kinh;
+  Vietnam Airlines® Paris – Đà Nẵng/Kuala Lumpur/Narita/Đài Bắc và Amsterdam – Sài Gòn/Đà Nẵng/Haneda; Air Canada® Toronto – Bangkok/Singapore/Manila/Hong Kong/Bắc
+  Kinh và Vancouver – Haneda. Air Canada® Vancouver – Singapore cũng gỡ dù còn bay tới 24/01/2027 (aeroroutes.com 21/09/2026). Đường SkyTeam về Đà Nẵng nay dừng
+  thêm ở Hà Nội (`via`), KLM® đi Manila dừng ở Đài Bắc (KL807). Thêm Air Canada® Montréal – Narita (AC5, trước đó thiếu). Halifax – Vancouver chỉ bay mùa hè nên
+  không dùng làm chặng nối (`SEASONAL_FEEDERS`). So 1,920 tổ hợp trước/sau: chỉ Halifax → Haneda đổi giá (50,000 → 65,000 phổ thông, 85,000 → 102,500 thương gia,
+  vì giá cũ tính trên chặng Halifax – Vancouver), không tổ hợp nào mất hết lựa chọn.
+- Chấp nhận: Vancouver → Haneda có dòng Air Canada® qua Toronto. Đó là đường Air Canada® duy nhất tới Haneda và trang ghi rõ "có chặng nội địa".
+- flightconnections.com chặn sau ~100 lượt `fetch` (trả 202, thân rỗng). Đừng đọc trang rỗng thành "không có chuyến thẳng".
 - Codex vòng 4 còn bắt: câu "đường qua Tokyo" ở trang Vancouver – Sài Gòn chỉ đúng khi bay ANA® cả hai chặng (đã sửa câu). "thẻ tín dụng ngân hàng nào" ra trang
   Ngân hàng: chấp nhận, trước đó là 0 kết quả.
 
@@ -6693,10 +6702,16 @@ tín dụng" đẩy trang tổng từ #1 xuống #7. Chấp nhận: "tài khoả
 
 **Job GitHub:** `sync-videos` 26/12 18:08Z đỏ 5 lượt HTTP 000, lượt 22:49Z xanh. Lần này có bằng chứng site KHÔNG sập: access log hPanel vẫn trả 200 cho người
 đọc lúc 13:18 và 13:22 Toronto, đúng trong khoảng runner không kết nối được (13:09–13:22). Tức là đường từ runner bị chặn, không phải site chết. Tần suất tăng:
-sáu lượt từ 19/12 tới 26/12, so với một lượt trong 18 ngày đầu tháng.
+sáu lượt từ 19/12 tới 26/12, so với một lượt trong 18 ngày đầu tháng. **Đã sửa cùng ngày:** `sync-videos` và `expire-offers` chạy thẳng trong runner
+(`src/lib/sync-videos.ts`, `src/lib/expire-offers.ts`, `scripts/run-job.mts`), chạy tay cả hai trên `main` đều xanh, rồi gỡ hai route và `call-site-endpoint`.
+`sync-videos` vẫn đỏ được khi feed YouTube trả 404/503: loại đó không liên quan tới site.
+
+**Đã kiểm thêm:** 18 trang ở 375px và 1280px trên bản build cục bộ (Chrome hệ thống + `playwright-core` cài ở scratchpad): không lỗi console, không tràn
+ngang. 20 thẻ Mỹ phải mở trình duyệt khớp hết (`REVERIFIED_1226`).
 
 **Offer đọc tại trang ngân hàng tối 26/12, khớp site:** Scotiabank® Gold 65,000, Passport™ 45,000, Momentum® 10%/$200; TD® First Class 160,000, Aeroplan® VI
 50,000, VIP 100,000, Platinum 20,000; RBC® Avion® VI 55,000 (24/02/2027), WestJet® 55,000; National Bank® WE (31/03/2027); CIBC® Aeroplan® VI 50,000, Aventura®
 VI 35,000; Capital One® Quicksilver® WE. 18 thẻ Chase® khớp qua `audit:us-offers`.
 
-**Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12.
+**Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12. Secret `EXPIRE_OFFERS_SECRET` và `SYNC_VIDEOS_SECRET` (GitHub repo secret + hPanel) không còn
+ai đọc, xoá được.

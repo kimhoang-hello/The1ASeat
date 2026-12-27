@@ -1,5 +1,5 @@
 /**
- * Chuyên mục cho bài video mà `api/sync-videos` tự tạo, đoán từ tiêu đề YouTube.
+ * Chuyên mục cho bài video mà job `sync-videos` tự tạo, đoán từ tiêu đề YouTube.
  *
  * Video về CHUYẾN BAY được xét trước. Trước 03/11/2026 hàm chỉ dò từ khoá khách
  * sạn, mà "suite" là một trong số đó — nên "I Flew ANA's Incredible First Class

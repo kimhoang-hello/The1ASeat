@@ -131,25 +131,25 @@ export const DESTINATIONS = pick(
   "HKG", "TPE", "ICN", "NRT", "HND", "PEK", "PVG"
 );
 
-/** An airline in one of these programmes, with the two facts that decide
- *  whether a routing is real: where in Canada it departs, and which airports
- *  in this tool's scope it actually serves.
+/** An airline in one of these programmes, and which airports it flies its own
+ *  long-haul to FROM EACH Canadian gateway.
  *
- *  Networks were read off flightconnections.com on 2026-08-09 (its own data is
- *  dated 08-02-2026) rather than assumed. Several assumptions this file used
- *  to make were simply wrong: Asiana no longer flies to Canada at all, Qatar
- *  has no Doha–Da Nang and no Taipei, Cathay has dropped Da Nang, KLM does not
- *  serve Vietnam, and Air France reaches Saigon but not Hanoi. */
+ *  Khai theo TỪNG CẶP, không khai "hãng có bay tới đâu". Tới 26/12/2026 chỗ này
+ *  là hai danh sách rời (`gateways` × `network`), và phép nhân của chúng đẻ ra
+ *  những chuyến không hãng nào bay: Air Canada Toronto – Singapore, ANA Haneda –
+ *  Narita, Vietnam Airlines Amsterdam – Sài Gòn. Thêm một điểm đến là phải kiểm
+ *  từng cặp ở hai nguồn: bảng "Airlines and destinations" trên Wikipedia và
+ *  flightconnections.com/flights-from-<a>-to-<b>.
+ *
+ *  Mọi cặp trong file này kiểm ngày 26/12/2026 (lịch mùa đông 2026/27). */
 export type Carrier = {
   code: string;
   name: string;
   logo: string;
-  /** Canadian airports this carrier flies its own long-haul from. Anywhere
-   *  else needs an Air Canada feeder first, which adds real distance — and on
-   *  a chart banded by distance flown, ignoring it understates the price. */
-  gateways: string[];
-  /** Airports in this tool's scope that the carrier serves at all. */
-  network: string[];
+  /** Canadian gateway → airports flown nonstop from it. Anywhere else in Canada
+   *  needs an Air Canada feeder first, which adds real distance — and on a
+   *  chart banded by distance flown, ignoring it understates the price. */
+  nonstops: Record<string, string[]>;
 };
 
 const CARRIERS: Record<string, Carrier> = {
@@ -157,19 +157,22 @@ const CARRIERS: Record<string, Carrier> = {
     code: "AC",
     name: "Air Canada®",
     logo: "/images/logos/partners/air-canada.svg",
-    // Transpacific departure points only. Air Canada reaches every other
-    // Canadian city as the domestic feeder, but its Asia flying leaves from
-    // Vancouver and Toronto — listing Montréal or Calgary here would invent
-    // nonstops like YUL–PVG, and listing Halifax would invent YHZ–ICN.
-    gateways: ["YVR", "YYZ"],
-    network: ["BKK", "SIN", "MNL", "HKG", "ICN", "NRT", "HND", "PEK", "PVG"],
+    // Transpacific only. Air Canada reaches every other Canadian city as the
+    // domestic feeder, but its Asia flying leaves from Vancouver and Toronto,
+    // cộng Montréal – Narita (AC5). Montréal – Seoul chỉ bay theo mùa nên bỏ.
+    // Không có Singapore: chuyến Vancouver – Singapore bay lần cuối 24/01/2027
+    // (aeroroutes.com, 21/09/2026). Bangkok là chuyến theo mùa đông.
+    nonstops: {
+      YVR: ["BKK", "MNL", "HKG", "ICN", "NRT", "PEK", "PVG"],
+      YYZ: ["ICN", "NRT", "HND", "PVG"],
+      YUL: ["NRT"],
+    },
   },
   BR: {
     code: "BR",
     name: "EVA Air®",
     logo: "/images/logos/partners/eva-air.svg",
-    gateways: ["YYZ", "YVR"],
-    network: ["TPE", "SGN", "HAN", "DAD", "BKK", "SIN", "KUL", "MNL", "HKG", "ICN", "NRT", "HND", "PEK", "PVG"],
+    nonstops: { YYZ: ["TPE"], YVR: ["TPE"] },
   },
   // Asiana Airlines (OZ) đã gỡ 19/12/2026: hãng rời Star Alliance cuối ngày
   // 16/12/2026 (giờ Hàn Quốc) để sáp nhập vào Korean Air (SkyTeam). Aeroplan
@@ -179,50 +182,44 @@ const CARRIERS: Record<string, Carrier> = {
     code: "NH",
     name: "ANA®",
     logo: "/images/logos/partners/ana.svg",
-    gateways: ["YVR"],
-    network: ["NRT", "HND", "SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "PEK", "PVG"],
+    // Vancouver – Narita chỉ bay mùa hè (05/06–31/08/2026), quanh năm là Haneda.
+    nonstops: { YVR: ["HND"] },
   },
   CA: {
     code: "CA",
     name: "Air China®",
     logo: "/images/logos/partners/air-china.svg",
-    gateways: ["YYZ", "YVR"],
-    network: ["PEK", "PVG", "SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "TPE", "ICN", "NRT", "HND"],
+    nonstops: { YYZ: ["PEK"], YVR: ["PEK"] },
   },
   CX: {
     code: "CX",
     name: "Cathay Pacific®",
     logo: "/images/logos/partners/cathay-pacific.png",
-    gateways: ["YYZ", "YVR"],
-    network: ["HKG", "SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "TPE", "ICN", "NRT", "HND", "PEK", "PVG"],
+    nonstops: { YYZ: ["HKG"], YVR: ["HKG"] },
   },
   QR: {
     code: "QR",
     name: "Qatar Airways®",
     logo: "/images/logos/partners/qatar-airways.svg",
-    gateways: ["YYZ", "YUL"],
-    network: ["DOH", "SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "ICN", "NRT", "HND", "PVG"],
+    nonstops: { YYZ: ["DOH"], YUL: ["DOH"] },
   },
   JL: {
     code: "JL",
     name: "Japan Airlines®",
     logo: "/images/logos/partners/japan-airlines.svg",
-    gateways: ["YVR"],
-    network: ["NRT", "HND", "SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "TPE", "PEK", "PVG"],
+    nonstops: { YVR: ["NRT"] },
   },
   AF: {
     code: "AF",
     name: "Air France®",
     logo: "/images/logos/partners/air-france.png",
-    gateways: ["YYZ", "YVR", "YUL", "YOW"],
-    network: ["CDG", "SGN", "BKK", "SIN", "MNL", "HKG", "ICN", "HND", "PEK", "PVG"],
+    nonstops: { YYZ: ["CDG"], YVR: ["CDG"], YUL: ["CDG"], YOW: ["CDG"] },
   },
   KL: {
     code: "KL",
     name: "KLM®",
     logo: "/images/logos/partners/klm.svg",
-    gateways: ["YYZ", "YVR", "YUL", "YYC", "YEG"],
-    network: ["AMS", "BKK", "SIN", "KUL", "MNL", "HKG", "TPE", "ICN", "NRT", "PEK", "PVG"],
+    nonstops: { YYZ: ["AMS"], YVR: ["AMS"], YUL: ["AMS"], YYC: ["AMS"], YEG: ["AMS"] },
   },
   VN: {
     code: "VN",
@@ -230,55 +227,69 @@ const CARRIERS: Record<string, Carrier> = {
     logo: "/images/logos/partners/vietnam-airlines.svg",
     // SkyTeam, so Flying Blue can book it — and it is how you actually reach
     // Hanoi or Da Nang from Europe, since Air France and KLM do not.
-    gateways: [],
-    network: ["CDG", "AMS", "SGN", "HAN", "DAD", "BKK", "SIN", "KUL", "MNL", "HKG", "TPE", "ICN", "NRT", "HND", "PEK", "PVG"],
+    nonstops: {},
   },
 };
 
 /** The feeder to a gateway is always Air Canada in practice. */
 const FEEDER = CARRIERS.AC;
+/** Chặng nội địa Air Canada không bay quanh năm, nên không dùng để nối.
+ *  Halifax – Vancouver chỉ bay mùa hè. */
+const SEASONAL_FEEDERS: Record<string, string[]> = { YHZ: ["YVR"] };
 
-/** A connection: who flies Canada→hub, and who flies hub→destination. Both
- *  halves are checked against the carriers' real networks before the option
- *  is offered. */
+/** A connection: who flies Canada→hub, who flies hub→destination, and which
+ *  destinations that second airline really flies to FROM THIS HUB. */
 type HubRoute = {
   hub: string;
   inbound: string;
   onward: string;
-  /** Điểm đến mà hãng có bay, nhưng không bay TỪ hub này. */
-  except?: string[];
+  to: string[];
+  /** Điểm dừng thêm sau hub, khi hãng nối không bay thẳng từ hub tới nơi. */
+  via?: string;
 };
 
-/** Star Alliance, for Aeroplan. EVA flies Taipei end to end; ANA covers Tokyo
- *  from Vancouver; Air China covers Beijing, and Air Canada reaches Shanghai.
- *  Tokyo là hai sân bay, đừng gộp. Lịch 25/10/2026–27/03/2027 trên ana.co.jp (đọc
- *  26/12/2026): ANA từ Vancouver chỉ tới Haneda (Narita chỉ bay 05/06–31/08/2026),
- *  còn Hà Nội thì ANA chỉ bay từ Narita, Bắc Kinh thì chỉ từ Haneda. Tới Narita quanh năm là Air Canada.
- *  EVA bay Haneda từ sân bay Tùng Sơn, không phải Đào Viên (evaair.com, 26/12/2026).
- *  Không còn hub Seoul: chặng nối Seoul – Việt Nam là của Asiana, hãng đã rời
- *  Star Alliance ngày 16/12/2026 (xem ghi chú ở CARRIERS). */
+/** Star Alliance, for Aeroplan. EVA flies Taipei end to end; ANA covers Tokyo;
+ *  Air China covers Beijing, and Air Canada reaches Shanghai.
+ *  - EVA bay Haneda từ sân bay Tùng Sơn, không phải Đào Viên.
+ *  - Tokyo là hai sân bay, đừng gộp. ANA (ana.co.jp, lịch 25/10/2026–27/03/2027)
+ *    bay Hà Nội chỉ từ Narita, Bắc Kinh chỉ từ Haneda.
+ *  - Air China đã bỏ Bắc Kinh – Narita từ mùa hè 2026.
+ *  - Từ Thượng Hải, Air China không bay Sài Gòn, Kuala Lumpur, Manila, Hong Kong,
+ *    Seoul hay Haneda: các chuyến ấy là của China Eastern và hãng khác.
+ *  - Không còn hub Seoul: chặng nối Seoul – Việt Nam là của Asiana, hãng đã rời
+ *    Star Alliance ngày 16/12/2026 (xem ghi chú ở CARRIERS). */
 const STAR_ROUTES: HubRoute[] = [
-  { hub: "TPE", inbound: "BR", onward: "BR", except: ["HND"] },
-  { hub: "NRT", inbound: "AC", onward: "NH", except: ["PEK"] },
-  { hub: "HND", inbound: "NH", onward: "NH", except: ["HAN"] },
-  { hub: "PEK", inbound: "CA", onward: "CA" },
-  { hub: "PVG", inbound: "AC", onward: "CA" },
+  { hub: "TPE", inbound: "BR", onward: "BR", to: ["SGN", "HAN", "DAD", "BKK", "SIN", "KUL", "MNL", "HKG", "ICN", "NRT", "PEK", "PVG"] },
+  { hub: "NRT", inbound: "AC", onward: "NH", to: ["SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "PVG"] },
+  { hub: "HND", inbound: "NH", onward: "NH", to: ["SGN", "BKK", "SIN", "KUL", "MNL", "HKG", "PEK", "PVG"] },
+  { hub: "PEK", inbound: "CA", onward: "CA", to: ["SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "TPE", "ICN", "HND", "PVG"] },
+  { hub: "PVG", inbound: "AC", onward: "CA", to: ["HAN", "BKK", "SIN", "TPE", "NRT", "PEK"] },
 ];
-/** oneworld: Cathay over Hong Kong, Qatar over Doha, JAL over Tokyo. */
+const CATHAY_ROUTE: HubRoute = {
+  hub: "HKG", inbound: "CX", onward: "CX",
+  to: ["SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "TPE", "ICN", "NRT", "HND", "PEK", "PVG"],
+};
+/** oneworld: Cathay over Hong Kong, Qatar over Doha, JAL over Tokyo Narita.
+ *  JAL bay Bắc Kinh chỉ từ Haneda. */
 const ONEWORLD_ROUTES: HubRoute[] = [
-  { hub: "HKG", inbound: "CX", onward: "CX" },
-  { hub: "DOH", inbound: "QR", onward: "QR" },
-  { hub: "NRT", inbound: "JL", onward: "JL" },
+  CATHAY_ROUTE,
+  { hub: "DOH", inbound: "QR", onward: "QR", to: ["SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "ICN", "NRT", "HND", "PVG"] },
+  { hub: "NRT", inbound: "JL", onward: "JL", to: ["SGN", "HAN", "BKK", "SIN", "KUL", "MNL", "HKG", "TPE", "PVG"] },
 ];
 /** Cathay flies both legs of its own itineraries via Hong Kong. */
-const CATHAY_ROUTES: HubRoute[] = [{ hub: "HKG", inbound: "CX", onward: "CX" }];
-/** SkyTeam. Air France and KLM cover part of Asia themselves; everywhere they
- *  do not reach — Hanoi and Da Nang especially — Vietnam Airlines does. */
+const CATHAY_ROUTES: HubRoute[] = [CATHAY_ROUTE];
+/** SkyTeam. Air France and KLM cover part of Asia themselves; Hanoi and Da Nang
+ *  need Vietnam Airlines. Từ châu Âu hãng này chỉ bay Paris – Hà Nội, Paris – Sài
+ *  Gòn và Amsterdam – Hà Nội, nên về Đà Nẵng (và Sài Gòn qua Amsterdam) phải dừng
+ *  thêm ở Hà Nội. KLM bay Manila là chuyến nối dài của chuyến Đài Bắc. */
 const SKYTEAM_ROUTES: HubRoute[] = [
-  { hub: "CDG", inbound: "AF", onward: "AF" },
-  { hub: "CDG", inbound: "AF", onward: "VN" },
-  { hub: "AMS", inbound: "KL", onward: "KL" },
-  { hub: "AMS", inbound: "KL", onward: "VN" },
+  { hub: "CDG", inbound: "AF", onward: "AF", to: ["SGN", "BKK", "SIN", "MNL", "HKG", "ICN", "HND", "PEK", "PVG"] },
+  { hub: "CDG", inbound: "AF", onward: "VN", to: ["SGN", "HAN"] },
+  { hub: "CDG", inbound: "AF", onward: "VN", via: "HAN", to: ["DAD"] },
+  { hub: "AMS", inbound: "KL", onward: "KL", to: ["BKK", "SIN", "KUL", "HKG", "TPE", "ICN", "NRT", "PEK", "PVG"] },
+  { hub: "AMS", inbound: "KL", onward: "KL", via: "TPE", to: ["MNL"] },
+  { hub: "AMS", inbound: "KL", onward: "VN", to: ["HAN"] },
+  { hub: "AMS", inbound: "KL", onward: "VN", via: "HAN", to: ["SGN", "DAD"] },
 ];
 
 /** Great-circle distance in statute miles — the unit every one of these
@@ -293,11 +304,6 @@ function greatCircleMiles(a: Airport, b: Airport): number {
     Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
   return Math.round(2 * R * Math.asin(Math.min(1, Math.sqrt(h))));
 }
-
-/** Ngắn hơn mức này là đổi sân bay trong cùng thành phố, không phải chuyến bay.
- *  Haneda – Narita là 38 dặm. Đừng nâng lên 100: Ottawa – Montréal, chặng nối
- *  thật của Air Canada, chỉ hơn 90 dặm. */
-export const MIN_FLIGHT_MILES = 60;
 
 /** Độ dài một chặng theo mã sân bay, để `audit:awards` kiểm từng chặng. */
 export const legMiles = (from: string, to: string) => greatCircleMiles(AIRPORTS[from], AIRPORTS[to]);
@@ -737,15 +743,18 @@ function reachCarrier(
   carrier: Carrier,
   target: Airport
 ): { stops: Airport[]; carriers: Carrier[]; needsFeeder: boolean } | null {
-  if (carrier.gateways.includes(origin.code)) {
+  if (carrier.nonstops[origin.code]?.includes(target.code)) {
     return { stops: [origin], carriers: [carrier], needsFeeder: false };
   }
   const detour = (gw: Airport) => greatCircleMiles(origin, gw) + greatCircleMiles(gw, target);
-  const gateway = carrier.gateways
+  const gateway = Object.keys(carrier.nonstops)
+    .filter(
+      (code) =>
+        carrier.nonstops[code].includes(target.code) && !SEASONAL_FEEDERS[origin.code]?.includes(code)
+    )
     .map((code) => AIRPORTS[code])
-    .filter(Boolean)
     .sort((a, b) => detour(a) - detour(b))[0];
-  if (!gateway || gateway.code === origin.code) return null;
+  if (!gateway) return null;
   return {
     stops: [origin, gateway],
     // Air Canada feeding Air Canada is still one airline.
@@ -758,9 +767,9 @@ const legsOf = (stops: Airport[]) => stops.slice(1).map((to, i) => greatCircleMi
 
 /** Build every routing a program can actually fly, and price each one.
  *
- *  A routing only exists when both halves are real: the inbound carrier must
- *  reach the hub from Canada, and the onward carrier must serve both the hub
- *  and the destination. That single check is what keeps Qatar out of Da Nang
+ *  A routing only exists when both halves are real: the inbound carrier must fly
+ *  nonstop to the hub from a Canadian gateway, and the hub's own `to` list must
+ *  name the destination. That single check is what keeps Qatar out of Da Nang
  *  and Air France out of Hanoi. */
 function routingOptions(origin: Airport, destination: Airport, p: Policy): RoutingOption[] {
   const options: RoutingOption[] = [];
@@ -769,7 +778,7 @@ function routingOptions(origin: Airport, destination: Airport, p: Policy): Routi
   // transpacific flying, in practice.
   for (const code of p.nonstopCarriers) {
     const carrier = CARRIERS[code];
-    if (!carrier?.network.includes(destination.code)) continue;
+    if (!carrier) continue;
     const head = reachCarrier(origin, carrier, destination);
     if (!head) continue;
 
@@ -796,23 +805,15 @@ function routingOptions(origin: Airport, destination: Airport, p: Policy): Routi
     const onward = CARRIERS[route.onward];
     if (!hub || !inbound || !onward || hub.code === origin.code) continue;
 
-    // The inbound carrier has to reach the hub from Canada at all.
-    if (!inbound.network.includes(hub.code) || inbound.gateways.length === 0) continue;
-
     // Onward only matters when the hub is not itself the destination.
     const nonstopToHub = hub.code === destination.code;
-    if (!nonstopToHub && !onward.network.includes(hub.code)) continue;
-    if (!nonstopToHub && !onward.network.includes(destination.code)) continue;
-    if (route.except?.includes(destination.code)) continue;
-    // `network` chỉ nói hãng CÓ bay tới sân bay đó, không nói hai sân bay nối
-    // với nhau. Haneda và Narita đều nằm trong mạng ANA, nên trước 26/12/2026
-    // trang in "YVR → HND → NRT" kèm giá, trong khi không hãng nào bay chặng ấy.
-    if (!nonstopToHub && greatCircleMiles(hub, destination) < MIN_FLIGHT_MILES) continue;
+    if (!nonstopToHub && !route.to.includes(destination.code)) continue;
 
     const head = reachCarrier(origin, inbound, hub);
     if (!head) continue;
 
-    const stops = [...head.stops, ...(nonstopToHub ? [] : [hub]), destination];
+    const via = route.via ? [AIRPORTS[route.via]] : [];
+    const stops = [...head.stops, ...(nonstopToHub ? [] : [hub, ...via]), destination];
     const carriers = [...head.carriers];
     if (!nonstopToHub && onward.code !== inbound.code) carriers.push(onward);
 

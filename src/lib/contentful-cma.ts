@@ -1,6 +1,6 @@
 /**
  * The little slice of the Contentful Management API the scheduled jobs share.
- * Both /api/expire-offers and the check-rebates job read every entry of a content
+ * Both the expire-offers and check-rebates jobs read every entry of a content
  * type and write a field back, and each had grown its own copy of the fetch
  * plumbing.
  */
@@ -36,7 +36,7 @@ export function field<T>(entry: CmaEntry, name: string): T | undefined {
  * mặc định của undici. Các job gọi route qua HTTP dùng
  * `curl --max-time 300`, nên một lượt treo không đỏ ngay — curl cắt rồi chạy
  * lại, và 15 phút trôi qua mà không entry nào sau cái bị treo được xử lý. Cùng
- * lý do `api/revalidate` và `api/sync-videos` đã có `AbortSignal`; hai file
+ * lý do `api/revalidate` và `lib/sync-videos.ts` đã có `AbortSignal`; hai file
  * dùng chung này bị bỏ sót ở lượt đó.
  *
  * `check-rebates` từ 09/09/2026 chạy thẳng trong runner, không còn `curl` bọc

@@ -1,7 +1,7 @@
 import type { BlogPost } from "@/lib/content";
 
 /**
- * Excerpt mẫu mà `api/sync-videos` gắn cho video nó tự tạo (xem route đó).
+ * Excerpt mẫu mà job `sync-videos` gắn cho video nó tự tạo (xem `lib/sync-videos.ts`).
  * Chuỗi này phải khớp với template trong route.
  */
 const AUTO_VIDEO_EXCERPT = "Video mới từ Ghế 1A:";

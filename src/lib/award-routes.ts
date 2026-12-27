@@ -118,7 +118,7 @@ const DA_NANG_NETWORK =
 const DA_NANG_REMAINING =
   "Còn lại hai hướng. Star Alliance™ chỉ còn đường qua Đài Bắc với EVA Air®, từ khi Asiana Airlines® " +
   "rời liên minh ngày 16/12/2026. Hướng này tra được giá trước bằng Aeroplan®. SkyTeam đi qua Paris hoặc Amsterdam rồi " +
-  "nối tiếp bằng Vietnam Airlines®. Phần \"Đường bay hiện có\" bên dưới liệt kê đủ các đường này, " +
+  "nối tiếp bằng Vietnam Airlines®, dừng thêm ở Hà Nội. Phần \"Đường bay hiện có\" bên dưới liệt kê đủ các đường này, " +
   "nhưng Flying Blue® định giá hoàn toàn động nên không tra trước được số điểm.";
 
 const PREMIUM_GAP =
@@ -140,7 +140,7 @@ const AADVANTAGE_CATCH =
 
 export const VIETNAM_ROUTES: VietnamRoute[] = [
   route("YYZ", "SGN", [
-    "Từ Toronto, đây là chặng có nhiều lựa chọn nhất trong cả mười hai trang này: Cathay Pacific® bay thẳng Toronto – Hong Kong rồi nối tiếp về Tân Sơn Nhất, Qatar Airways® bay thẳng Toronto – Doha, EVA Air® đi qua Đài Bắc, và Air China® qua Bắc Kinh. Với bốn hub thuộc hai liên minh, bốn trong sáu chương trình đều báo được giá.",
+    "Đây là một trong những chặng có nhiều lựa chọn nhất trong mười hai trang này: Cathay Pacific® bay thẳng Toronto – Hong Kong rồi nối tiếp về Tân Sơn Nhất, Qatar Airways® bay thẳng Toronto – Doha, EVA Air® đi qua Đài Bắc, và Air China® qua Bắc Kinh. Với bốn hub thuộc hai liên minh, bốn trong sáu chương trình đều báo được giá.",
     AADVANTAGE_CATCH,
     "Aeroplan® thì ngược lại: giá cao hơn trên bảng, nhưng chuyển một đổi một từ Amex Membership Rewards® trong khoảng ba mươi phút, và surcharge của Aeroplan® trên chặng partner thuộc loại thấp. Với phần lớn người đọc site này, đây mới là lựa chọn thực tế nhất.",
     "Asia Miles® của Cathay Pacific® nằm giữa hai nhóm trên. Chương trình này đã rút bảng giá xuống khỏi trang chính thức của mình từ lâu; mình dựng lại số trong bảng dưới đây từ ba nguồn độc lập có cùng kết quả, và mỗi hàng đều ghi rõ mức độ tin cậy của chương trình đó.",
@@ -163,8 +163,8 @@ export const VIETNAM_ROUTES: VietnamRoute[] = [
   route("YVR", "SGN", [
     "Vancouver là điểm xuất phát rẻ nhất Canada để về Việt Nam bằng điểm nhờ quãng đường bay, không phải khuyến mãi. Vancouver – Hong Kong – Tân Sơn Nhất vừa đủ nằm dưới mốc chia bậc mà cả bảng của Aeroplan® lẫn bảng của Asia Miles® dùng; cùng những chuyến bay ấy khởi hành từ Toronto thì vượt mốc và nhảy lên bậc trên. Cột quãng đường trong phần \"Đường bay hiện có\" bên dưới cho thấy chênh lệch.",
     "Asia Miles® của Cathay Pacific® vì thế cho con số thấp nhất ở hạng phổ thông trong cả mười hai trang này. Cathay bay cả hai chặng bằng máy bay của chính mình qua Hong Kong, nên đây là bảng giá dành cho chuyến bay do Cathay khai thác. Bảng partner đắt hơn.",
-    "Vancouver cũng là cửa ngõ duy nhất của ANA® ở Canada, nên muốn bay ANA® cả hai chặng qua Tokyo thì đi thẳng từ đây, còn từ Toronto hay Montréal phải nối thêm một chặng tới Vancouver. Cộng thêm EVA Air® qua Đài Bắc và Air China® qua Bắc Kinh, Aeroplan® có năm hành trình khác nhau cho chặng này. Tất cả cùng một giá, vì bảng của Aeroplan® tính theo quãng đường chứ không theo hãng.",
-    "Ngược lại, Qatar Airways® không bay từ Vancouver. Muốn đi qua Doha thì phải bay ngược về Montréal trước, và quãng đường đó đẩy hành trình lên mức dài nhất trong bảng. Vẫn tính được giá, nhưng không còn là lựa chọn hợp lý.",
+    "Vancouver cũng là cửa ngõ duy nhất của ANA® ở Canada, nên muốn bay ANA® cả hai chặng qua Tokyo thì đi thẳng từ đây, còn từ Toronto hay Montréal phải nối thêm một chặng tới Vancouver. Cộng thêm EVA Air® qua Đài Bắc và Air China® qua Bắc Kinh, Aeroplan® có bốn hành trình khác nhau cho chặng này. Tất cả cùng một giá, vì bảng của Aeroplan® tính theo quãng đường chứ không theo hãng.",
+    "Ngược lại, Qatar Airways® không bay từ Vancouver. Muốn đi qua Doha thì phải bay ngược về Montréal trước, và quãng đường đó đẩy hành trình lên mức dài nhất trong bảng. Vé có chặng nội địa Canada thì các bảng giá đó cũng ngừng áp dụng, nên ô giá để trống.",
   ]),
 
   route("YVR", "HAN", [
@@ -184,7 +184,7 @@ export const VIETNAM_ROUTES: VietnamRoute[] = [
   route("YUL", "SGN", [
     "Montréal có một thứ Toronto cũng có và Vancouver thì không: chuyến bay thẳng của Qatar Airways® tới Doha. Đó là đường duy nhất từ Québec về Việt Nam chỉ đi một hãng mà vẫn tra trước được giá, và bạn có hai chương trình để chọn: AAdvantage® tính theo vùng, và Privilege Club của chính Qatar.",
     "Đổi lại, Cathay Pacific® không bay từ Montréal. Asia Miles® vẫn có đúng một hành trình, nhưng phải bay Air Canada® tới Toronto trước. Bảng của Asia Miles® ngừng áp dụng ngay khi vé có chặng nội địa Canada trong đó. Ô đó để trống vì lý do ấy, không phải vì thiếu chuyến bay.",
-    "Chuyện tương tự với Aeroplan®: cả năm hành trình của nó đều mở đầu bằng một chặng Air Canada® tới Toronto hoặc Vancouver. Aeroplan® là chương trình duy nhất tính chặng nội địa đó chung vào một vé award, nên vẫn báo được giá. Nhưng quãng đường cộng thêm đẩy hành trình lên bậc trên, khiến Montréal đắt hơn Vancouver dù các chặng dài vẫn giống nhau.",
+    "Aeroplan® có bốn hành trình. Một đi thẳng Montréal – Tokyo Narita với Air Canada® rồi nối ANA®; ba hành trình còn lại mở đầu bằng một chặng Air Canada® tới Toronto hoặc Vancouver. Aeroplan® là chương trình duy nhất tính chặng nội địa đó chung vào một vé award, nên vẫn báo được giá. Nhưng quãng đường từ Montréal dài hơn, nên cả bốn hành trình đều nằm ở bậc giá trên và đắt hơn khởi hành từ Vancouver.",
     "Air France® thì bay thẳng Montréal – Paris – Tân Sơn Nhất, không cần chặng nội địa nào. Đường bay này có trong bảng, nhưng Flying Blue® định giá hoàn toàn động nên không tra trước được.",
     AADVANTAGE_CATCH,
   ]),
@@ -193,19 +193,19 @@ export const VIETNAM_ROUTES: VietnamRoute[] = [
     "Chuyến bay thẳng Montréal – Doha của Qatar Airways® nối tiếp được tới Nội Bài, nên từ Québec đây là hành trình ít chặng nhất về Hà Nội. AAdvantage® định giá nó theo vùng, còn Privilege Club của Qatar có một mức cố định riêng cho đường qua Doha.",
     "Cathay Pacific® không bay từ Montréal, nên hành trình Asia Miles® duy nhất phải qua Toronto bằng Air Canada®. Bảng của Asia Miles® ngừng áp dụng khi vé có chặng nội địa Canada. Khác hẳn cùng chặng khởi hành từ Toronto hay Vancouver, nơi Asia Miles® là một trong những lựa chọn rẻ nhất.",
     "Air France® bay từ Montréal nhưng không tới Nội Bài, nên đường SkyTeam về Hà Nội cần Vietnam Airlines® nối tiếp từ Paris hoặc Amsterdam. Flying Blue® định giá hoàn toàn động nên không có bảng giá để tra trước.",
-    "Aeroplan® có nhiều hành trình nhất, nhưng tất cả đều bay Air Canada® tới Toronto hoặc Vancouver trước, và quãng đường cộng thêm đó đẩy chặng lên bậc giá trên.",
+    "Aeroplan® có nhiều hành trình nhất. Air Canada® bay thẳng Montréal – Tokyo Narita rồi nối ANA®; các hành trình còn lại phải bay Air Canada® tới Toronto trước. Hành trình nào cũng đủ dài để nằm ở bậc giá trên, nên đắt hơn khởi hành từ Vancouver.",
   ]),
 
   route("YUL", "DAD", [
     DA_NANG_NETWORK,
     DA_NANG_REMAINING,
     "Từ Montréal, hành trình Aeroplan® duy nhất phải bay Air Canada® tới Toronto trước rồi mới nối tiếp qua Đài Bắc. Lưu ý là chỉ Aeroplan® tính chung một hành trình có chặng nội địa Canada thành một vé award. Các chương trình khác coi chặng nội địa đó là vé riêng hoặc tính lại giá, nên kể cả khi có đường bay, mình cũng không thể đưa ra số điểm đáng tin cho các chương trình đó.",
-    "Hướng SkyTeam thì ngược lại: Air France® và KLM® đều bay thẳng từ Montréal, không cần chặng nội địa nào, rồi Vietnam Airlines® nối tiếp về Đà Nẵng. Chỉ có điều Flying Blue® không công bố bảng giá nào.",
+    "Hướng SkyTeam thì ngược lại: Air France® và KLM® đều bay thẳng từ Montréal, không cần chặng nội địa Canada nào, rồi Vietnam Airlines® nối tiếp về Đà Nẵng qua Hà Nội. Chỉ có điều Flying Blue® không công bố bảng giá nào.",
     PREMIUM_GAP,
   ]),
 
   route("YYC", "SGN", [
-    "Calgary không có chuyến bay thẳng nào tới châu Á. Mọi hành trình tra được giá trên trang này đều bắt đầu bằng một chặng Air Canada® tới Vancouver (hoặc tới Montréal nếu đi đường Doha), nên các lựa chọn ở đây khác hẳn ba thành phố kia. Ngoại lệ duy nhất là KLM®, hãng bay thẳng Calgary – Amsterdam; nhưng Flying Blue® định giá động nên đường đó cũng không tra trước được.",
+    "Không hãng nào trong công cụ này bay thẳng từ Calgary tới châu Á (WestJet® có chuyến thẳng tới Tokyo Narita, nhưng công cụ không tính WestJet®). Mọi hành trình tra được giá trên trang này đều bắt đầu bằng một chặng Air Canada® tới Vancouver (hoặc tới Montréal nếu đi đường Doha), nên các lựa chọn ở đây khác hẳn ba thành phố kia. Ngoại lệ duy nhất là KLM®, hãng bay thẳng Calgary – Amsterdam; nhưng Flying Blue® định giá động nên đường đó cũng không tra trước được.",
     "Chỉ Aeroplan® tính một hành trình có chặng nội địa Canada thành một vé award duy nhất. AAdvantage®, Asia Miles® và hai chương trình Avios® đều coi chặng Calgary – Vancouver là vé riêng hoặc tính lại giá, nên mình để trống chứ không đưa ra một con số nghe hợp lý mà sai.",
     "Cái giá của chặng nối đó đo được: cộng quãng đường Calgary – Vancouver vào là hành trình vượt mốc chia bậc của Aeroplan® và nhảy lên bậc trên. Cùng những chuyến bay xuyên Thái Bình Dương ấy, khởi hành từ Vancouver thì nằm ở bậc dưới.",
     "Nếu bạn ở Calgary và ngày bay linh động, có một cách đáng cân nhắc: mua riêng vé Calgary – Vancouver bằng tiền rồi đổi điểm cho phần còn lại từ Vancouver. Cách đó mở lại cả bốn chương trình đang bị khoá ở đây, nhưng đổi lại bạn tự chịu rủi ro trễ chuyến giữa hai vé rời. Hai vé này không có bảo vệ nối chuyến.",
@@ -220,7 +220,7 @@ export const VIETNAM_ROUTES: VietnamRoute[] = [
   route("YYC", "DAD", [
     DA_NANG_NETWORK,
     DA_NANG_REMAINING,
-    "Calgary không có chuyến bay thẳng nào tới châu Á, nên hướng Aeroplan® chỉ còn một hành trình: một chặng Air Canada® tới Vancouver rồi EVA Air® qua Đài Bắc. Hướng SkyTeam thì KLM® bay thẳng Calgary – Amsterdam rồi Vietnam Airlines® về Đà Nẵng, không cần chặng nội địa nào, nhưng vẫn không có giá tra trước.",
+    "Không hãng nào trong công cụ này bay thẳng từ Calgary tới châu Á, nên hướng Aeroplan® chỉ còn một hành trình: một chặng Air Canada® tới Vancouver rồi EVA Air® qua Đài Bắc. Hướng SkyTeam thì KLM® bay thẳng Calgary – Amsterdam rồi Vietnam Airlines® về Đà Nẵng qua Hà Nội, không cần chặng nội địa Canada nào, nhưng vẫn không có giá tra trước.",
     "Hành trình Aeroplan® từ Calgary về Đà Nẵng nằm dưới mốc chia bậc, nên được tính ở bậc rẻ, ngang với chặng Calgary – Hà Nội và rẻ hơn chặng Calgary – Sài Gòn.",
     PREMIUM_GAP,
   ]),

@@ -170,9 +170,7 @@ local), thêm 4 biến:
 > không bị ghi vào những chỗ đó, và tick ô **Secret** khiến Contentful cũng
 > giấu luôn giá trị đó trong giao diện của nó. Từ 29/08/2026 route CHỈ còn
 > nhận Header (xem [src/lib/job-auth.ts](src/lib/job-auth.ts)): webhook hay
-> caller nào còn gọi `?secret=...` sẽ nhận 401. Hai job route
-> (`expire-offers`, `sync-videos`) cũng chỉ còn nhận **POST**,
-> không mở được bằng cách dán URL vào browser.
+> caller nào còn gọi `?secret=...` sẽ nhận 401.
 
 **4. Kiểm tra** — Publish thử 1 entry bất kỳ, đợi ~10 giây rồi mở lại `ghe1a.com`
 (F5 mạnh / Ctrl+Shift+R) — nội dung phải lên ngay, không cần vào Hostinger bấm
@@ -248,28 +246,17 @@ webhook → xem tab hoạt động gần nhất).
 
 ## Tự động đăng bài khi có video YouTube mới
 
-Route [`/api/sync-videos`](src/app/api/sync-videos/route.ts) kiểm tra kênh
+Job [`sync-videos`](src/lib/sync-videos.ts) kiểm tra kênh
 YouTube **@HoangLeCA**, và nếu thấy video nào chưa có trên site thì tự tạo +
 Publish một `blogPost` (type "video") tương ứng — không cần vào Contentful
 thêm tay. GitHub Actions ([`.github/workflows/sync-videos.yml`](.github/workflows/sync-videos.yml))
-gọi route này mỗi 6 tiếng.
+chạy `npm run job:sync-videos` mỗi 6 tiếng, thẳng trong runner — không đi qua site.
 
-**1. Thêm 2 biến môi trường cho site live** — vào đúng chỗ bạn đã điền
-`CONTENTFUL_SPACE_ID` (hPanel → website → Environment variables), thêm:
+Secret cần có: xem mục **Secret của environment `contentful-write`** ở dưới.
 
-| Biến                          | Giá trị                                                                 |
-|--------------------------------|--------------------------------------------------------------------------|
-| `SYNC_VIDEOS_SECRET`           | một chuỗi bất kỳ bạn tự nghĩ ra, để không ai gọi được route này ngoài GitHub Actions |
-| `CONTENTFUL_MANAGEMENT_TOKEN`  | Content management token tạo ở app.contentful.com → Settings → API keys → Content management tokens (khác với token Delivery API bạn đã có) |
-
-**2. Thêm 1 secret trên GitHub** — vào repo trên GitHub → **Settings → Secrets
-and variables → Actions → New repository secret**:
-- Name: `SYNC_VIDEOS_SECRET`
-- Value: giống hệt giá trị bạn vừa điền ở bước 1
-
-**3. Kiểm tra** — vào tab **Actions** trên GitHub → chọn workflow
-**Sync new YouTube videos to Contentful** → **Run workflow** để chạy thử ngay
-thay vì chờ 6 tiếng.
+**Kiểm tra** — vào tab **Actions** trên GitHub → chọn workflow
+**Sync new YouTube videos to Contentful** → **Run workflow** trên `main` để chạy
+thử ngay thay vì chờ 6 tiếng.
 
 Bài viết tự tạo chỉ có tiêu đề gốc + 1 câu mô tả ngắn chung chung (không phải
 Claude Code viết riêng cho từng video như trước) — vào Contentful chỉnh lại
@@ -289,24 +276,24 @@ Không cần làm gì thêm, không có trường nào khác phải điền.
 
 ## Tự động xử lý thẻ tín dụng / transfer bonus hết hạn
 
-Route [`/api/expire-offers`](src/app/api/expire-offers/route.ts) chạy mỗi ngày
-1 lần qua GitHub Actions
+Job [`expire-offers`](src/lib/expire-offers.ts) chạy hai lượt mỗi ngày, thẳng
+trong runner của GitHub Actions
 ([`.github/workflows/expire-offers.yml`](.github/workflows/expire-offers.yml)),
 xử lý mọi entry có `Expires At` đã qua:
 
 - **Thẻ tín dụng** — thẻ vẫn còn tồn tại sau khi elevated offer kết thúc, chỉ
-  là quay về offer thường. Nên route **không ẩn thẻ đi**: nó tắt `Elevated
+  là quay về offer thường. Nên job **không ẩn thẻ đi**: nó tắt `Elevated
   Bonus`, xoá `Expires At`, cập nhật lại rebate FinlyWealth, và thẻ tự chuyển
   sang tab **Các offers khác**.
 - **Transfer bonus** — hết là hết, nên vẫn tự **Unpublish** (không xoá). Nếu
   sau này bonus quay lại, chỉ cần sửa `Expires At` rồi Publish lại.
 
   Phần chữ tiếng Việt (`Welcome Bonus Vi`, `Headline Vi`, `Key Benefits Vi`,
-  `Editors Take Vi`) được **trả về bản của offer thường**: route lấy bản copy
+  `Editors Take Vi`) được **trả về bản của offer thường**: job lấy bản copy
   thẻ mang lần cuối trước khi bật `Elevated Bonus` (Contentful lưu một
   snapshot mỗi lần publish), đổi con số rebate trong câu HOT TIP theo
   FinlyWealth, rồi đối chiếu với trang FinlyWealth của thẻ trước khi publish.
-  Không có mô hình AI nào viết chữ (từ 05/11/2026; trước đó route nhờ Claude
+  Không có mô hình AI nào viết chữ (từ 05/11/2026; trước đó job nhờ Claude
   viết lại). Chi tiết ở `src/lib/standing-offer.ts`.
 
 > ⚠️ **Thẻ không khôi phục được thì phải sửa tay:** thẻ chưa từng có bản offer
@@ -345,28 +332,7 @@ TCP, mất đều một trong hai lượt mỗi ngày trong khi site vẫn kho�
 đầu [`scripts/check-rebates.mts`](scripts/check-rebates.mts)). Route đó gỡ hẳn
 ngày 09/11/2026: nó chỉ còn là một cửa gọi tay thứ ba cho cùng một việc.
 
-**1. Thêm 1 biến môi trường cho site live** — vào đúng chỗ bạn đã điền
-`CONTENTFUL_SPACE_ID` (hPanel → website → Environment variables), thêm:
-
-| Biến                   | Giá trị                                                                 |
-|-------------------------|--------------------------------------------------------------------------|
-| `EXPIRE_OFFERS_SECRET`  | một chuỗi bất kỳ bạn tự nghĩ ra, để không ai gọi được route dưới đây nếu không có nó |
-
-Secret này che đúng MỘT route: `/api/expire-offers` (GitHub Actions gọi theo
-lịch). Hai route từng dùng chung nó, `/api/check-rebates` và
-`/api/offer-snapshot`, đã gỡ 09/11/2026 — hai job đó nay chạy thẳng trong runner.
-
-(`CONTENTFUL_MANAGEMENT_TOKEN` đã cần có sẵn từ phần "Tự động đăng bài khi có
-video YouTube mới" ở trên — route này dùng lại, không cần thêm.)
-
-**2a. Secret cấp repo** — **Settings → Secrets and variables → Actions → New
-repository secret**:
-
-| Secret | Dùng cho | Giá trị |
-|---|---|---|
-| `EXPIRE_OFFERS_SECRET` | `expire-offers` (gọi route qua HTTP) | giống hệt giá trị bạn vừa điền ở bước 1 |
-
-**2b. Secret của environment `contentful-write`** — **Settings → Environments →
+**Secret của environment `contentful-write`** — **Settings → Environments →
 `contentful-write` → Environment secrets**. Environment này đã tạo sẵn và **chỉ
 cho phép branch `main`**:
 
@@ -374,10 +340,9 @@ cho phép branch `main`**:
 |---|---|
 | `CONTENTFUL_SPACE_ID` | giống biến cùng tên trên hPanel |
 | `CONTENTFUL_ACCESS_TOKEN` | giống biến cùng tên trên hPanel (token Delivery API) |
-| `CONTENTFUL_MANAGEMENT_TOKEN` | giống biến cùng tên trên hPanel (token Content management) |
+| `CONTENTFUL_MANAGEMENT_TOKEN` | Content management token, tạo ở app.contentful.com → Settings → API keys → Content management tokens (khác token Delivery API) |
 
-`check-rebates` cần cả ba, vì từ 09/09/2026 job đó chạy THẲNG TRONG RUNNER thay
-vì gọi route qua HTTP. `offer-history` (từ 09/11/2026) chỉ đọc hai biến đầu. Thiếu chúng thì job đỏ ngay ở bước đầu với
+`check-rebates`, `expire-offers` và `sync-videos` cần cả ba. `offer-history` chỉ đọc hai biến đầu. Thiếu chúng thì job đỏ ngay ở bước đầu với
 câu `Thiếu biến môi trường: …`, không chạy nửa vời.
 
 > **Vì sao là environment chứ không phải secret cấp repo.**
@@ -400,7 +365,7 @@ câu `Thiếu biến môi trường: …`, không chạy nửa vời.
 > tại không liệt kê được; nếu sau này cài app có quyền `Actions: write` thì
 > xem lại chỗ này.
 
-**3. Kiểm tra** — vào tab **Actions** trên GitHub → chọn workflow **Unpublish
+**Kiểm tra** — vào tab **Actions** trên GitHub → chọn workflow **Unpublish
 expired credit card offers & transfer bonuses** (hoặc **Check FinlyWealth rebate amounts**) → **Run workflow** để chạy thử
 ngay thay vì chờ đến giờ chạy tự động.
 

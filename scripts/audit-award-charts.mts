@@ -13,11 +13,15 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { PROGRAMS, ORIGINS, DESTINATIONS, CABINS, MIN_FLIGHT_MILES, legMiles, quoteRoute } from "../src/lib/award-charts.ts";
+import { PROGRAMS, ORIGINS, DESTINATIONS, CABINS, legMiles, quoteRoute } from "../src/lib/award-charts.ts";
 import { TRANSFER_PARTNERS } from "../src/lib/transfer-partners.ts";
 import { VIETNAM_ROUTES, assertNoPointsInProse } from "../src/lib/award-routes.ts";
 
 const ROOT = process.cwd();
+/** Ngắn hơn mức này là đổi sân bay trong cùng thành phố, không phải chuyến bay.
+ *  Haneda – Narita là 38 dặm. Đừng nâng lên 100: Ottawa – Montréal, chặng nối
+ *  thật của Air Canada, chỉ hơn 90 dặm. */
+const MIN_FLIGHT_MILES = 60;
 const msgs = JSON.parse(fs.readFileSync(path.join(ROOT, "messages/vi.json"), "utf8"));
 const ns = msgs.awardCharts as Record<string, string>;
 const src = fs.readFileSync(path.join(ROOT, "src/components/award-charts/award-chart-finder.tsx"), "utf8");
