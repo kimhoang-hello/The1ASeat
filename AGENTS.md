@@ -6745,3 +6745,31 @@ VI 35,000; Capital One® Quicksilver® WE. 18 thẻ Chase® khớp qua `audit:us
 
 **Chờ tác giả:** như mục 18/12, 20/12, 21/12 và 22/12. Secret `EXPIRE_OFFERS_SECRET` và `SYNC_VIDEOS_SECRET` (GitHub repo secret + hPanel) không còn
 ai đọc, xoá được.
+
+## Kiểm toàn diện định kỳ 30/12/2026 — đừng đề xuất lại
+
+Gate: lint, tsc, build, 11 audit, `npm test` (755: 732 pass, 23 skip MySQL), `npm audit` = 0, `audit:links` production (248 trang, không
+trang mồ côi; mô tả 169 ký tự của `capital-one-venture-review` là tác giả chốt 09/12), smoke test 10 URL + `www` 308 + 5 header bảo mật +
+CSP. `audit:health` "Nhắc": Gold Amex® + Passport™ hết hạn 03/01/2027. Job GitHub: chỉ `sync-videos` 30/12 07:58Z đỏ (feed YouTube 503,
+loại đã biết). Codex 3 vòng.
+
+**Đã sửa:** *`expire-offers` ghi Contentful rồi kết thúc xanh mà log không nói đã ghi gì.* Thẻ A khôi phục copy + publish, rồi bước đọc
+transfer bonus (CDA) ném lỗi tạm thời → `runJob` thử lại → lượt sau không thấy A (đã mất `expiresAt`) → log không có dòng nào về A. Nay
+in "Đã ghi Contentful: …" NGAY sau `updateEntry` và sau `unpublish`. Codex vòng 2 bắt bản đầu là BẢN VÁ HỎNG: `unpublish` coi 404 (đã gỡ
+từ trước) là thành công nên log nói dối; nay `unpublish` trả `boolean`, chỉ in khi thật sự gỡ. Vòng 3: ĐÚNG.
+
+**Codex báo, mình KHÔNG vá:**
+- *Bản tin render `entry-hyperlink` thành chữ "type: … id: …"*: CDA 30/12 vẫn 0/83 bài dùng node đó (đã chốt 24/10).
+- *Draft transfer bonus B mượn slug của bonus A đã hết hạn → job gỡ B còn hạn* (`liveBonusExpiry` khoá theo slug, unpublish theo `sys.id`):
+  Codex vòng 2 vẫn phản đối việc không vá. Cần tác giả đổi slug trong draft thành slug của một bonus khác đã hết hạn, và hiện 0 transfer
+  bonus đang phục vụ. Muốn vá thì khoá `liveBonusExpiry` theo `sys.id` — `TransferBonus` (`content/types.ts`) chưa mang id, nên phải thêm.
+- *`check-rebates` publish cùng mức hai lần khi CDA trễ*: chỉ thêm snapshot + lượt purge, người đọc vẫn thấy đúng số.
+
+**Việc của 04/01/2027 (nhắc lại, đã có ở mục 04/12):** Passport™ đang publish `elevatedBonus: false` nhưng copy ghi "cho tài khoản mở từ
+02/11/2026 đến 03/01/2027", nên từ 00:00 04/01 Toronto `expire-offers` sẽ chặn copy hiện tại ("còn nhắc ngày đã qua") và đỏ CÓ CHỦ Ý cho
+tới khi sửa tay. Gold Amex® (cờ bật) đi nhánh snapshot như mục 04/12.
+
+**Rà tay, khớp site:** RBC® Day to Day vẫn "Offer Ends December 8, 2026"; National Bank® newcomer "promotion ended"; bảng lãi Scotiabank®
+"Effective December 16, 2026"; EQ Bank™ 1.50% / 3.00% với direct deposit; TD® First Class "up to 160,000" (elevated không ngày); Scotiabank®
+Gold 65,000, Passport™ 45,000. Không tài khoản nào có `bonusExpiresOn`/`ratePromoEndsOn` trong 14 ngày tới ngoài ba ca đã biết. Hilton 11/01
+(link không qua `/rebates/`) còn 12 ngày.

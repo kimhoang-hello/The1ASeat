@@ -232,6 +232,11 @@ export async function runExpireOffers({
       }
 
       await updateEntry(client, card, CARD_TYPE, changes);
+      // In NGAY lúc ghi, không chỉ trong kết quả trả về: nếu một bước sau đó
+      // ném (vd. CDA transfer bonus 503), `runJob` thử lại, mà lượt sau không
+      // còn thấy thẻ này (đã mất `expiresAt`) — log sẽ không có dòng nào nói
+      // copy thẻ đã đổi. Cùng lỗ với `logEarlierWrites` của check-rebates.
+      console.log(`Đã ghi Contentful: ${slug} khôi phục copy offer thường (${source})`);
       movedToOther.push(slug);
       restored.push({ slug, from: source });
     } catch (err) {
@@ -286,7 +291,7 @@ export async function runExpireOffers({
 
     consideredBonusSlugs.add(slug);
     try {
-      await unpublish(client, bonus);
+      if (await unpublish(client, bonus)) console.log(`Đã ghi Contentful: unpublish transfer bonus ${slug}`);
       unpublished.push(slug);
     } catch (err) {
       errors.push({ slug, message: err instanceof Error ? err.message : String(err) });
@@ -312,7 +317,8 @@ export async function runExpireOffers({
 // lúc `listEntries` đọc entry và lúc gỡ, tác giả có thể vừa gia hạn và publish
 // lại. Không gửi version thì Contentful gỡ luôn bản mới đó; gửi rồi thì nó trả
 // 409 và job đỏ — đúng thứ mình muốn thấy.
-async function unpublish(client: CmaClient, entry: CmaEntry): Promise<void> {
+/** `true` khi lượt này thật sự gỡ; `false` khi entry đã được gỡ từ trước (404). */
+async function unpublish(client: CmaClient, entry: CmaEntry): Promise<boolean> {
   const res = await fetch(
     `${client.base}/entries/${entry.sys.id}/published`,
     cmaInit({
@@ -321,6 +327,7 @@ async function unpublish(client: CmaClient, entry: CmaEntry): Promise<void> {
     }),
   );
   // Already unpublished by an earlier run — not an error.
-  if (res.status === 404) return;
+  if (res.status === 404) return false;
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+  return true;
 }
