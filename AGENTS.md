@@ -4364,6 +4364,14 @@ Bất ngờ (Codex bắt): next 16.5.2 đòi `sharp ^0.35.6` nhưng override cũ
 báo lỗi → nâng override (d8ee861). Bài học: nâng `next` thì đối chiếu `optionalDependencies.sharp` với override.
 Commit a1e4411 + d8ee861; hPanel quét lại 16/12 08:00 sạch.
 
+## Vá `minimatch` override 11.0.10 → 11.0.25 (30/12/2026)
+
+hPanel quét 29/12 23:05 và `npm audit` cùng báo 1 moderate: CVE-2026-162207 / GHSA-p9q2-3w37-w9wr, `minimatch`
+11.0.0–11.0.24 CPU DoS khi biên dịch pattern (mergeRows). Bản dính chính là bản override lồng dưới
+`@typescript-eslint/typescript-estree` (ghim từ 04/11) — lại đúng bài học "override ghim exact thành nguồn lỗ hổng":
+sửa số trong `overrides`, kéo theo `brace-expansion` 5.1.6 + `@isaacs/nonrecursive-glob-match` 1.1.14 (commit
+e6c5759). Không dính thật: dev-only qua eslint, không vào bundle site. Bản 3.1.5 không nằm trong range advisory này.
+
 ## Kiểm toàn diện định kỳ 24/10/2026 — đừng đề xuất lại
 
 Gate: lint, tsc, build, 10 audit, 6 test suite (`test:reco` 494 + 23 skip MySQL), `audit:links` production (239
