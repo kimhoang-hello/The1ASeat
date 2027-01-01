@@ -172,6 +172,11 @@
         "at": "2026-12-23",
         "welcomeBonus": "65,000 điểm Scene+™",
         "rebate": "$200"
+      },
+      {
+        "at": "2027-01-01",
+        "welcomeBonus": "65,000 điểm Scene+™",
+        "rebate": "$150"
       }
     ],
     "scotiabank-momentum-visa-infinite-plus": [
@@ -224,6 +229,11 @@
         "at": "2026-11-30",
         "welcomeBonus": "Cashback 10% (tối đa $200)",
         "rebate": "$150"
+      },
+      {
+        "at": "2027-01-01",
+        "welcomeBonus": "Cashback 10% (tối đa $200)",
+        "rebate": "$100"
       }
     ],
     "scotiabank-passport-visa-infinite": [
@@ -353,6 +363,11 @@
         "at": "2026-12-05",
         "welcomeBonus": "25,000 miles MileagePlus®",
         "rebate": "$180"
+      },
+      {
+        "at": "2027-01-01",
+        "welcomeBonus": "25,000 miles MileagePlus®",
+        "rebate": "$100"
       }
     ],
     "wealthsimple-visa-infinite-plus": [
